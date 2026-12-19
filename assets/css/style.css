@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund);color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--grund) url('../img/tapete.svg') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
 a{color:var(--tinte);text-decoration:none}
 a:hover{color:var(--akzent)}
 a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
@@ -17,12 +17,12 @@ img,video{max-width:100%;display:block}
 .skip:focus{left:16px;top:16px;background:var(--tinte);color:var(--grund);padding:8px 12px;z-index:10}
 
 /* Kopf & Fuß */
-.kopf{border-bottom:1px solid var(--tinte)}
+.kopf{border-bottom:1px solid var(--tinte);background:var(--grund)}
 .kopf-innen{display:flex;flex-wrap:wrap;gap:4px 40px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
 .marke{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:12px 0}
 .menu{display:flex;gap:28px;font-size:15px;font-weight:500}
 .menu a{padding:12px 0}
-.fuss{margin-top:96px;border-top:1px solid var(--linie)}
+.fuss{margin-top:96px;border-top:1px solid var(--linie);background:var(--grund)}
 .fuss-innen{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:40px;font-family:var(--mono);font-size:13px;color:var(--leise)}
 .fuss-links{display:flex;flex-wrap:wrap;gap:24px}
 .fuss-links a{color:var(--leise);padding:8px 0}
@@ -38,6 +38,10 @@ img,video{max-width:100%;display:block}
 
 /* Startseite: Titel */
 .hero{padding-top:88px;padding-bottom:56px;display:flex;flex-direction:column;gap:24px}
+.hero-zeile{display:flex;align-items:center;justify-content:space-between;gap:16px 40px}
+.hero-zeile .tippen{flex:1 1 auto;min-width:0}
+.logo{height:clamp(76px,14vw,168px);width:auto;flex:0 0 auto}
+.blatt{background:var(--grund);box-shadow:0 0 0 1px rgba(26,26,26,.06)}
 .tippen{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(34px,6.6vw,84px);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.6em;align-items:baseline}
 .tippen .wort{white-space:nowrap}
 .tippen .akzent{color:var(--akzent)}
@@ -56,7 +60,7 @@ img,video{max-width:100%;display:block}
 .gruss-satz{margin:0;font-family:var(--serif);font-size:20px;line-height:1.6}
 
 /* Neueste Texte */
-.texte{padding-bottom:88px}
+.texte{padding-top:32px;padding-bottom:56px;margin-bottom:88px}
 .abschnitt-kopf{border-top:2px solid var(--tinte);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .abschnitt-kopf h2{margin:0}
 .mehr{font-size:14px;font-weight:500;padding:12px 0}
@@ -80,7 +84,7 @@ img,video{max-width:100%;display:block}
 main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 
 /* Artikel & Seiten */
-.artikel{max-width:760px;padding-top:72px}
+.artikel{max-width:824px;margin-top:56px;padding-top:56px;padding-bottom:56px}
 .artikel-kopf{display:flex;flex-direction:column;gap:16px;padding-bottom:32px;border-bottom:2px solid var(--tinte);margin-bottom:40px}
 .artikel-kopf h1{margin:0;font-size:clamp(34px,5vw,54px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
 .vorspann{margin:0;font-family:var(--serif);font-size:22px;line-height:1.55;color:var(--text)}
@@ -100,7 +104,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 .artikel-fuss a{padding:10px 0}
 
 /* Listen (Archiv, Themen) */
-.liste{max-width:760px;padding-top:72px}
+.liste{max-width:824px;margin-top:56px;padding-top:56px;padding-bottom:56px}
 .liste-kopf{display:flex;flex-direction:column;gap:12px;padding-bottom:24px;border-bottom:2px solid var(--tinte)}
 .liste-kopf h1{margin:0;font-size:clamp(34px,5vw,54px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .jahr{margin:40px 0 8px;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.1em;color:var(--leise)}
@@ -114,6 +118,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
   .wrap{padding-left:20px;padding-right:20px}
   .hero{padding-top:56px}
   .gruss{padding:20px}
+  .artikel,.liste,.texte{margin-top:24px}
   .karte{padding-right:0}
   .themen-liste a{font-size:24px}
 }

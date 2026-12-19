@@ -3,7 +3,10 @@ layout: default
 ---
 {% assign w = site.data.willkommen %}
 <section class="wrap hero" aria-label="Titel">
+  <div class="hero-zeile">
   <h1 class="tippen" aria-label="Karina Kohen Blog"><span class="wort" aria-hidden="true"><span style="animation-delay:.30s">K</span><span style="animation-delay:.42s">a</span><span style="animation-delay:.52s">r</span><span style="animation-delay:.66s">i</span><span style="animation-delay:.75s">n</span><span style="animation-delay:.88s">a</span></span><span class="wort" aria-hidden="true"><span style="animation-delay:1.10s">K</span><span style="animation-delay:1.21s">o</span><span style="animation-delay:1.34s">h</span><span style="animation-delay:1.43s">e</span><span style="animation-delay:1.56s">n</span></span><span class="wort akzent" aria-hidden="true"><span style="animation-delay:1.80s">B</span><span style="animation-delay:1.92s">l</span><span style="animation-delay:2.03s">o</span><span style="animation-delay:2.17s">g</span><span class="cursor"></span></span></h1>
+  <img class="logo einblenden" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="280" height="582">
+  </div>
   <p class="unterzeile einblenden">{{ site.description }}</p>
 </section>
 
@@ -26,7 +29,7 @@ layout: default
 </section>
 {% endif %}
 
-<section class="wrap texte" aria-label="Neueste Texte">
+<section class="wrap texte blatt" aria-label="Neueste Texte">
   <div class="abschnitt-kopf">
     <h2 class="etikett schwarz">Neueste Texte</h2>
     {% if site.posts.size > 4 %}<a class="mehr" href="{{ '/texte/' | relative_url }}">Alle Texte →</a>{% endif %}

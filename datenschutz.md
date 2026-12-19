@@ -3,7 +3,7 @@ title: Datenschutz
 ---
 ## Verantwortlich
 
-[Vor- und Nachname, Anschrift und E-Mail wie im Impressum]
+[Vor- und Nachname, Anschrift und E-Mail]
 
 ## Kurz gesagt
 
