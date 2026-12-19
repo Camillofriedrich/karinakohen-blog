@@ -126,5 +126,5 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
   .themen-liste a{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .tippen .wort>span,.tippen .wort>.cursor,.einblenden,.wackeln{animation:none}
+  .einblenden,.wackeln{animation:none}
 }
