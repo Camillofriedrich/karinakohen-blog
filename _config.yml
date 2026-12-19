@@ -51,6 +51,7 @@ themen:
   - Spirituelles
 
 exclude:
+  - werkzeuge
   - impressum.md
   - README.md
   - .pages.yml
