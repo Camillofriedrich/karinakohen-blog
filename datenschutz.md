@@ -20,3 +20,7 @@ Die Schriftarten werden von Bunny Fonts geladen (BunnyWay d.o.o., Slowenien, EU)
 ## Ihre Rechte
 
 Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.
+
+## Bildnachweis
+
+Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc, Delapouite u. a.), Lizenz [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

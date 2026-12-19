@@ -14,3 +14,4 @@ Ebenfalls im Editor änderbar: Willkommensgruß auf der Startseite, „Über mic
 - Statische Seite mit Jekyll, gehostet auf GitHub Pages (kostenlos)
 - Domain `karinakohen.blog` (Registrierung bei WordPress.com)
 - Schriften über Bunny Fonts (EU), keine Cookies, kein Tracking
+- Tiermotive der Tapete: game-icons.net, CC BY 3.0 (Nachweis auf der Datenschutzseite)
