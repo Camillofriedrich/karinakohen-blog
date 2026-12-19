@@ -1,5 +1,5 @@
 ---
-title: "Lieben ist ein Tätigkeitswort"
+title: "Lieben ist ein Tu-Wort"
 date: 2026-12-20 00:03:00 +0100
 thema: Philosophie
 ---
