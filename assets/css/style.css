@@ -48,7 +48,7 @@ img,video{max-width:100%;display:block}
 .tippen .wort{white-space:nowrap}
 .tippen .akzent{color:var(--akzent)}
 .tippen .wort>span{display:inline-block;opacity:var(--druck,1);translate:0 var(--hoehe,0);animation:anschlag .18s linear both}
-.tippen .wort>.cursor{display:inline-block;width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:0;translate:none;animation:blinken 1.6s steps(1) 2.3s infinite}
+.tippen .wort>.cursor{display:inline-block;width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:0;translate:none;animation:blinken 2.4s steps(1) 2.3s 1 forwards}
 @keyframes anschlag{
   0%{opacity:0;transform:none;filter:none;text-shadow:none}
   1%{opacity:1;transform:translateY(.025em) scale(1.09);filter:blur(.5px);text-shadow:0 0 1px currentColor,0 0 2px currentColor}
@@ -56,7 +56,7 @@ img,video{max-width:100%;display:block}
   45%{opacity:1;transform:scale(1.005)}
   100%{transform:none;filter:none;text-shadow:none}
 }
-@keyframes blinken{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes blinken{0%,32%{opacity:1}33%,65%{opacity:0}66%,100%{opacity:1}}
 @keyframes walze{0%{transform:none}13.00%{transform:none}13.04%{transform:translateY(.02em)}15.22%{transform:none}18.22%{transform:none}18.26%{transform:translateY(.02em)}20.43%{transform:none}22.57%{transform:none}22.61%{transform:translateY(.02em)}24.78%{transform:none}28.65%{transform:none}28.70%{transform:translateY(.02em)}30.87%{transform:none}32.57%{transform:none}32.61%{transform:translateY(.02em)}34.78%{transform:none}38.22%{transform:none}38.26%{transform:translateY(.02em)}40.43%{transform:none}47.78%{transform:none}47.83%{transform:translateY(.02em)}50.00%{transform:none}52.57%{transform:none}52.61%{transform:translateY(.02em)}54.78%{transform:none}58.22%{transform:none}58.26%{transform:translateY(.02em)}60.43%{transform:none}62.13%{transform:none}62.17%{transform:translateY(.02em)}64.35%{transform:none}67.78%{transform:none}67.83%{transform:translateY(.02em)}70.00%{transform:none}78.22%{transform:none}78.26%{transform:translateY(.02em)}80.43%{transform:none}83.43%{transform:none}83.48%{transform:translateY(.02em)}85.65%{transform:none}88.22%{transform:none}88.26%{transform:translateY(.02em)}90.43%{transform:none}94.30%{transform:none}94.35%{transform:translateY(.02em)}96.52%{transform:none}100%{transform:none}}
 /* TITEL-ENDE */
 @keyframes taste{from{opacity:0}to{opacity:1}}

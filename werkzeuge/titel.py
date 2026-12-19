@@ -63,7 +63,7 @@ CSS = """/* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
 .tippen .wort{white-space:nowrap}
 .tippen .akzent{color:var(--akzent)}
 .tippen .wort>span{display:inline-block;opacity:var(--druck,1);translate:0 var(--hoehe,0);animation:anschlag .18s linear both}
-.tippen .wort>.cursor{display:inline-block;width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:0;translate:none;animation:blinken 1.6s steps(1) %(cursor)ss infinite}
+.tippen .wort>.cursor{display:inline-block;width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:0;translate:none;animation:blinken 2.4s steps(1) %(cursor)ss 1 forwards}
 @keyframes anschlag{
   0%%{opacity:0;transform:none;filter:none;text-shadow:none}
   1%%{opacity:1;transform:translateY(.025em) scale(1.09);filter:blur(.5px);text-shadow:0 0 1px currentColor,0 0 2px currentColor}
@@ -71,7 +71,7 @@ CSS = """/* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
   45%%{opacity:1;transform:scale(1.005)}
   100%%{transform:none;filter:none;text-shadow:none}
 }
-@keyframes blinken{0%%,49%%{opacity:1}50%%,100%%{opacity:0}}
+@keyframes blinken{0%%,32%%{opacity:1}33%%,65%%{opacity:0}66%%,100%%{opacity:1}}
 %(walze)s
 /* TITEL-ENDE */"""
 
