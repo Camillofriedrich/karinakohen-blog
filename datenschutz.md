@@ -23,4 +23,4 @@ Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Ve
 
 ## Bildnachweis
 
-Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc, Delapouite u. a.), Lizenz [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc, Delapouite u. a.), Lizenz [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); Drache: [Font Awesome Free](https://fontawesome.com), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
