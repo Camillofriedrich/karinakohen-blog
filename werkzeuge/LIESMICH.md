@@ -9,3 +9,7 @@ Aufruf: `python3 werkzeuge/tapete.py`
 ## Titel „Karina Kohen Blog“ (Schreibmaschinen-Anschläge)
 
 `python3 werkzeuge/titel.py` (aus dem Repo-Ordner) schreibt die `<h1>` in `_layouts/home.html` und den CSS-Block zwischen `/* TITEL-ANFANG */` und `/* TITEL-ENDE */` in `assets/css/style.css` neu. Oben im Skript stehen je Buchstabe Anschlagszeit, Druck (Deckkraft der Tinte) und Höhe; dazu Stärke und Dauer des Walzen-Rucks. Nicht von Hand in der `<h1>` oder im Titel-Block ändern, sonst passt der Walzen-Ruck nicht mehr zu den Anschlägen.
+
+## Logo (Auge)
+
+`python3 werkzeuge/logo.py PFAD/ZUM/FOTO.jpg B-film` erzeugt das Logo aus Karinas Farbfoto (liegt nicht im Repo). Varianten und Werte (Ausschnitt, Kanalmischung, Kurve, Randabdunklung, Korn) stehen oben im Skript. Ergebnis nach `assets/img/logo-auge.webp` kopieren.
