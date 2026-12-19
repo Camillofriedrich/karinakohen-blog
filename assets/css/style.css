@@ -40,7 +40,7 @@ img,video{max-width:100%;display:block}
 .hero{padding-top:88px;padding-bottom:56px;display:flex;flex-direction:column;gap:24px}
 .hero-zeile{display:flex;align-items:center;justify-content:space-between;gap:16px 40px}
 .hero-zeile .tippen{flex:1 1 auto;min-width:0}
-.logo{height:clamp(76px,14vw,168px);width:auto;flex:0 0 auto;box-sizing:border-box;border-radius:50%;border:calc(clamp(34px,6vw,74px) * .08) solid var(--tinte)}
+.logo{height:clamp(76px,14vw,168px);width:auto;flex:0 0 auto;border-radius:50%}
 .logo-auf{animation:taste .06s linear 1.98s both}
 .blatt{background:var(--grund);box-shadow:0 0 0 1px rgba(26,26,26,.06)}
 /* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
