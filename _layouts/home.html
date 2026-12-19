@@ -5,7 +5,7 @@ layout: default
 <section class="wrap hero" aria-label="Titel">
   <div class="hero-zeile">
   <h1 class="tippen" aria-label="Karina Kohen Blog"><span class="wort" aria-hidden="true"><span style="animation-delay:.30s">K</span><span style="animation-delay:.42s">a</span><span style="animation-delay:.52s">r</span><span style="animation-delay:.66s">i</span><span style="animation-delay:.75s">n</span><span style="animation-delay:.88s">a</span></span><span class="wort" aria-hidden="true"><span style="animation-delay:1.10s">K</span><span style="animation-delay:1.21s">o</span><span style="animation-delay:1.34s">h</span><span style="animation-delay:1.43s">e</span><span style="animation-delay:1.56s">n</span></span><span class="wort akzent" aria-hidden="true"><span style="animation-delay:1.80s">B</span><span style="animation-delay:1.92s">l</span><span style="animation-delay:2.03s">o</span><span style="animation-delay:2.17s">g</span><span class="cursor"></span></span></h1>
-  <img class="logo einblenden" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="325" height="366">
+  <img class="logo einblenden" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="324" height="366">
   </div>
   <p class="unterzeile einblenden">{{ site.description }}</p>
 </section>
@@ -18,7 +18,7 @@ layout: default
       {% if endung == 'mp4' or endung == 'webm' or endung == 'mov' %}
       <video class="gruss-medium" src="{{ w.video | relative_url }}" autoplay muted loop playsinline aria-label="Kleines Video zur Begrüßung"></video>
       {% else %}
-      <img class="gruss-medium" src="{{ w.video | relative_url }}" alt="Begrüßung">
+      <img class="gruss-medium bild wackeln" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">
       {% endif %}
     {% endif %}
     <div class="gruss-text">

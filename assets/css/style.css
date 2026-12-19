@@ -56,6 +56,9 @@ img,video{max-width:100%;display:block}
 /* Gruß */
 .gruss{background:var(--flaeche);padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-bottom:72px}
 .gruss-medium{flex:0 0 auto;width:180px;aspect-ratio:4/5;object-fit:cover}
+.gruss-medium.bild{object-fit:contain;object-position:50% 100%;height:auto;aspect-ratio:auto;width:200px}
+.wackeln{transform-origin:50% 100%;animation:wackeln .9s ease-in-out infinite}
+@keyframes wackeln{0%,100%{transform:rotate(-5deg) translateY(0)}25%{transform:rotate(0deg) translateY(-6px)}50%{transform:rotate(5deg) translateY(0)}75%{transform:rotate(0deg) translateY(-6px)}}
 .gruss-text{flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .gruss-satz{margin:0;font-family:var(--serif);font-size:20px;line-height:1.6}
 
@@ -123,5 +126,5 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
   .themen-liste a{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .tippen .wort>span,.tippen .wort>.cursor,.einblenden{animation:none}
+  .tippen .wort>span,.tippen .wort>.cursor,.einblenden,.wackeln{animation:none}
 }
