@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{% assign w = site.data.willkommen %}
+<section class="wrap hero" aria-label="Titel">
+  <h1 class="tippen" aria-label="Karina Kohen Blog"><span class="wort" aria-hidden="true"><span style="animation-delay:.30s">K</span><span style="animation-delay:.42s">a</span><span style="animation-delay:.52s">r</span><span style="animation-delay:.66s">i</span><span style="animation-delay:.75s">n</span><span style="animation-delay:.88s">a</span></span><span class="wort" aria-hidden="true"><span style="animation-delay:1.10s">K</span><span style="animation-delay:1.21s">o</span><span style="animation-delay:1.34s">h</span><span style="animation-delay:1.43s">e</span><span style="animation-delay:1.56s">n</span></span><span class="wort akzent" aria-hidden="true"><span style="animation-delay:1.80s">B</span><span style="animation-delay:1.92s">l</span><span style="animation-delay:2.03s">o</span><span style="animation-delay:2.17s">g</span><span class="cursor"></span></span></h1>
+  <p class="unterzeile einblenden">{{ site.description }}</p>
+</section>
+
+{% if w.anzeigen and w.text != "" %}
+<section class="wrap" aria-label="Willkommen">
+  <div class="gruss einblenden">
+    {% if w.video and w.video != "" %}
+      {% assign endung = w.video | split: '.' | last | downcase %}
+      {% if endung == 'mp4' or endung == 'webm' or endung == 'mov' %}
+      <video class="gruss-medium" src="{{ w.video | relative_url }}" autoplay muted loop playsinline aria-label="Kleines Video zur Begrüßung"></video>
+      {% else %}
+      <img class="gruss-medium" src="{{ w.video | relative_url }}" alt="Begrüßung">
+      {% endif %}
+    {% endif %}
+    <div class="gruss-text">
+      <p class="etikett">{{ w.ueberschrift | default: 'Ein Gruß zum Start' }}</p>
+      <p class="gruss-satz">{{ w.text | escape | newline_to_br }}</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap texte" aria-label="Neueste Texte">
+  <div class="abschnitt-kopf">
+    <h2 class="etikett schwarz">Neueste Texte</h2>
+    {% if site.posts.size > 4 %}<a class="mehr" href="{{ '/texte/' | relative_url }}">Alle Texte →</a>{% endif %}
+  </div>
+
+  {% if site.posts.size == 0 %}
+  <p class="leer">Hier erscheinen bald die ersten Texte.</p>
+  {% else %}
+    {% assign neu = site.posts.first %}
+    <article class="aufmacher">
+      <div class="aufmacher-meta">{% include meta.html post=neu %}</div>
+      <div class="aufmacher-text">
+        <h3><a href="{{ neu.url | relative_url }}">{{ neu.title }}</a></h3>
+        <p class="anriss">{% include vorschau.html post=neu woerter=45 %}</p>
+      </div>
+    </article>
+    {% if site.posts.size > 1 %}
+    <div class="raster">
+      {% for post in site.posts offset:1 limit:3 %}
+      <article class="karte">
+        {% include meta.html post=post %}
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="anriss klein">{% include vorschau.html post=post woerter=24 %}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endif %}
+</section>
+
+<section id="themen" class="themen" aria-label="Themen">
+  <div class="wrap themen-innen">
+    <h2 class="etikett hell">Themen</h2>
+    <div class="themen-liste">
+      {% for t in site.themen %}{% assign t_slug = t | slugify %}<a href="{{ '/themen/' | append: t_slug | append: '/' | relative_url }}">{{ t }}</a>{% endfor %}
+    </div>
+  </div>
+</section>

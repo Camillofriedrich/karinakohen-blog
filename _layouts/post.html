@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="wrap artikel">
+  <header class="artikel-kopf">
+    {% include meta.html post=page %}
+    <h1>{{ page.title }}</h1>
+    {% if page.vorschau and page.vorschau != "" %}<p class="vorspann">{{ page.vorschau | escape }}</p>{% endif %}
+  </header>
+  {% if page.bild and page.bild != "" %}
+  <figure class="titelbild">
+    <img src="{{ page.bild | relative_url }}" alt="{{ page.bild_text | default: '' | escape }}">
+    {% if page.bild_text and page.bild_text != "" %}<figcaption>{{ page.bild_text | escape }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="fliesstext">
+    {{ content }}
+  </div>
+  <footer class="artikel-fuss">
+    <a href="{{ '/texte/' | relative_url }}">← Alle Texte</a>
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">Neuerer Text: {{ page.next.title }}</a>{% endif %}
+  </footer>
+</article>

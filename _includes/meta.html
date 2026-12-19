@@ -1,0 +1,1 @@
+{% assign thema_slug = include.post.thema | slugify %}<p class="meta">{% if include.post.thema %}<a class="thema" href="{{ '/themen/' | append: thema_slug | append: '/' | relative_url }}">{{ include.post.thema }}</a> <span aria-hidden="true">·</span> {% endif %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%d.%m.%Y' }}</time></p>

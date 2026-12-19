@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% if page.thema %}
+  {% assign beitraege = site.posts | where: "thema", page.thema %}
+{% else %}
+  {% assign beitraege = site.posts %}
+{% endif %}
+<section class="wrap liste">
+  <header class="liste-kopf">
+    <p class="etikett">{% if page.thema %}Thema{% else %}Archiv{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+  </header>
+  {% if beitraege.size == 0 %}
+  <p class="leer">Hier erscheinen bald die ersten Texte.</p>
+  {% else %}
+  {% assign jahre = beitraege | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for jahr in jahre %}
+  <h2 class="jahr">{{ jahr.name }}</h2>
+  <ul class="eintraege">
+    {% for post in jahr.items %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.' }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% unless page.thema %}{% if post.thema %}<span class="thema-klein">{{ post.thema }}</span>{% endif %}{% endunless %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% endif %}
+</section>

@@ -1,0 +1,57 @@
+title: Karina Kohen Blog
+description: Texte über Gesellschaft, Philosophie und Spirituelles.
+author: Karina Kohen
+lang: de
+locale: de_DE
+url: https://karinakohen.blog
+baseurl: ""
+timezone: Europe/Berlin
+
+permalink: /texte/:year/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: sbquo,lsquo,bdquo,ldquo
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: "ueber-mich.md"
+    values:
+      permalink: /ueber-mich/
+  - scope:
+      path: "impressum.md"
+    values:
+      permalink: /impressum/
+  - scope:
+      path: "datenschutz.md"
+    values:
+      permalink: /datenschutz/
+
+themen:
+  - Gesellschaft
+  - Philosophie
+  - Spirituelles
+
+exclude:
+  - README.md
+  - .pages.yml
+  - Gemfile
+  - Gemfile.lock

@@ -1,0 +1,1 @@
+{% assign woerter = include.woerter | default: 40 %}{% if include.post.vorschau and include.post.vorschau != "" %}{{ include.post.vorschau | escape }}{% else %}{{ include.post.excerpt | strip_html | normalize_whitespace | truncatewords: woerter, ' …' }}{% endif %}

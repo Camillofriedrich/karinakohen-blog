@@ -1,0 +1,104 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  categories: [image, video]
+
+content:
+  - name: posts
+    label: Texte
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, thema, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+      - name: thema
+        label: Thema
+        type: select
+        required: true
+        options:
+          values: [Gesellschaft, Philosophie, Spirituelles]
+      - name: vorschau
+        label: Vorschau (1–2 Sätze für die Startseite, optional)
+        type: text
+      - name: bild
+        label: Titelbild (optional)
+        type: image
+      - name: bild_text
+        label: Bildunterschrift (optional)
+        type: string
+      - name: published
+        label: Veröffentlicht
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: willkommen
+    label: Willkommensgruß (Startseite)
+    type: file
+    path: _data/willkommen.yml
+    fields:
+      - name: anzeigen
+        label: Gruß anzeigen
+        type: boolean
+        default: true
+      - name: ueberschrift
+        label: Kleine Überschrift
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: video
+        label: Video oder Bild (optional)
+        type: file
+
+  - name: ueber-mich
+    label: Über mich
+    type: file
+    path: ueber-mich.md
+    fields:
+      - name: title
+        label: Titel
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: impressum
+    label: Impressum
+    type: file
+    path: impressum.md
+    fields:
+      - name: title
+        label: Titel
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: datenschutz
+    label: Datenschutz
+    type: file
+    path: datenschutz.md
+    fields:
+      - name: title
+        label: Titel
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
