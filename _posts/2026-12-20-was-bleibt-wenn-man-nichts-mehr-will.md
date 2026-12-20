@@ -6,7 +6,7 @@ thema: Spirituell
 
 Es gibt eine Liebe, die etwas braucht: Bestätigung, Nähe, ein Echo. Sie ist menschlich, und sie ist nicht schlecht. Aber sie ist nur der Anfang.
 
-Fast alle spirituellen Wege beschreiben eine andere Liebe. Sie fragt nicht zuerst, was sie bekommt. Sie entsteht dort, wo das eigene Ich leiser wird. In der Stille. Dann ist da kein Mangel mehr, nur Verbundenheit. Doch was verbindet sich dort? Etwas uns unbekanntes? Was kommt zum Vorschein, wenn ein Ego verschwindet? Hafez beschreibt das in einem Gedicht in etwa so:
+Fast alle spirituellen Wege beschreiben eine andere Liebe. Sie fragt nicht zuerst, was sie bekommt. Sie entsteht dort, wo das eigene Ich leiser wird. In der Stille. Dann ist da kein Mangel mehr, nur Verbundenheit. Doch was verbindet sich dort? Etwas uns Unbekanntes? Was kommt zum Vorschein, wenn ein Ego verschwindet? Hafez beschreibt das in einem Gedicht in etwa so:
 
 > Die Liebe kam  
 > und legte Feuer in mein Haus.  

@@ -75,6 +75,8 @@ img,video{max-width:100%;display:block}
 .mehr{font-size:14px;font-weight:500;padding:12px 0}
 .aufmacher{padding:40px 0;border-bottom:1px solid var(--linie);display:flex;flex-wrap:wrap;gap:12px 64px}
 .aufmacher-meta{flex:1 1 200px;padding-top:12px}
+/* rundes Bild unter Thema · Datum (Feld symbol, z. B. Kali) */
+.symbol-rund{display:block;width:104px;height:104px;margin-top:20px;border-radius:50%;object-fit:cover}
 .aufmacher-text{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .aufmacher h3{margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
 .anriss{margin:0;max-width:680px;font-family:var(--serif);font-size:19px;line-height:1.65;color:var(--text)}
@@ -131,7 +133,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
   .gruss{padding:20px}
   .artikel,.liste,.texte{margin-top:24px}
   .karte{padding-right:0}
-  .themen-liste a{font-size:24px}
+  .themen-liste a{font-size:24px} .symbol-rund{width:72px;height:72px;margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .einblenden{animation:none}

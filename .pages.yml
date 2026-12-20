@@ -40,6 +40,12 @@ content:
       - name: bild_text
         label: Bildunterschrift (optional)
         type: string
+      - name: symbol
+        label: Kleines rundes Bild auf der Startseite (optional)
+        type: image
+      - name: symbol_text
+        label: Beschreibung des runden Bildes (optional)
+        type: string
       - name: published
         label: Veröffentlicht
         type: boolean

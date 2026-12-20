@@ -6,7 +6,7 @@ thema: Sozial
 
 Liebe ist das Privateste überhaupt. Und doch sieht sie in jeder Epoche anders aus, weil sie in Verhältnissen stattfindet, die wir nicht selbst gewählt haben.
 
-Wer zwei Jobs hat, hat weniger Zeit für Liebe. Wer keine bezahlbare Wohnung findet, zieht nicht zusammen oder bleibt zusammen, obwohl es nicht mehr geht. Dating-Apps versprechen unendliche Auswahl und erzeugen dabei das Gefühl, es könnte immer noch jemand Besseres kommen. Logik von Markt und Wahl sind tief in unsere Gefühle eingesickert, sagt die Soziologin Eva Illouz. Wir vergleichen, optimieren und zögern, uns festzulegen.
+Wer zwei Jobs hat, hat weniger Zeit für Liebe. Wer keine bezahlbare Wohnung findet, zieht nicht zusammen oder bleibt zusammen, obwohl es nicht mehr geht. Dating-Apps versprechen unendliche Auswahl und erzeugen dabei das Gefühl, es könnte immer noch jemand Besseres kommen. Die Logik von Markt und Wahl ist tief in unsere Gefühle eingesickert, sagt die Soziologin Eva Illouz. Wir vergleichen, optimieren und zögern, uns festzulegen.
 
 Das heißt nicht, dass Liebe nur ein Produkt der Umstände wäre. Aber es heißt, dass Liebeskummer nicht immer nur persönliches Scheitern ist. Manchmal ist er auch ein Zeichen dafür, wie wenig Raum eine Gesellschaft für Bindung, Fürsorge und Zeit lässt.
 

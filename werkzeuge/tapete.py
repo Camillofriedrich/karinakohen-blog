@@ -46,14 +46,15 @@ for (c,r),a in grid.items():
         else:
             uses.append(f'<use href="#{a}" x="{cx-size/2:.1f}" y="{y-size/2:.1f}" width="{size}" height="{size}"/>')
         ranke(cx,y+size/2+6,y+DY-size/2-6,phase=0)
-def svg(animal_col,trail_col):
+def svg(animal_col,trail_col,deckung=1):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
       f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Drache: Font Awesome Free (CC BY 4.0); Affe: Microsoft Fluent Emoji (MIT) -->'
       f'<defs>{"".join(sym)}</defs>'
       +
+      f'<g opacity="{deckung}">'
       f'<g fill="none" stroke="{trail_col}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
       f'<g fill="{trail_col}">{"".join(leaves)}</g>'
-      f'<g fill="{animal_col}">{"".join(uses)}</g></svg>')
-open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#D5CCBC','#DFD8CB'))
+      f'<g fill="{animal_col}">{"".join(uses)}</g></g></svg>')
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.6))  # seit 20.12.: Rostrot, 60 % Deckung (vorher blass #D5CCBC/#DFD8CB)
 open('/tmp/tapete_dunkel.svg','w').write(svg('#1A1A1A','#555'))
 print(W,H)

@@ -40,7 +40,7 @@ layout: default
   {% else %}
     {% assign neu = site.posts.first %}
     <article class="aufmacher">
-      <div class="aufmacher-meta">{% include meta.html post=neu %}</div>
+      <div class="aufmacher-meta">{% include meta.html post=neu %}{% if neu.symbol and neu.symbol != "" %}<img class="symbol-rund" src="{{ neu.symbol | relative_url }}" alt="{{ neu.symbol_text | default: '' | escape }}" title="{{ neu.symbol_text | default: '' | escape }}" width="104" height="104">{% endif %}</div>
       <div class="aufmacher-text">
         <h3><a href="{{ neu.url | relative_url }}">{{ neu.title }}</a></h3>
         <p class="anriss">{% include vorschau.html post=neu woerter=45 %}</p>
