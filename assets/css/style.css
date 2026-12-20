@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute1') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute2') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
 a{color:var(--tinte);text-decoration:none}
 a:hover{color:var(--akzent)}
 a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
