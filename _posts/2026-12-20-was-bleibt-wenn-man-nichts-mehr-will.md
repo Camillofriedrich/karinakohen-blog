@@ -3,6 +3,8 @@ title: "Was bleibt, wenn man nichts mehr will"
 date: 2026-12-20 00:02:00 +0100
 thema: Spirituell
 symbol: /assets/img/textbilder/hafez.webp
+bild: /assets/img/baender/hafez.webp
+bild_text: "Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76 · Cleveland Museum of Art, gemeinfrei"
 symbol_text: "Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76 (Cleveland Museum of Art, gemeinfrei)"
 ---
 
