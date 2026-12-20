@@ -1,5 +1,5 @@
 import re, random, math
-names={'elefant':'GiElephant','affe':'FluentMonkey','kamel':'GiCamel','drache':'FaDragon','fuchs':'GiFox','hase':'GiRabbit','schildkroete':'GiTortoise'}
+names={'elefant':'GiElephant','affe':'FluentMonkey','kamel':'GiCamel','drache':'FluentDragon','fuchs':'GiFox','hase':'FluentRabbitFace','schildkroete':'GiTortoise'}
 sym=[]
 for k,f in names.items():
     s=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tiere',f+'.svg')).read()
@@ -48,13 +48,13 @@ for (c,r),a in grid.items():
         ranke(cx,y+size/2+6,y+DY-size/2-6,phase=0)
 def svg(animal_col,trail_col,deckung=1):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-      f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Drache: Font Awesome Free (CC BY 4.0); Affe: Microsoft Fluent Emoji (MIT) -->'
+      f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Affe, Drache, Hase: Microsoft Fluent Emoji (MIT) -->'
       f'<defs>{"".join(sym)}</defs>'
       +
       f'<g opacity="{deckung}">'
       f'<g fill="none" stroke="{trail_col}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
       f'<g fill="{trail_col}">{"".join(leaves)}</g>'
       f'<g fill="{animal_col}">{"".join(uses)}</g></g></svg>')
-open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.4))  # seit 20.12.: Rostrot, 40 % Deckung (60 % war Camilo zu intensiv) (vorher blass #D5CCBC/#DFD8CB)
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.3))  # seit 20.12.: Rostrot, 30 % Deckung (60 % zu intensiv, dann 40 %, dann 30 %) (vorher blass #D5CCBC/#DFD8CB)
 open('/tmp/tapete_dunkel.svg','w').write(svg('#1A1A1A','#555'))
 print(W,H)

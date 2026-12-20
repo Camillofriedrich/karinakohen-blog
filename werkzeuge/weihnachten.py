@@ -11,8 +11,8 @@ import pathlib
 import re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-TIERE = {'elefant': 'GiElephant', 'affe': 'FluentMonkey', 'kamel': 'GiCamel', 'drache': 'FaDragon',
-         'fuchs': 'GiFox', 'hase': 'GiRabbit', 'schildkroete': 'GiTortoise'}
+TIERE = {'elefant': 'GiElephant', 'affe': 'FluentMonkey', 'kamel': 'GiCamel', 'drache': 'FluentDragon',
+         'fuchs': 'GiFox', 'hase': 'FluentRabbitFace', 'schildkroete': 'GiTortoise'}
 FARBE_TIER = '#7D7364'
 
 # Sitz der Mütze je Tier (in Koordinaten des Tier-Bildes): Mitte der Krempe x, y, Drehung, Größe
@@ -20,9 +20,9 @@ SITZ = {
     'elefant':      (240, 86, -6, .78),
     'affe':         (9.8, 6.3, -6, .092),
     'kamel':        (414, 40, -12, .55),
-    'drache':       (500, 8, 6, .85),
+    'drache':       (11.2, 5.0, -8, .075),
     'fuchs':        (334, 104, 0, 1.05),
-    'hase':         (400, 120, 12, .66),
+    'hase':         (21.4, 2.0, 14, .062),
     'schildkroete': (448, 222, 10, .56),
 }
 
@@ -65,7 +65,7 @@ def main():
         bx0, by0 = min(vx, *xs) - rand, min(vy, *ys) - rand
         bx1, by1 = max(vx + vw, *xs) + rand, max(vy + vh, *ys) + rand
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bx0:.2f} {by0:.2f} {bx1 - bx0:.2f} {by1 - by0:.2f}">'
-               '<!-- Tier: game-icons.net (CC BY 3.0), Drache: Font Awesome Free (CC BY 4.0), Affe: Microsoft Fluent Emoji (MIT); Mütze ergänzt -->'
+               '<!-- Tier: game-icons.net (CC BY 3.0); Affe, Drache, Hase: Microsoft Fluent Emoji (MIT); Mütze ergänzt -->'
                f'<g fill="{FARBE_TIER}">{pfade}</g>{muetze(*sitz)}</svg>')
         (ziel / f'{name}.svg').write_text(svg)
 

@@ -2,6 +2,8 @@
 title: "Lieben ist ein Tu-Wort"
 date: 2026-12-20 00:03:00 +0100
 thema: Philosophisch
+symbol: /assets/img/textbilder/platon.webp
+symbol_text: "Platon, Ausschnitt aus Raffaels Schule von Athen, 1509–1511 (gemeinfrei)"
 ---
 
 Wir sagen, wir hätten uns verliebt – als wären wir krank geworden. Unser Magen spielt verrückt und wir können nicht mehr schlafen, als hätten wir von irgendwas zu viel geschluckt. Ein wundervolles Gefühl. Niemandem wollte man verwehren, das für immer zu fühlen.

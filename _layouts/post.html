@@ -14,7 +14,7 @@ layout: default
   </figure>
   {% endif %}
   <div class="fliesstext text-ende">
-    {% assign leer = content | strip_html | strip %}{% if leer == "" %}<div class="leerzeilen" aria-label="Noch leer – Platz zum Schreiben">{% for i in (1..12) %}<span></span>{% endfor %}</div>{% else %}{{ content }}{% endif %}
+    {% assign leer = content | strip_html | strip %}{% if leer == "" %}<div class="leerzeilen" aria-label="Noch leer – Platz zum Schreiben">{% for i in (1..12) %}<span>{% if forloop.first and page.zeilenanfang and page.zeilenanfang != "" %}<em class="zeilenanfang">{{ page.zeilenanfang | escape }}</em>{% endif %}</span>{% endfor %}</div>{% else %}{{ content }}{% endif %}
   </div>
   <footer class="artikel-fuss">
     <a href="{{ '/texte/' | relative_url }}">← Alle Texte</a>

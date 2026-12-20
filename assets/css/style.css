@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund) url('../img/tapete.svg?v=rot40') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--grund) url('../img/tapete.svg?v=rot30') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
 a{color:var(--tinte);text-decoration:none}
 a:hover{color:var(--akzent)}
 a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
@@ -37,7 +37,8 @@ img,video{max-width:100%;display:block}
 .leer{font-family:var(--serif);font-size:19px;color:var(--leise);margin:40px 0}
 /* leere Zeilen zum Selberschreiben (Text ohne Inhalt) */
 .leerzeilen{display:block}
-.leerzeilen>span{display:block;height:1.7em;border-bottom:1px solid var(--linie)}
+.leerzeilen>span{display:flex;align-items:flex-end;height:1.7em;border-bottom:1px solid var(--linie)}
+.zeilenanfang{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--text);padding-bottom:.12em;line-height:1.2}
 
 /* Startseite: Titel */
 .hero{padding-top:88px;padding-bottom:56px;display:flex;flex-direction:column;gap:24px}
