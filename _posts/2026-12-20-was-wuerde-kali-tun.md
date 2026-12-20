@@ -1,5 +1,5 @@
 ---
-title: "Was würde Kali sagen?"
+title: "Was würde Kali tun?"
 date: 2026-12-20 12:11:00 +0100
 thema: Spirituell
 bild: /assets/img/baender/kali.webp
