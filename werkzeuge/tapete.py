@@ -31,7 +31,14 @@ for attempt in range(2000):
     if not fail: break
 print('attempts',attempt)
 size=9
-uses=[];trail=[];leaves=[]
+# Goldene Raute um jedes Tier (seit 20.12., Camilos Wahl): Spitzen oben/unten, darüber und darunter
+# je ein goldener Punkt mit Abstand zur Raute und zur Linie; die Linie endet vor dem Punkt.
+GOLD='#B8913A'; GOLD_DECKUNG=.4
+RAUTE_H, RAUTE_B = 10.5, 8.5      # halbe Höhe / halbe Breite der Raute
+PUNKT_R, ABSTAND = .9, 2.2        # Punkt-Radius, Abstand Raute–Punkt und Punkt–Linie
+PUNKT_Y = RAUTE_H + ABSTAND + PUNKT_R
+LINIE_AB = PUNKT_Y + PUNKT_R + ABSTAND   # Abstand Tiermitte – Linienende
+uses=[];trail=[];leaves=[];rauten=[];punkte=[]
 def ranke(cx,y0,y1,phase):
     # Pékin: drei gerade Haarlinien, unterbrochen vom Motiv
     trail.append(f'M{cx:.1f} {y0:.1f}V{y1:.1f}')
@@ -45,7 +52,9 @@ for (c,r),a in grid.items():
             uses.append(f'<use href="#{a}" width="{size}" height="{size}" transform="translate({cx+size/2:.1f} {y-size/2:.1f}) scale(-1 1)"/>')
         else:
             uses.append(f'<use href="#{a}" x="{cx-size/2:.1f}" y="{y-size/2:.1f}" width="{size}" height="{size}"/>')
-        ranke(cx,y+size/2+6,y+DY-size/2-6,phase=0)
+        ranke(cx,y+LINIE_AB,y+DY-LINIE_AB,phase=0)
+        rauten.append(f'M{cx:.1f} {y-RAUTE_H:.1f}L{cx+RAUTE_B:.1f} {y:.1f}L{cx:.1f} {y+RAUTE_H:.1f}L{cx-RAUTE_B:.1f} {y:.1f}Z')
+        punkte += [f'<circle cx="{cx:.1f}" cy="{y-PUNKT_Y:.1f}" r="{PUNKT_R}"/>', f'<circle cx="{cx:.1f}" cy="{y+PUNKT_Y:.1f}" r="{PUNKT_R}"/>']
 def svg(animal_col,trail_col,deckung=1):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
       f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Affe, Drache, Hase: Microsoft Fluent Emoji (MIT) -->'
@@ -54,7 +63,9 @@ def svg(animal_col,trail_col,deckung=1):
       f'<g opacity="{deckung}">'
       f'<g fill="none" stroke="{trail_col}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
       f'<g fill="{trail_col}">{"".join(leaves)}</g>'
-      f'<g fill="{animal_col}">{"".join(uses)}</g></g></svg>')
+      f'<g fill="{animal_col}">{"".join(uses)}</g></g>'
+      f'<g opacity="{GOLD_DECKUNG}"><path fill="none" stroke="{GOLD}" stroke-width=".6" d="{" ".join(rauten)}"/>'
+      f'<g fill="{GOLD}">{"".join(punkte)}</g></g></svg>')
 open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.3))  # seit 20.12.: Rostrot, 30 % Deckung (60 % zu intensiv, dann 40 %, dann 30 %) (vorher blass #D5CCBC/#DFD8CB)
 open('/tmp/tapete_dunkel.svg','w').write(svg('#1A1A1A','#555'))
 print(W,H)
