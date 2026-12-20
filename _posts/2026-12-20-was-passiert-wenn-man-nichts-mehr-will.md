@@ -1,5 +1,5 @@
 ---
-title: "Was bleibt, wenn man nichts mehr will"
+title: "Was passiert, wenn man nichts mehr will"
 date: 2026-12-20 00:02:00 +0100
 thema: Spirituell
 symbol: /assets/img/textbilder/hafez.webp
