@@ -1,4 +1,4 @@
-"""Erzeugt den Titel „Karina Kohen Blog“ im Schreibmaschinen-Look (ohne Animation).
+"""Erzeugt den Titel „Karina Kohen .Blog“ im Schreibmaschinen-Look (ohne Animation).
 
 Jeder Buchstabe sieht aus wie einzeln angeschlagen: ungleich viel Tinte (Druck),
 leicht verrutscht (Höhe, seitlich), minimal schief, manche etwas verschmiert,
@@ -28,12 +28,12 @@ WOERTER = [
           ("i", .95, .022, 0, -.5, "fett"), ("n", .82, -.018, .005, .9, ""), ("a", 1, .008, -.006, -1.3, "doppelt")]),
     ("", [("K", .86, .02, 0, .6, ""), ("o", .72, -.014, .006, -1.1, ""), ("h", 1, .01, -.004, .8, "fett"),
           ("e", .8, -.022, .004, -.6, ""), ("n", .95, .014, -.005, 1.4, "fett")]),
-    ("akzent", [("B", 1, -.016, 0, -.9, "doppelt"), ("l", .78, .02, .005, .8, ""), ("o", .9, -.008, -.004, -1.4, ""),
+    ("akzent", [(".", .95, .01, 0, 0, ""), ("B", 1, -.016, 0, -.9, "doppelt"), ("l", .78, .02, .005, .8, ""), ("o", .9, -.008, -.004, -1.4, ""),
                 ("g", .85, .016, .004, 1, "fett")]),
 ]
 # Versatz der Farbband-Struktur je Buchstabe, damit keiner gleich aussieht
 MASKE = [(0, 0), (37, 61), (71, 13), (19, 83), (53, 29), (89, 47), (11, 37), (63, 71),
-         (29, 7), (79, 59), (43, 91), (5, 53), (67, 23), (23, 67), (97, 41)]
+         (29, 7), (79, 59), (43, 91), (31, 17), (5, 53), (67, 23), (23, 67), (97, 41)]
 
 
 def zahl(x):
@@ -59,7 +59,7 @@ def h1():
             spans += '<span class="cursor"></span>'
         k = "wort akzent" if klasse else "wort"
         teile.append(f'<span class="{k}" aria-hidden="true">{spans}</span>')
-    return '<h1 class="tippen" aria-label="Karina Kohen Blog">' + "".join(teile) + "</h1>"
+    return '<h1 class="tippen" aria-label="Karina Kohen .Blog">' + "".join(teile) + "</h1>"
 
 
 def farbband(n=96, seed=11):

@@ -1,6 +1,6 @@
 # karinakohen.blog
 
-Blog von Karina Kohen – Texte über Gesellschaft, Philosophie und Spirituelles.
+Blog von Karina Kohen – soziale, spirituelle und philosophische Texte.
 
 ## Schreiben
 
