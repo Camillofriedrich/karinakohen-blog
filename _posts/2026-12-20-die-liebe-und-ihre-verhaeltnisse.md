@@ -2,8 +2,8 @@
 title: "Die Liebe und ihre Verhältnisse"
 date: 2026-12-20 00:01:00 +0100
 thema: Sozial
-symbol: /assets/img/textbilder/mittagsruhe.webp
-symbol_text: "Vincent van Gogh, Mittagsruhe (nach Millet), 1889/90, Musée d’Orsay (gemeinfrei)"
+symbol: /assets/img/textbilder/aehrenleserinnen.webp
+symbol_text: "Jean-François Millet, Die Ährenleserinnen, 1857, Musée d’Orsay (gemeinfrei)"
 ---
 
 Liebe ist das Privateste überhaupt. Und doch sieht sie in jeder Epoche anders aus, weil sie in Verhältnissen stattfindet, die wir nicht selbst gewählt haben.
