@@ -1,4 +1,4 @@
-"""Erzeugt den Titel „Karina Kohen .Blog“ im Schreibmaschinen-Look (ohne Animation).
+"""Erzeugt den Titel „Karina Kohen.Blog“ im Schreibmaschinen-Look (ohne Animation).
 
 Jeder Buchstabe sieht aus wie einzeln angeschlagen: ungleich viel Tinte (Druck),
 leicht verrutscht (Höhe, seitlich), minimal schief, manche etwas verschmiert,
@@ -31,6 +31,11 @@ WOERTER = [
     ("akzent", [(".", .95, .01, 0, 0, ""), ("B", 1, -.016, 0, -.9, "doppelt"), ("l", .78, .02, .005, .8, ""), ("o", .9, -.008, -.004, -1.4, ""),
                 ("g", .85, .016, .004, 1, "fett")]),
 ]
+# Wie stark die Buchstaben verrutscht/schief sind (Höhe, seitlich, Drehung). Druck und Farbe bleiben.
+# 20.12.: auf Camilos Wunsch 40 % weniger Unregelmäßigkeit in der Lage → 0.6
+LAGE = 0.6
+# Wörter ohne Abstand an das vorige hängen (seit 20.12.: „Kohen.Blog“ ohne Leerzeichen)
+DRAN = {2}
 # Versatz der Farbband-Struktur je Buchstabe, damit keiner gleich aussieht
 MASKE = [(0, 0), (37, 61), (71, 13), (19, 83), (53, 29), (89, 47), (11, 37), (63, 71),
          (29, 7), (79, 59), (43, 91), (31, 17), (5, 53), (67, 23), (23, 67), (97, 41)]
@@ -47,19 +52,25 @@ def zahl(x):
 
 def h1():
     teile, i = [], 0
-    for klasse, buchstaben in WOERTER:
+    for nr, (klasse, buchstaben) in enumerate(WOERTER):
         spans = ""
         for b, d, y, x, r, art in buchstaben:
             mx, my = MASKE[i]
             i += 1
             k = f' class="{art}"' if art else ""
-            spans += (f'<span{k} style="--druck:{zahl(d)};--y:{zahl(y)}em;--x:{zahl(x)}em;'
-                      f'--r:{zahl(r)}deg;--mx:{mx}%;--my:{my}%">{b}</span>')
+            spans += (f'<span{k} style="--druck:{zahl(d)};--y:{zahl(y * LAGE)}em;--x:{zahl(x * LAGE)}em;'
+                      f'--r:{zahl(r * LAGE)}deg;--mx:{mx}%;--my:{my}%">{b}</span>')
         if klasse == "akzent":
             spans += '<span class="cursor"></span>'
         k = "wort akzent" if klasse else "wort"
-        teile.append(f'<span class="{k}" aria-hidden="true">{spans}</span>')
-    return '<h1 class="tippen" aria-label="Karina Kohen .Blog">' + "".join(teile) + "</h1>"
+        wort = f'<span class="{k}" aria-hidden="true">{spans}</span>'
+        if nr in DRAN:
+            vorher = teile.pop()
+            if not vorher.startswith('<span class="gruppe">'):
+                vorher = f'<span class="gruppe">{vorher}</span>'
+            wort = vorher[:-len("</span>")] + wort + "</span>"
+        teile.append(wort)
+    return '<h1 class="tippen" aria-label="Karina Kohen.Blog">' + "".join(teile) + "</h1>"
 
 
 def farbband(n=96, seed=11):
@@ -82,7 +93,7 @@ def farbband(n=96, seed=11):
 
 CSS = """/* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
 .tippen{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(34px,6vw,74px);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.6em;align-items:baseline}
-.tippen .wort{white-space:nowrap}
+.tippen .wort,.tippen .gruppe{white-space:nowrap}
 .tippen .akzent{color:var(--akzent)}
 .tippen .wort>span{display:inline-block;opacity:var(--druck,1);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));-webkit-mask-image:url(%(maske)s);mask-image:url(%(maske)s);-webkit-mask-size:1.4em;mask-size:1.4em;-webkit-mask-position:var(--mx,0) var(--my,0);mask-position:var(--mx,0) var(--my,0)}
 .tippen .fett{text-shadow:0 0 .7px currentColor}
