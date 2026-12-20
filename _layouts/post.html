@@ -13,7 +13,7 @@ layout: default
     {% if page.bild_text and page.bild_text != "" %}<figcaption>{{ page.bild_text | escape }}</figcaption>{% endif %}
   </figure>
   {% endif %}
-  <div class="fliesstext">
+  <div class="fliesstext text-ende">
     {% assign leer = content | strip_html | strip %}{% if leer == "" %}<div class="leerzeilen" aria-label="Noch leer – Platz zum Schreiben">{% for i in (1..12) %}<span></span>{% endfor %}</div>{% else %}{{ content }}{% endif %}
   </div>
   <footer class="artikel-fuss">

@@ -19,3 +19,7 @@ Aufruf: `python3 werkzeuge/tapete.py`
 `python3 werkzeuge/weihnachten.py` erzeugt `assets/img/weihnachten/<tier>.svg`: Kopien der Tapeten-Tiere mit Mini-Weihnachtsmütze (Sitz der Mütze je Tier oben im Skript). Die Tapete bleibt unverändert. `assets/js/flieger.js` lässt sie in zufälliger Richtung über die Seite fliegen: erstes nach ca. 5 s, dann ca. alle 4 s eins (höchstens 4 gleichzeitig), in 15 % der Fälle zwei, die sich kreuzen. An/aus: `weihnachten: true/false` in `_config.yml`. Wackelbild mit Mütze: `assets/uploads/camilo-weihnachten.webp` (in `_data/willkommen.yml` eingetragen; Original `camilo.webp` liegt daneben).
 
 Wackelbild-Mütze: `python3 werkzeuge/muetze.py assets/uploads/camilo.webp assets/uploads/camilo-weihnachten.webp` (Form und Platz oben im Skript).
+
+## Kali-Yantra (Schlusszeichen)
+
+`python3 werkzeuge/yantra.py` schreibt `assets/img/yantra.svg` (Rostrot). Erscheint per CSS (`.text-ende>p:last-child::after`) am Ende des letzten Absatzes jedes Artikels, nicht auf normalen Seiten.
