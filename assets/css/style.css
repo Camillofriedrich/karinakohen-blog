@@ -58,7 +58,7 @@ img,video{max-width:100%;display:block}
 /* Gruß */
 .gruss{background:var(--flaeche);padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:72px}
 .gruss-medium{flex:0 0 auto;width:180px;aspect-ratio:4/5;object-fit:cover}
-.gruss-medium.bild{object-fit:contain;object-position:50% 100%;height:120px;aspect-ratio:auto;width:auto}
+.gruss-medium.bild{object-fit:contain;object-position:50% 100%;height:108px;aspect-ratio:auto;width:auto}
 .flieger{position:fixed;left:0;top:0;z-index:50;pointer-events:none;height:auto;max-width:none}
 .wackeln{transform-origin:50% 100%;animation:wackeln .9s ease-in-out infinite}
 @keyframes wackeln{0%,100%{transform:rotate(-5deg) translateY(0)}25%{transform:rotate(0deg) translateY(-3px)}50%{transform:rotate(5deg) translateY(0)}75%{transform:rotate(0deg) translateY(-3px)}}
