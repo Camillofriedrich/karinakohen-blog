@@ -7,7 +7,7 @@ for k,f in names.items():
     paths=''.join('<path d="%s"/>'%d for d in re.findall(r'<path[^>]*\sd="([^"]+)"',s))
     paths=re.sub(r'\s(stroke|fill)="[^"]*"','',paths)
     sym.append(f'<symbol id="{k}" viewBox="{vb}">{paths}</symbol>')
-COLS,ROWS,DX,DY=8,6,72,168
+COLS,ROWS,DX,DY=16,6,36,168
 W,H=COLS*DX,ROWS*DY
 random.seed(7)
 animals=list(names)
@@ -30,7 +30,7 @@ for attempt in range(2000):
         if fail: break
     if not fail: break
 print('attempts',attempt)
-size=13
+size=9
 uses=[];trail=[];leaves=[]
 def ranke(cx,y0,y1,phase):
     # Pékin: drei gerade Haarlinien, unterbrochen vom Motiv
@@ -45,7 +45,7 @@ for (c,r),a in grid.items():
             uses.append(f'<use href="#{a}" width="{size}" height="{size}" transform="translate({cx+size/2:.1f} {y-size/2:.1f}) scale(-1 1)"/>')
         else:
             uses.append(f'<use href="#{a}" x="{cx-size/2:.1f}" y="{y-size/2:.1f}" width="{size}" height="{size}"/>')
-        ranke(cx,y+size/2+9,y+DY-size/2-9,phase=0)
+        ranke(cx,y+size/2+6,y+DY-size/2-6,phase=0)
 def svg(animal_col,trail_col):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
       f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Drache: Font Awesome Free (CC BY 4.0) -->'
