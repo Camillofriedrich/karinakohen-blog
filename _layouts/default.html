@@ -37,6 +37,6 @@
     </nav>
   </div>
 </footer>
-{% if site.weihnachten %}<script src="{{ '/assets/js/flieger.js' | relative_url }}" data-pfad="{{ '/assets/img/weihnachten/' | relative_url }}" defer></script>{% endif %}
+{% if site.weihnachten %}<script src="{{ '/assets/js/flieger.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-pfad="{{ '/assets/img/weihnachten/' | relative_url }}" data-version="{{ site.time | date: '%s' }}" defer></script>{% endif %}
 </body>
 </html>

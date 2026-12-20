@@ -4,6 +4,8 @@
 (function () {
   var skript = document.currentScript;
   var pfad = (skript && skript.getAttribute('data-pfad')) || '/assets/img/weihnachten/';
+  var version = skript && skript.getAttribute('data-version');
+  var versionsteil = version ? '?v=' + version : '';
   var tiere = ['elefant', 'affe', 'kamel', 'drache', 'fuchs', 'hase', 'schildkroete'];
   var unterwegs = 0;
 
@@ -32,7 +34,7 @@
     var strecke = hin + zurueck;
 
     var bild = document.createElement('img');
-    bild.src = pfad + tier + '.svg';
+    bild.src = pfad + tier + '.svg' + versionsteil;
     bild.alt = '';
     bild.setAttribute('aria-hidden', 'true');
     bild.className = 'flieger';
