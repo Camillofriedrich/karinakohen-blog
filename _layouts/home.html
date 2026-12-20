@@ -50,6 +50,7 @@ layout: default
     <div class="raster">
       {% for post in site.posts offset:1 limit:3 %}
       <article class="karte">
+        {% if post.symbol and post.symbol != "" %}<img class="symbol-rund" src="{{ post.symbol | relative_url }}" alt="{{ post.symbol_text | default: '' | escape }}" title="{{ post.symbol_text | default: '' | escape }}" width="64" height="64">{% endif %}
         {% include meta.html post=post %}
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         <p class="anriss klein">{% include vorschau.html post=post woerter=24 %}</p>

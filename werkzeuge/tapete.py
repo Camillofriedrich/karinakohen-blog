@@ -55,6 +55,6 @@ def svg(animal_col,trail_col,deckung=1):
       f'<g fill="none" stroke="{trail_col}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
       f'<g fill="{trail_col}">{"".join(leaves)}</g>'
       f'<g fill="{animal_col}">{"".join(uses)}</g></g></svg>')
-open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.6))  # seit 20.12.: Rostrot, 60 % Deckung (vorher blass #D5CCBC/#DFD8CB)
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.4))  # seit 20.12.: Rostrot, 40 % Deckung (60 % war Camilo zu intensiv) (vorher blass #D5CCBC/#DFD8CB)
 open('/tmp/tapete_dunkel.svg','w').write(svg('#1A1A1A','#555'))
 print(W,H)
