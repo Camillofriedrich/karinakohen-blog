@@ -104,8 +104,8 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 /* Bildband unter der Überschrift: schmaler Streifen 7:1 über die ganze Breite (Bilder in assets/img/baender/ schon passend zugeschnitten; andere Bilder werden mittig beschnitten) */
 .titelbild{margin:0 0 40px}
 .titelbild img{display:block;width:100%;height:auto;aspect-ratio:7/1;min-height:60px;object-fit:cover}
-/* Bildnachweis unter dem Band: klein und zurückhaltend, aber lesbar (20.12.: 12,5 → 10,5 px, Deckung 75 %) */
-.titelbild figcaption{margin-top:6px;font-family:var(--mono);font-size:10.5px;line-height:1.4;color:var(--leise);opacity:.75}
+/* Bildnachweis unter dem Band: klein und zurückhaltend, aber lesbar (20.12.: 12,5 → 10 px, Deckung 75 %) */
+.titelbild figcaption{margin-top:6px;font-family:var(--mono);font-size:10px;line-height:1.4;color:var(--leise);opacity:.75}
 .fliesstext{font-family:var(--serif);font-size:20px;line-height:1.7;color:var(--tinte)}
 .fliesstext p{margin:0 0 1.1em}
 /* Kali-Yantra als Schlusszeichen am Ende eines Textes (werkzeuge/yantra.py) */
