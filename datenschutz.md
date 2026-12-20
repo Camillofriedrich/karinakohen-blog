@@ -25,6 +25,6 @@ Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Ve
 
 Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc, Delapouite u. a.), Lizenz [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); Affe: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Lizenz MIT.
 
-Bilder zu den Texten (Ausschnitte): Raffael, „Die Schule von Athen“ (Platon, Aristoteles und weitere Philosophen), 1509–1511, Vatikanische Museen, gemeinfrei (über Wikimedia Commons); Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76, [Cleveland Museum of Art](https://www.clevelandart.org/art/2013.347.b), gemeinfrei (CC0); Jean-François Millet, „Die Ährenleserinnen“, 1857, Musée d’Orsay, gemeinfrei (über Wikimedia Commons).
+Bilder zu den Texten (Ausschnitte): Raffael, „Die Schule von Athen“ (Platon, Aristoteles und weitere Philosophen), 1509–1511, Vatikanische Museen, gemeinfrei (über Wikimedia Commons); Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76, [Cleveland Museum of Art](https://www.clevelandart.org/art/2013.347.b), gemeinfrei (CC0); Egon Schiele, „Häuser mit bunter Wäsche (Vorstadt II)“, 1914, gemeinfrei (über Wikimedia Commons).
 
 Kali (Ausschnitt): „The Goddess Kali, from a Kalighat album“, Kolkata, um 1890, [Cleveland Museum of Art](https://www.clevelandart.org/art/162442), gemeinfrei (CC0).

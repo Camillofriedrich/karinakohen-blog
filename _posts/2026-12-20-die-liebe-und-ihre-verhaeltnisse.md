@@ -2,8 +2,10 @@
 title: "Die Liebe und ihre Verhältnisse"
 date: 2026-12-20 00:01:00 +0100
 thema: Sozial
-symbol: /assets/img/textbilder/aehrenleserinnen.webp
-symbol_text: "Jean-François Millet, Die Ährenleserinnen, 1857, Musée d’Orsay (gemeinfrei)"
+bild: /assets/img/baender/schiele.webp
+bild_text: "Egon Schiele, Häuser mit bunter Wäsche (Vorstadt II), 1914 (Ausschnitt) · gemeinfrei"
+symbol: /assets/img/textbilder/schiele.webp
+symbol_text: "Egon Schiele, Häuser mit bunter Wäsche (Vorstadt II), 1914 (Ausschnitt, gemeinfrei)"
 ---
 
 Liebe ist das Privateste überhaupt. Und doch sieht sie in jeder Epoche anders aus, weil sie in Verhältnissen stattfindet, die wir nicht selbst gewählt haben.
