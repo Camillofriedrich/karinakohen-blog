@@ -23,7 +23,7 @@ Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Ve
 
 ## Bildnachweis
 
-Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc, Delapouite u. a.), Lizenz [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); Affe, Drache und Hase: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Lizenz MIT.
+Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc, Delapouite u. a.), Lizenz [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); Affe: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Lizenz MIT.
 
 Kleine Bilder zu den Texten (Ausschnitte): Raffael, „Die Schule von Athen“ (Platon), 1509–1511, Vatikanische Museen, gemeinfrei (über Wikimedia Commons); Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76, [Cleveland Museum of Art](https://www.clevelandart.org/art/2013.347.b), gemeinfrei (CC0); Jean-François Millet, „Die Ährenleserinnen“, 1857, Musée d’Orsay, gemeinfrei (über Wikimedia Commons).
 
