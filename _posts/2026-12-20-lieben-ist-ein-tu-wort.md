@@ -4,8 +4,12 @@ date: 2026-12-20 00:03:00 +0100
 thema: Philosophisch
 ---
 
-Wir sagen, wir hätten uns verliebt – als wäre uns etwas zugestoßen, wie ein Schnupfen oder ein Sonnenstich. Das Verlieben mag so sein. Die Liebe selbst ist es nicht. Erich Fromm hat das in „Die Kunst des Liebens“ zugespitzt: Lieben ist eine Tätigkeit, kein Zustand, in den man fällt. Man muss es üben wie ein Handwerk.
+Wir sagen, wir hätten uns verliebt – als wären wir krank geworden. Unser Magen spielt verrückt und wir können nicht mehr schlafen, als hätten wir von irgendwas zu viel geschluckt. Ein wundervolles Gefühl. Niemanden wollte man verwehren, das für immer zu fühlen.
 
-Platon erzählt im „Gastmahl“ zwei Geschichten. In der einen suchen halbierte Menschen ihre verlorene andere Hälfte. In der anderen steigt die Liebe Stufe um Stufe vom einen geliebten Menschen hinauf zum Schönen überhaupt. Die erste Geschichte ist uns vertrauter, wir hängen an der Vorstellung, dass irgendwo das fehlende Stück wartet. Die zweite ist unbequemer und vielleicht wahrer. Sie sagt: Liebe macht uns nicht vollständig, sie macht uns größer.
+Platon erzählt in einer Geschichte von halbierten Menschen, die ihre verlorenen Hälften suchen. Dann werden wir ganz und können uns fallen lassen, ohne etwas dafür zu tun. Eine selige Vorstellung. Alles wird dir abgenommen und du erlebst einen ewigen Rausch der Vollkommenheit.
 
-Dann wäre die eigentliche Frage nicht, ob ich den Richtigen gefunden habe. Sondern ob ich jemand bin, der lieben kann. Ob ich aufmerksam bin, geduldig, bereit, den anderen nicht zu besitzen, sondern zu sehen. Das ist mühsamer als Schicksal. Aber es liegt in unserer Hand.
+Und auf einmal passen aber die Hälften nicht mehr so richtig gut zusammen. Haben wir uns geirrt? Die Geschichte der Liebesbeziehungen wäre dann ein ewiges sich Aneinanderreihen von Irrtümern.
+
+Platon erzählt noch eine andere Geschichte. In dieser steigt die Liebe Stufe um Stufe von einem geliebten Menschen hinauf zum schönen überhaupt. Klingt auch schön, aber unbequemer. Hinaufsteigen klingt nach Arbeit. Nicht: Liebe macht uns vollständig, sondern: Liebe macht uns größer. Kein Zustand, sondern eine Entwicklung. Man fällt nicht, sondern man wächst.
+
+Dann wäre die Frage nicht, ob ich den Richtigen gefunden habe. Sondern ob ich jemand bin, der lieben kann. Ob ich aufmerksam bin, geduldig, bereit, den anderen nicht zu besitzen, sondern zu sehen. Und nicht minder wichtig: Auch mich selbst zu sehen. Das ist mühsamer als Schicksal. Aber dafür liegt es in unserer Hand.
