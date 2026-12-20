@@ -1,41 +1,60 @@
-"""Erzeugt den getippten Titel „Karina Kohen Blog“ (Schreibmaschinen-Anschläge).
+"""Erzeugt den Titel „Karina Kohen Blog“ im Schreibmaschinen-Look (ohne Animation).
+
+Jeder Buchstabe sieht aus wie einzeln angeschlagen: ungleich viel Tinte (Druck),
+leicht verrutscht (Höhe, seitlich), minimal schief, manche etwas verschmiert,
+zwei mit leichtem Doppelanschlag. Dazu eine fleckige Farbband-Struktur als Maske.
 
 Schreibt
-  - die <h1>-Zeile in _layouts/home.html (Buchstaben mit Anschlagszeit, Druck, Höhe)
+  - die <h1>-Zeile in _layouts/home.html
   - den Block zwischen /* TITEL-ANFANG */ und /* TITEL-ENDE */ in assets/css/style.css
+  (die Farbband-Struktur steckt als data:-Bild direkt im CSS – eine fehlende Maskendatei würde die Buchstaben unsichtbar machen)
 
 Aufruf aus dem Repo-Ordner:  python3 werkzeuge/titel.py
 """
+import base64
+import io
 import pathlib
 import re
 
+import numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
-# (Buchstabe, Anschlagszeit in s, Druck = Deckkraft der Tinte, Höhe in em)
+# Buchstabe, Druck (Deckkraft), Höhe (em), seitlich (em), Drehung (Grad), Art ("" | "fett" | "doppelt")
 WOERTER = [
-    ("", [("K", .30, .94, 0), ("a", .42, 1, -.008), ("r", .52, .9, .006),
-          ("i", .66, .97, 0), ("n", .75, .93, .01), ("a", .88, .99, -.004)]),
-    ("", [("K", 1.10, 1, -.006), ("o", 1.21, .91, .004), ("h", 1.34, .96, 0),
-          ("e", 1.43, .9, .008), ("n", 1.56, .98, -.01)]),
-    ("akzent", [("B", 1.80, 1, .004), ("l", 1.92, .93, 0), ("o", 2.03, .9, -.008),
-                ("g", 2.17, .97, .006)]),
+    ("", [("K", .93, -.012, 0, -.8, "fett"), ("a", 1, .018, .006, .6, ""), ("r", .74, -.006, -.004, 1.3, ""),
+          ("i", .95, .022, 0, -.5, "fett"), ("n", .82, -.018, .005, .9, ""), ("a", 1, .008, -.006, -1.3, "doppelt")]),
+    ("", [("K", .86, .02, 0, .6, ""), ("o", .72, -.014, .006, -1.1, ""), ("h", 1, .01, -.004, .8, "fett"),
+          ("e", .8, -.022, .004, -.6, ""), ("n", .95, .014, -.005, 1.4, "fett")]),
+    ("akzent", [("B", 1, -.016, 0, -.9, "doppelt"), ("l", .78, .02, .005, .8, ""), ("o", .9, -.008, -.004, -1.4, ""),
+                ("g", .85, .016, .004, 1, "fett")]),
 ]
-CURSOR_AB = 2.3      # Cursor erscheint nach dem letzten Buchstaben
-WALZE_HUB = .02     # wie weit Papier/Walze bei jedem Anschlag nachgibt (em)
-WALZE_ZURUECK = .05  # Sekunden, bis die Walze wieder ruht
+# Versatz der Farbband-Struktur je Buchstabe, damit keiner gleich aussieht
+MASKE = [(0, 0), (37, 61), (71, 13), (19, 83), (53, 29), (89, 47), (11, 37), (63, 71),
+         (29, 7), (79, 59), (43, 91), (5, 53), (67, 23), (23, 67), (97, 41)]
 
 
 def zahl(x):
     s = f"{x:.3f}".rstrip("0").rstrip(".")
-    return s.replace("0.", ".", 1) if s.startswith("0.") else s.replace("-0.", "-.", 1)
+    if s.startswith("0."):
+        return s[1:]
+    if s.startswith("-0."):
+        return "-" + s[2:]
+    return s
 
 
 def h1():
-    teile = []
+    teile, i = [], 0
     for klasse, buchstaben in WOERTER:
-        spans = "".join(
-            f'<span style="animation-delay:{t:.2f}s;--druck:{zahl(d)};--hoehe:{zahl(h)}em">{b}</span>'
-            for b, t, d, h in buchstaben)
+        spans = ""
+        for b, d, y, x, r, art in buchstaben:
+            mx, my = MASKE[i]
+            i += 1
+            k = f' class="{art}"' if art else ""
+            spans += (f'<span{k} style="--druck:{zahl(d)};--y:{zahl(y)}em;--x:{zahl(x)}em;'
+                      f'--r:{zahl(r)}deg;--mx:{mx}%;--my:{my}%">{b}</span>')
         if klasse == "akzent":
             spans += '<span class="cursor"></span>'
         k = "wort akzent" if klasse else "wort"
@@ -43,36 +62,32 @@ def h1():
     return '<h1 class="tippen" aria-label="Karina Kohen Blog">' + "".join(teile) + "</h1>"
 
 
-def walze():
-    zeiten = [t for _, bs in WOERTER for _, t, _, _ in bs]
-    dauer = CURSOR_AB
-    punkte = ["0%{transform:none}"]
-    for t in zeiten:
-        a = (t - .001) / dauer * 100
-        b = t / dauer * 100
-        c = min(t + WALZE_ZURUECK, dauer) / dauer * 100
-        punkte += [f"{a:.2f}%{{transform:none}}",
-                   f"{b:.2f}%{{transform:translateY({zahl(WALZE_HUB)}em)}}",
-                   f"{c:.2f}%{{transform:none}}"]
-    punkte.append("100%{transform:none}")
-    return "@keyframes walze{" + "".join(punkte) + "}"
+def farbband(n=96, seed=11):
+    """Kachelbare Struktur: weiß, Deckkraft schwankt fleckig zwischen ca. 55 % und 100 %."""
+    rng = np.random.default_rng(seed)
+    fein = gaussian_filter(rng.normal(size=(n, n)), .7, mode="wrap")
+    flecken = gaussian_filter(rng.normal(size=(n, n)), 5, mode="wrap")
+    fein /= fein.std()
+    flecken /= flecken.std()
+    t = .55 * flecken + .45 * fein
+    a = 1 - .45 * np.clip((t + .3) / 2.4, 0, 1) ** 1.3
+    a = np.clip(a, .55, 1)
+    la = np.zeros((n, n, 2), np.uint8)
+    la[..., 0] = 255
+    la[..., 1] = (a * 255).round().astype(np.uint8)
+    puffer = io.BytesIO()
+    Image.fromarray(la, "LA").save(puffer, "PNG")
+    return "data:image/png;base64," + base64.b64encode(puffer.getvalue()).decode()
 
 
 CSS = """/* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
-.tippen{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(34px,6vw,74px);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.6em;align-items:baseline;animation:walze %(dauer)ss linear both}
+.tippen{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(34px,6vw,74px);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.6em;align-items:baseline}
 .tippen .wort{white-space:nowrap}
 .tippen .akzent{color:var(--akzent)}
-.tippen .wort>span{display:inline-block;opacity:var(--druck,1);translate:0 var(--hoehe,0);animation:anschlag .18s linear both}
-.tippen .wort>.cursor{display:inline-block;width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:0;translate:none;animation:blinken 2.4s steps(1) %(cursor)ss 1 forwards}
-@keyframes anschlag{
-  0%%{opacity:0;transform:none;filter:none;text-shadow:none}
-  1%%{opacity:1;transform:translateY(.025em) scale(1.09);filter:blur(.5px);text-shadow:0 0 1px currentColor,0 0 2px currentColor}
-  22%%{opacity:1;transform:scale(.985);filter:none;text-shadow:0 0 .6px currentColor}
-  45%%{opacity:1;transform:scale(1.005)}
-  100%%{transform:none;filter:none;text-shadow:none}
-}
-@keyframes blinken{0%%,32%%{opacity:1}33%%,65%%{opacity:0}66%%,100%%{opacity:1}}
-%(walze)s
+.tippen .wort>span{display:inline-block;opacity:var(--druck,1);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));-webkit-mask-image:url(%(maske)s);mask-image:url(%(maske)s);-webkit-mask-size:1.4em;mask-size:1.4em;-webkit-mask-position:var(--mx,0) var(--my,0);mask-position:var(--mx,0) var(--my,0)}
+.tippen .fett{text-shadow:0 0 .7px currentColor}
+.tippen .doppelt{text-shadow:.035em .012em 0 color-mix(in srgb,currentColor 22%,transparent),0 0 .6px currentColor}
+.tippen .wort>.cursor{width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:.9;transform:translateY(.01em);-webkit-mask-image:none;mask-image:none}
 /* TITEL-ENDE */"""
 
 
@@ -85,7 +100,7 @@ def main():
 
     css = REPO / "assets/css/style.css"
     c = css.read_text()
-    block = CSS % {"dauer": zahl(CURSOR_AB), "cursor": zahl(CURSOR_AB), "walze": walze()}
+    block = CSS.replace("%(maske)s", farbband())
     c, n = re.subn(r"/\* TITEL-ANFANG.*?/\* TITEL-ENDE \*/", lambda m: block, c, flags=re.S)
     assert n == 1, "Marker im CSS fehlen"
     css.write_text(c)
