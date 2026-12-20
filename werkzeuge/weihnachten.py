@@ -1,0 +1,73 @@
+"""Weihnachts-Tiere: Kopien der Tapeten-Tiere mit Mini-Weihnachtsmütze (rot-weiß).
+
+Schreibt assets/img/weihnachten/<tier>.svg. Die Tapete selbst bleibt unverändert.
+Die Tiere fliegen per assets/js/flieger.js hin und wieder über die Seite
+(nur wenn in _config.yml `weihnachten: true` steht).
+
+Aufruf aus dem Repo-Ordner:  python3 werkzeuge/weihnachten.py
+"""
+import math
+import pathlib
+import re
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+TIERE = {'elefant': 'GiElephant', 'affe': 'GiMonkey', 'kamel': 'GiCamel', 'drache': 'FaDragon',
+         'fuchs': 'GiFox', 'hase': 'GiRabbit', 'schildkroete': 'GiTortoise'}
+FARBE_TIER = '#7D7364'
+
+# Sitz der Mütze je Tier (in Koordinaten des Tier-Bildes): Mitte der Krempe x, y, Drehung, Größe
+SITZ = {
+    'elefant':      (240, 86, -6, .78),
+    'affe':         (256, 66, -4, 1.35),
+    'kamel':        (414, 40, -12, .55),
+    'drache':       (500, 8, 6, .85),
+    'fuchs':        (334, 104, 0, 1.05),
+    'hase':         (400, 120, 12, .66),
+    'schildkroete': (448, 222, 10, .56),
+}
+
+# Mütze in eigenen Koordinaten: Krempe mittig um (0, 0), Spitze kippt nach rechts
+KEGEL = ('M-58,-4 C-60,-62 -24,-114 46,-110 C80,-106 100,-84 108,-48 '
+         'C96,-70 72,-78 58,-62 C46,-48 44,-24 46,-4 Z')
+KREMPE = ('M-68,-8 C-36,-20 36,-22 58,-10 C63,0 63,13 58,22 '
+          'C24,12 -34,14 -66,24 C-73,14 -73,2 -68,-8 Z')
+BOMMEL = (110, -44, 18)
+MUETZE_BOX = (-74, -114, 130, 26)  # x0, y0, x1, y1 (inkl. Bommel)
+
+
+def muetze(x, y, drehung, groesse):
+    return (f'<g transform="translate({x} {y}) rotate({drehung}) scale({groesse})">'
+            f'<path d="{KEGEL}" fill="#C4161C"/>'
+            f'<path d="M-30,-56 C-12,-86 14,-98 44,-98" fill="none" stroke="#E8494B" stroke-width="7" stroke-linecap="round"/>'
+            f'<path d="{KREMPE}" fill="#FFFFFF" stroke="#C9BFB1" stroke-width="4"/>'
+            f'<circle cx="{BOMMEL[0]}" cy="{BOMMEL[1]}" r="{BOMMEL[2]}" fill="#FFFFFF" stroke="#C9BFB1" stroke-width="4"/>'
+            '</g>')
+
+
+def ecken(x, y, drehung, groesse):
+    a = math.radians(drehung)
+    x0, y0, x1, y1 = MUETZE_BOX
+    for px, py in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+        px, py = px * groesse, py * groesse
+        yield x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a)
+
+
+def main():
+    ziel = REPO / 'assets/img/weihnachten'
+    ziel.mkdir(parents=True, exist_ok=True)
+    for name, datei in TIERE.items():
+        s = (REPO / 'werkzeuge/tiere' / f'{datei}.svg').read_text()
+        vx, vy, vw, vh = map(float, re.search(r'viewBox="([^"]+)"', s).group(1).split())
+        pfade = ''.join(f'<path d="{d}"/>' for d in re.findall(r'<path[^>]*\sd="([^"]+)"', s))
+        sitz = SITZ[name]
+        xs, ys = zip(*ecken(*sitz))
+        bx0, by0 = min(vx, *xs) - 4, min(vy, *ys) - 4
+        bx1, by1 = max(vx + vw, *xs) + 4, max(vy + vh, *ys) + 4
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bx0:.0f} {by0:.0f} {bx1 - bx0:.0f} {by1 - by0:.0f}">'
+               '<!-- Tier: game-icons.net (CC BY 3.0) bzw. Drache: Font Awesome Free (CC BY 4.0); Mütze ergänzt -->'
+               f'<g fill="{FARBE_TIER}">{pfade}</g>{muetze(*sitz)}</svg>')
+        (ziel / f'{name}.svg').write_text(svg)
+
+
+if __name__ == '__main__':
+    main()

@@ -13,3 +13,7 @@ Aufruf: `python3 werkzeuge/tapete.py`
 ## Logo (Auge)
 
 `python3 werkzeuge/logo.py PFAD/ZUM/FOTO.jpg B-film` erzeugt das Logo aus Karinas Farbfoto (liegt nicht im Repo). Varianten und Werte (Ausschnitt, Kanalmischung, Kurve, Randabdunklung, Korn) stehen oben im Skript. Ergebnis nach `assets/img/logo-auge.webp` kopieren.
+
+## Weihnachten
+
+`python3 werkzeuge/weihnachten.py` erzeugt `assets/img/weihnachten/<tier>.svg`: Kopien der Tapeten-Tiere mit Mini-Weihnachtsmütze (Sitz der Mütze je Tier oben im Skript). Die Tapete bleibt unverändert. `assets/js/flieger.js` lässt sie alle 20–45 s einzeln (selten zu zweit, sich kreuzend) über die Seite fliegen. An/aus: `weihnachten: true/false` in `_config.yml`. Wackelbild mit Mütze: `assets/uploads/camilo-weihnachten.webp` (in `_data/willkommen.yml` eingetragen; Original `camilo.webp` liegt daneben).
