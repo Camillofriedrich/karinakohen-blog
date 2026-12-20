@@ -1,5 +1,5 @@
 import re, random, math
-names={'elefant':'GiElephant','affe':'GiMonkey','kamel':'GiCamel','drache':'FaDragon','fuchs':'GiFox','hase':'GiRabbit','schildkroete':'GiTortoise'}
+names={'elefant':'GiElephant','affe':'FluentMonkey','kamel':'GiCamel','drache':'FaDragon','fuchs':'GiFox','hase':'GiRabbit','schildkroete':'GiTortoise'}
 sym=[]
 for k,f in names.items():
     s=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tiere',f+'.svg')).read()
@@ -7,7 +7,7 @@ for k,f in names.items():
     paths=''.join('<path d="%s"/>'%d for d in re.findall(r'<path[^>]*\sd="([^"]+)"',s))
     paths=re.sub(r'\s(stroke|fill)="[^"]*"','',paths)
     sym.append(f'<symbol id="{k}" viewBox="{vb}">{paths}</symbol>')
-COLS,ROWS,DX,DY=16,6,36,168
+COLS,ROWS,DX,DY=16,8,36,104
 W,H=COLS*DX,ROWS*DY
 random.seed(7)
 animals=list(names)
@@ -48,7 +48,7 @@ for (c,r),a in grid.items():
         ranke(cx,y+size/2+6,y+DY-size/2-6,phase=0)
 def svg(animal_col,trail_col):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-      f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Drache: Font Awesome Free (CC BY 4.0) -->'
+      f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Drache: Font Awesome Free (CC BY 4.0); Affe: Microsoft Fluent Emoji (MIT) -->'
       f'<defs>{"".join(sym)}</defs>'
       +
       f'<g fill="none" stroke="{trail_col}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'

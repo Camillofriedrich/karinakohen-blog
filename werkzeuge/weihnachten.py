@@ -11,14 +11,14 @@ import pathlib
 import re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-TIERE = {'elefant': 'GiElephant', 'affe': 'GiMonkey', 'kamel': 'GiCamel', 'drache': 'FaDragon',
+TIERE = {'elefant': 'GiElephant', 'affe': 'FluentMonkey', 'kamel': 'GiCamel', 'drache': 'FaDragon',
          'fuchs': 'GiFox', 'hase': 'GiRabbit', 'schildkroete': 'GiTortoise'}
 FARBE_TIER = '#7D7364'
 
 # Sitz der Mütze je Tier (in Koordinaten des Tier-Bildes): Mitte der Krempe x, y, Drehung, Größe
 SITZ = {
     'elefant':      (240, 86, -6, .78),
-    'affe':         (256, 66, -4, 1.35),
+    'affe':         (9.8, 6.3, -6, .092),
     'kamel':        (414, 40, -12, .55),
     'drache':       (500, 8, 6, .85),
     'fuchs':        (334, 104, 0, 1.05),
@@ -61,10 +61,11 @@ def main():
         pfade = ''.join(f'<path d="{d}"/>' for d in re.findall(r'<path[^>]*\sd="([^"]+)"', s))
         sitz = SITZ[name]
         xs, ys = zip(*ecken(*sitz))
-        bx0, by0 = min(vx, *xs) - 4, min(vy, *ys) - 4
-        bx1, by1 = max(vx + vw, *xs) + 4, max(vy + vh, *ys) + 4
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bx0:.0f} {by0:.0f} {bx1 - bx0:.0f} {by1 - by0:.0f}">'
-               '<!-- Tier: game-icons.net (CC BY 3.0) bzw. Drache: Font Awesome Free (CC BY 4.0); Mütze ergänzt -->'
+        rand = vw * .008
+        bx0, by0 = min(vx, *xs) - rand, min(vy, *ys) - rand
+        bx1, by1 = max(vx + vw, *xs) + rand, max(vy + vh, *ys) + rand
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bx0:.2f} {by0:.2f} {bx1 - bx0:.2f} {by1 - by0:.2f}">'
+               '<!-- Tier: game-icons.net (CC BY 3.0), Drache: Font Awesome Free (CC BY 4.0), Affe: Microsoft Fluent Emoji (MIT); Mütze ergänzt -->'
                f'<g fill="{FARBE_TIER}">{pfade}</g>{muetze(*sitz)}</svg>')
         (ziel / f'{name}.svg').write_text(svg)
 

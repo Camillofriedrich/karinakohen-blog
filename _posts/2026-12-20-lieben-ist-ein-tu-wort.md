@@ -1,7 +1,7 @@
 ---
 title: "Lieben ist ein Tu-Wort"
 date: 2026-12-20 00:03:00 +0100
-thema: Philosophie
+thema: Philosophisch
 ---
 
 Wir sagen, wir hätten uns verliebt – als wäre uns etwas zugestoßen, wie ein Schnupfen oder ein Sonnenstich. Das Verlieben mag so sein. Die Liebe selbst ist es nicht. Erich Fromm hat das in „Die Kunst des Liebens“ zugespitzt: Lieben ist eine Tätigkeit, kein Zustand, in den man fällt. Man muss es üben wie ein Handwerk.

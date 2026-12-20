@@ -1,7 +1,7 @@
 ---
 title: "Die Liebe und ihre Verhältnisse"
 date: 2026-12-20 00:01:00 +0100
-thema: Gesellschaft
+thema: Sozial
 ---
 
 Liebe gilt als das Privateste überhaupt. Und doch sieht sie in jeder Epoche anders aus, weil sie in Verhältnissen stattfindet, die wir nicht selbst gewählt haben.

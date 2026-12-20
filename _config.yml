@@ -48,9 +48,9 @@ defaults:
       permalink: /datenschutz/
 
 themen:
-  - Gesellschaft
-  - Philosophie
-  - Spirituelles
+  - Sozial
+  - Spirituell
+  - Philosophisch
 
 exclude:
   - werkzeuge

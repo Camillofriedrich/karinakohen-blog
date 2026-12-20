@@ -1,7 +1,7 @@
 ---
 title: "Was bleibt, wenn man nichts will"
 date: 2026-12-20 00:02:00 +0100
-thema: Spirituelles
+thema: Spirituell
 ---
 
 Es gibt eine Liebe, die etwas braucht: Bestätigung, Nähe, ein Echo. Sie ist menschlich, und sie ist nicht schlecht. Aber sie ist nur der Anfang.
