@@ -11,7 +11,7 @@ layout: default
 </section>
 
 {% if w.anzeigen and w.text != "" %}
-<section class="wrap" aria-label="Willkommen">
+<section class="wrap willkommen{% if site.weihnachten %} nur-weihnachten{% endif %}" aria-label="Willkommen">
   <div class="gruss{% if site.weihnachten %} geschenk{% endif %}">
     {% if w.video and w.video != "" %}
       {% assign endung = w.video | split: '.' | last | downcase %}

@@ -2,6 +2,7 @@
    das erste nach etwa 5 Sekunden, danach etwa alle 4 Sekunden eins; selten zwei, die sich kreuzen.
    Eingebunden nur, wenn _config.yml `weihnachten: true` hat. */
 (function () {
+  if (/nach-weihnachten/.test(document.documentElement.className)) return;  // ab 6.1.2027 keine Tiere mehr
   var skript = document.currentScript;
   var pfad = (skript && skript.getAttribute('data-pfad')) || '/assets/img/weihnachten/';
   var version = skript && skript.getAttribute('data-version');

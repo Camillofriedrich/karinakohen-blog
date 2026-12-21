@@ -175,3 +175,6 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 .geschenk-huelle.oeffnen .rechts{transform:translateX(52%)}
 @media (max-width:600px){.geschenk-huelle .senkrecht{width:48px;margin-left:-24px}.geschenk-huelle .waagrecht{height:48px;margin-top:-24px}}
 @media (prefers-reduced-motion:reduce){.geschenk-huelle .papier,.geschenk-huelle .schleife{transition:opacity .6s}.geschenk-huelle.oeffnen .papier{transform:none;opacity:0}}
+
+/* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
+html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}

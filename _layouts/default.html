@@ -10,9 +10,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}?v=auge2">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/favicon-192.png' | relative_url }}?v=auge2">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=auge2">
+{% if site.weihnachten %}<script>
+/* Weihnachten endet am 6. Januar 2027 (00:00 Uhr, Uhr des Besuchers): dann verschwinden Geschenk, fliegende Tiere und Grußbox
+   von selbst (Klasse html.nach-weihnachten). Test vorher: ?nachweihnachten in der Adresse. */
+(function(){var h=document.documentElement;if(new Date()>=new Date(2027,0,6)||/[?&]nachweihnachten/.test(location.search))h.className+=' nach-weihnachten';})();
+</script>{% endif %}
 {% if site.weihnachten and page.url == '/' %}<script>
 /* Weihnachten: Geschenk über der Startseite – einmal pro Sitzung; mit ?geschenk in der Adresse immer */
-(function(){try{var h=document.documentElement;if(/[?&]geschenk/.test(location.search))sessionStorage.removeItem('geschenk-offen');if(!sessionStorage.getItem('geschenk-offen'))h.className+=' geschenk-zu';}catch(e){}})();
+(function(){try{var h=document.documentElement;if(/nach-weihnachten/.test(h.className))return;if(/[?&]geschenk/.test(location.search))sessionStorage.removeItem('geschenk-offen');if(!sessionStorage.getItem('geschenk-offen'))h.className+=' geschenk-zu';}catch(e){}})();
 </script>{% endif %}
 {% feed_meta %}
 {% seo %}
