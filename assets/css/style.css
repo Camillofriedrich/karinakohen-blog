@@ -88,6 +88,10 @@ img,video{max-width:100%;display:block}
 /* rundes Bild unter Thema · Datum (Feld symbol, z. B. Kali) */
 .symbol-rund{display:block;width:104px;height:104px;margin-top:20px;border-radius:50%;object-fit:cover}
 .karte .symbol-rund{width:64px;height:64px;margin:0 0 4px}
+/* Bild-Streifen auf der Startseite (seit 21.12. statt runder Bilder): Feld `bild`, dasselbe Band wie im Artikel */
+.streifen-link{display:block}
+.streifen{display:block;width:100%;height:auto;aspect-ratio:7/1;object-fit:cover}
+.karte .streifen{aspect-ratio:4/1;margin-bottom:8px}
 .aufmacher-text{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .aufmacher h3{margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
 .anriss{margin:0;max-width:680px;font-family:var(--serif);font-size:19px;line-height:1.65;color:var(--text)}
@@ -145,7 +149,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
   .hero{padding-top:56px}
   .gruss{padding:20px} .gruss.geschenk{padding-right:76px} .gruss.geschenk::after{right:22px;width:32px}
   .artikel,.liste,.texte{margin-top:24px}
-  .karte{padding-right:0}
+  .karte{padding-right:0} .aufmacher .streifen{aspect-ratio:4/1}
   .themen-liste a{font-size:24px} .symbol-rund{width:72px;height:72px;margin-top:14px} .karte .symbol-rund{width:56px;height:56px;margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){

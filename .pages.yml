@@ -35,16 +35,16 @@ content:
         label: Vorschau (1–2 Sätze für die Startseite, optional)
         type: text
       - name: bild
-        label: Titelbild (optional)
+        label: Bild als schmaler Streifen – über dem Text und auf der Startseite (optional)
         type: image
       - name: bild_text
         label: Bildunterschrift (optional)
         type: string
       - name: symbol
-        label: Kleines rundes Bild auf der Startseite (optional)
+        label: Rundes Bild (wird derzeit nicht angezeigt)
         type: image
       - name: symbol_text
-        label: Beschreibung des runden Bildes (optional)
+        label: Beschreibung des runden Bildes (wird derzeit nicht angezeigt)
         type: string
       - name: published
         label: Veröffentlicht

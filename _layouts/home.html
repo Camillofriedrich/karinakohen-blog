@@ -40,8 +40,9 @@ layout: default
   {% else %}
     {% assign neu = site.posts.first %}
     <article class="aufmacher">
-      <div class="aufmacher-meta">{% include meta.html post=neu %}{% if neu.symbol and neu.symbol != "" %}<img class="symbol-rund" src="{{ neu.symbol | relative_url }}" alt="{{ neu.symbol_text | default: '' | escape }}" title="{{ neu.symbol_text | default: '' | escape }}" width="104" height="104">{% endif %}</div>
+      <div class="aufmacher-meta">{% include meta.html post=neu %}</div>
       <div class="aufmacher-text">
+        {% if neu.bild and neu.bild != "" %}<a class="streifen-link" href="{{ neu.url | relative_url }}" tabindex="-1" aria-hidden="true"><img class="streifen" src="{{ neu.bild | relative_url }}" alt="" title="{{ neu.bild_text | default: '' | escape }}"></a>{% endif %}
         <h3><a href="{{ neu.url | relative_url }}">{{ neu.title }}</a></h3>
         <p class="anriss">{% include vorschau.html post=neu woerter=45 %}</p>
       </div>
@@ -50,7 +51,7 @@ layout: default
     <div class="raster">
       {% for post in site.posts offset:1 limit:3 %}
       <article class="karte">
-        {% if post.symbol and post.symbol != "" %}<img class="symbol-rund" src="{{ post.symbol | relative_url }}" alt="{{ post.symbol_text | default: '' | escape }}" title="{{ post.symbol_text | default: '' | escape }}" width="64" height="64">{% endif %}
+        {% if post.bild and post.bild != "" %}<a class="streifen-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img class="streifen" src="{{ post.bild | relative_url }}" alt="" title="{{ post.bild_text | default: '' | escape }}"></a>{% endif %}
         {% include meta.html post=post %}
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         <p class="anriss klein">{% include vorschau.html post=post woerter=24 %}</p>
