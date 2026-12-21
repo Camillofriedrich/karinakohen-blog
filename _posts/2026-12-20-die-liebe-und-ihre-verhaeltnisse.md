@@ -1,7 +1,7 @@
 ---
 title: "Die Liebe und ihre Verhältnisse"
 date: 2026-12-20 00:01:00 +0100
-thema: Sozial
+thema: Polis
 bild: /assets/img/baender/schiele.webp
 bild_text: "Egon Schiele, Häuser mit bunter Wäsche (Vorstadt II), 1914 (Ausschnitt) · gemeinfrei"
 symbol: /assets/img/textbilder/schiele.webp

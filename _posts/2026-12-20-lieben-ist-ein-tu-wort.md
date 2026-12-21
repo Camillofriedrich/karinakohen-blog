@@ -1,7 +1,7 @@
 ---
 title: "Lieben ist ein Tu-Wort"
 date: 2026-12-20 00:03:00 +0100
-thema: Philosophisch
+thema: Psyche
 symbol: /assets/img/textbilder/platon.webp
 bild: /assets/img/baender/platon.webp
 bild_text: "Raffael, Die Schule von Athen (Ausschnitt), 1509–1511, Vatikanische Museen · gemeinfrei"

@@ -12,7 +12,7 @@ layout: default
 
 {% if w.anzeigen and w.text != "" %}
 <section class="wrap" aria-label="Willkommen">
-  <div class="gruss">
+  <div class="gruss{% if site.weihnachten %} geschenk{% endif %}">
     {% if w.video and w.video != "" %}
       {% assign endung = w.video | split: '.' | last | downcase %}
       {% if endung == 'mp4' or endung == 'webm' or endung == 'mov' %}
@@ -59,13 +59,4 @@ layout: default
     </div>
     {% endif %}
   {% endif %}
-</section>
-
-<section id="themen" class="themen" aria-label="Themen">
-  <div class="wrap themen-innen">
-    <h2 class="etikett hell">Themen</h2>
-    <div class="themen-liste">
-      {% for t in site.themen %}{% assign t_slug = t | slugify %}<a href="{{ '/themen/' | append: t_slug | append: '/' | relative_url }}">{{ t }}</a>{% endfor %}
-    </div>
-  </div>
 </section>

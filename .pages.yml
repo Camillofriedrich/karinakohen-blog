@@ -30,7 +30,7 @@ content:
         type: select
         required: true
         options:
-          values: [Sozial, Spirituell, Philosophisch]
+          values: [Spirit, Psyche, Polis]
       - name: vorschau
         label: Vorschau (1–2 Sätze für die Startseite, optional)
         type: text

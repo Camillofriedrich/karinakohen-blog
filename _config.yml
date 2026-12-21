@@ -48,9 +48,9 @@ defaults:
       permalink: /datenschutz/
 
 themen:
-  - Sozial
-  - Spirituell
-  - Philosophisch
+  - Spirit
+  - Psyche
+  - Polis
 
 exclude:
   - werkzeuge

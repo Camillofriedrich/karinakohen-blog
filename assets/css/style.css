@@ -33,7 +33,7 @@ img,video{max-width:100%;display:block}
 .etikett.schwarz{color:var(--tinte);font-size:14px}
 .etikett.hell{color:var(--grund);font-size:14px}
 .meta{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--leise)}
-.meta .thema{color:var(--akzent)}
+.meta .thema{color:var(--leise)}
 .leer{font-family:var(--serif);font-size:19px;color:var(--leise);margin:40px 0}
 /* leere Zeilen zum Selberschreiben (Text ohne Inhalt) */
 .leerzeilen{display:block}
@@ -68,6 +68,15 @@ img,video{max-width:100%;display:block}
 @keyframes wackeln{0%,100%{transform:rotate(-5deg) translateY(0)}25%{transform:rotate(0deg) translateY(-3px)}50%{transform:rotate(5deg) translateY(0)}75%{transform:rotate(0deg) translateY(-3px)}}
 .gruss-text{flex:999 1 160px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .gruss-satz{margin:0;font-family:var(--serif);font-size:20px;line-height:1.6}
+/* Weihnachten: rotes, glänzendes Geschenkband rechts über die Grußbox (Klasse .geschenk nur bei site.weihnachten) */
+.gruss.geschenk{position:relative;padding-right:150px}
+.gruss.geschenk::after{content:"";position:absolute;top:0;bottom:0;right:64px;width:40px;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(90,0,6,.45) 0,rgba(90,0,6,.45) 1px,rgba(255,190,190,.45) 2px,rgba(255,190,190,0) 4px,rgba(255,190,190,0) calc(100% - 4px),rgba(255,190,190,.4) calc(100% - 2px),rgba(90,0,6,.5) calc(100% - 1px)),
+    linear-gradient(90deg,rgba(70,0,4,.16) 0,rgba(255,255,255,0) 22%,rgba(255,235,235,.26) 44%,rgba(255,255,255,.08) 60%,rgba(70,0,4,0) 78%,rgba(70,0,4,.2) 100%),
+    linear-gradient(168deg,rgba(255,255,255,0) 18%,rgba(255,240,240,.22) 34%,rgba(255,255,255,0) 50%,rgba(255,255,255,0) 66%,rgba(255,240,240,.14) 79%,rgba(255,255,255,0) 92%),
+    #C4161C;
+  box-shadow:1px 0 3px rgba(40,0,0,.2),-1px 0 2px rgba(40,0,0,.12)}
 
 /* Neueste Texte */
 .texte{padding-top:32px;padding-bottom:56px;margin-bottom:88px}
@@ -129,12 +138,12 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 .eintraege li{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linie)}
 .eintraege time{font-family:var(--mono);font-size:13px;color:var(--leise);min-width:52px}
 .eintraege a{flex:1 1 280px;font-size:20px;font-weight:500;line-height:1.35}
-.thema-klein{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--akzent)}
+.thema-klein{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--leise)}
 
 @media (max-width:600px){
   .wrap{padding-left:20px;padding-right:20px}
   .hero{padding-top:56px}
-  .gruss{padding:20px}
+  .gruss{padding:20px} .gruss.geschenk{padding-right:76px} .gruss.geschenk::after{right:22px;width:32px}
   .artikel,.liste,.texte{margin-top:24px}
   .karte{padding-right:0}
   .themen-liste a{font-size:24px} .symbol-rund{width:72px;height:72px;margin-top:14px} .karte .symbol-rund{width:56px;height:56px;margin-top:0}
