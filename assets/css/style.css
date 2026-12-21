@@ -151,3 +151,23 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 @media (prefers-reduced-motion:reduce){
   .einblenden{animation:none}
 }
+
+/* Weihnachten: Geschenk beim Aufruf der Startseite (_layouts/default.html). Nur mit JS sichtbar. */
+.geschenk-huelle{display:none}
+html.geschenk-zu{overflow:hidden}
+html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1000;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute3') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
+.geschenk-huelle .links{clip-path:inset(0 50% 0 0)}
+.geschenk-huelle .rechts{clip-path:inset(0 0 0 50%)}
+.geschenk-huelle .band{position:absolute;background-color:#C4161C;box-shadow:0 0 4px rgba(40,0,0,.22)}
+.geschenk-huelle .senkrecht{top:0;bottom:0;left:50%;width:64px;margin-left:-32px;
+  background-image:linear-gradient(90deg,rgba(90,0,6,.45) 0,rgba(90,0,6,.45) 1px,rgba(255,190,190,.45) 2px,rgba(255,190,190,0) 4px,rgba(255,190,190,0) calc(100% - 4px),rgba(255,190,190,.4) calc(100% - 2px),rgba(90,0,6,.5) calc(100% - 1px)),linear-gradient(90deg,rgba(70,0,4,.16) 0,rgba(255,255,255,0) 22%,rgba(255,235,235,.26) 44%,rgba(255,255,255,.08) 60%,rgba(70,0,4,0) 78%,rgba(70,0,4,.2) 100%)}
+.geschenk-huelle .waagrecht{left:0;right:0;top:50%;height:64px;margin-top:-32px;
+  background-image:linear-gradient(180deg,rgba(90,0,6,.45) 0,rgba(90,0,6,.45) 1px,rgba(255,190,190,.45) 2px,rgba(255,190,190,0) 4px,rgba(255,190,190,0) calc(100% - 4px),rgba(255,190,190,.4) calc(100% - 2px),rgba(90,0,6,.5) calc(100% - 1px)),linear-gradient(180deg,rgba(70,0,4,.16) 0,rgba(255,255,255,0) 22%,rgba(255,235,235,.26) 44%,rgba(255,255,255,.08) 60%,rgba(70,0,4,0) 78%,rgba(70,0,4,.2) 100%)}
+.geschenk-huelle .schleife{position:fixed;left:50%;top:50%;width:min(340px,72vw);height:auto;transform:translate(-50%,-42%);transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .45s ease-in}
+.geschenk-huelle:hover .schleife{transform:translate(-50%,-42%) scale(1.03)}
+.geschenk-huelle.oeffnen .schleife{transform:translate(-50%,-160%) scale(.85) rotate(-8deg);opacity:0}
+.geschenk-huelle.oeffnen .links{transform:translateX(-52%)}
+.geschenk-huelle.oeffnen .rechts{transform:translateX(52%)}
+@media (max-width:600px){.geschenk-huelle .senkrecht{width:48px;margin-left:-24px}.geschenk-huelle .waagrecht{height:48px;margin-top:-24px}}
+@media (prefers-reduced-motion:reduce){.geschenk-huelle .papier,.geschenk-huelle .schleife{transition:opacity .6s}.geschenk-huelle.oeffnen .papier{transform:none;opacity:0}}

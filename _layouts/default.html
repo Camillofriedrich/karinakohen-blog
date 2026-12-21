@@ -10,11 +10,27 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}?v=auge2">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/favicon-192.png' | relative_url }}?v=auge2">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=auge2">
+{% if site.weihnachten and page.url == '/' %}<script>
+/* Weihnachten: Geschenk über der Startseite – einmal pro Sitzung; mit ?geschenk in der Adresse immer */
+(function(){try{var h=document.documentElement;if(/[?&]geschenk/.test(location.search))sessionStorage.removeItem('geschenk-offen');if(!sessionStorage.getItem('geschenk-offen'))h.className+=' geschenk-zu';}catch(e){}})();
+</script>{% endif %}
 {% feed_meta %}
 {% seo %}
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+{% if site.weihnachten and page.url == '/' %}<div class="geschenk-huelle" role="button" tabindex="0" aria-label="Geschenk öffnen">
+  <div class="papier links"><span class="band senkrecht"></span><span class="band waagrecht"></span></div>
+  <div class="papier rechts"><span class="band senkrecht"></span><span class="band waagrecht"></span></div>
+  <img class="schleife" src="{{ '/assets/img/weihnachten/schleife.svg' | relative_url }}?v=1" alt="">
+</div>
+<script>
+(function(){var g=document.querySelector('.geschenk-huelle');if(!g)return;var offen=false;
+function auf(){if(offen)return;offen=true;try{sessionStorage.setItem('geschenk-offen','1')}catch(e){}g.classList.add('oeffnen');
+setTimeout(function(){document.documentElement.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g)},1500);}
+g.addEventListener('click',auf);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}});
+if(document.documentElement.classList.contains('geschenk-zu'))g.focus({preventScroll:true});})();
+</script>{% endif %}
 <header class="kopf">
   <div class="wrap kopf-innen">
     <a class="marke" href="{{ '/' | relative_url }}">Karina Kohen</a>
