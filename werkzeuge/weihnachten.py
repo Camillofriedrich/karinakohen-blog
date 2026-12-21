@@ -20,7 +20,7 @@ SITZ = {
     'elefant':      (392, 96, 6, 1.4),     # 20.12.: auf den Kopf gerückt, 1,8× größer
     'affe':         (9.8, 6.3, -6, .092),
     'kamel':        (414, 40, -12, .99),   # 1,8× größer
-    'drache':       (262, 132, 0, .7),     # 21.12.: Wyvern (game-icons lorc/wyvern), Mütze gerade auf dem Kopf
+    'drache':       (262, 120, 0, .7),     # 21.12.: Wyvern (game-icons lorc/wyvern), Mütze gerade auf dem Kopf
     'fuchs':        (334, 104, 0, 1.05),
     'hase':         (372, 112, 0, .9),     # 21.12.: Hase sitzend (delapouite/rabbit), Mütze gerade auf dem Kopf
     'schildkroete': (448, 222, 10, 1.008),  # 1,8× größer
