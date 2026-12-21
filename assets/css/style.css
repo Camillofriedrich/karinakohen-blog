@@ -179,14 +179,23 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 /* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
-/* Weihnachten (21.12.): festliche Grußbox – großer Gruß in Rostrot, Baum hinter dem Wackelbild, Kugeln hängen vom oberen Rand */
-.gruss.festlich{position:relative;padding-top:78px;padding-bottom:30px;align-items:flex-end;overflow:hidden}
-.gruss-szene{position:relative;flex:0 0 auto;display:flex;align-items:flex-end;padding-left:26px;min-height:96px}
-.gruss-szene .baum{position:absolute;left:-14px;bottom:-4px;height:104px;width:auto;z-index:0}
-.gruss-szene .gruss-medium{position:relative;z-index:1}
-.gruss-titel{margin:0;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--akzent);font-size:clamp(22px,3.9vw,48px);line-height:1.08}
-.kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
-.kugel{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+/* Weihnachten (21.12., 2. Fassung): festliche Grußbox – Wackelbild, großer Gruß mit Schnee, Baum rechts, Kugeln vom oberen Rand; mittig */
+.gruss.festlich{position:relative;overflow:visible;padding:88px 40px 48px;justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
+.gruss.festlich .gruss-medium{flex:0 0 auto}
+.gruss-titel{position:relative;margin:0;flex:0 1 auto;max-width:9.2em;text-align:center;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--akzent);font-size:clamp(28px,6vw,76px);line-height:1.12}
+.gruss.festlich .baum{flex:0 0 auto;height:124px;width:auto}
+.kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none;z-index:2}
+.kugel{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
 .kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.85}
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
-@media (max-width:600px){.gruss.festlich{padding-top:64px}.gruss-titel{font-size:clamp(17px,5.4vw,26px)}.gruss-szene{min-height:80px;padding-left:20px}.gruss-szene .baum{height:86px;left:-10px}.kugel:nth-child(even){display:none}.kugel img{width:calc(var(--groesse)*.85)}}
+/* Schnee auf den Buchstaben (assets/js/schnee.js teilt den Text in einzelne Buchstaben) */
+.gruss-titel .b{position:relative;display:inline-block}
+.gruss-titel .b::before{content:"";position:absolute;left:var(--sl,6%);right:var(--sr,6%);top:var(--st,.19em);height:var(--sh,.12em);background:#fff;border-radius:var(--br,48% 52% 30% 30%/80% 75% 25% 25%);box-shadow:0 .5px 1.5px rgba(80,60,50,.28),inset 0 -1px 1px rgba(150,165,190,.35);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+@keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
+.flocke{position:absolute;width:var(--f,3px);height:var(--f,3px);border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(80,60,50,.35);pointer-events:none;z-index:3}
+@media (max-width:600px){
+  .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
+  .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(24px,8.6vw,38px)}
+  .gruss.festlich .baum{height:96px}
+  .kugel{--faden:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
+}

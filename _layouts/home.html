@@ -12,13 +12,11 @@ layout: default
 
 {% if w.anzeigen %}
 <section class="wrap willkommen{% if site.weihnachten %} nur-weihnachten{% endif %}" aria-label="Willkommen">
-  <div class="gruss{% if site.weihnachten %} geschenk festlich{% endif %}">
+  <div class="gruss{% if site.weihnachten %} festlich{% endif %}">
     {% if site.weihnachten %}<div class="kugeln" aria-hidden="true">
-      {% assign kugeln = "3,14,22,rot|10,30,18,gold|19,8,24,rost|29,26,20,gold|39,12,22,rot|49,34,18,rost|58,16,24,gold|67,28,20,rot|76,10,22,rost" | split: "|" %}
-      {% for k in kugeln %}{% assign w2 = k | split: "," %}<span class="kugel" style="left:{{ w2[0] }}%;--faden:{{ w2[1] }}px;--groesse:{{ w2[2] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[3] | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
+      {% assign kugeln = "2.5,238,26,rot,150|7.5,40,20,gold,0|12.5,8,24,gruen,20|19,52,18,rost,0|25.5,16,22,gold,34|32,36,20,rot,0|38.5,6,26,gruen,10|45,46,18,gold,0|51.5,18,22,rost,28|58,4,20,rot,0|64.5,34,24,gold,6|71,12,18,gruen,0|77.5,50,22,rot,30|85,22,20,rost,0|91.5,150,24,gruen,70|97,62,18,gold,0" | split: "|" %}
+      {% for k in kugeln %}{% assign w2 = k | split: "," %}<span class="kugel{% if w2[4] == '0' %} nur-gross{% endif %}" style="left:{{ w2[0] }}%;--faden:{{ w2[1] }}px;--faden-m:{{ w2[4] }}px;--groesse:{{ w2[2] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[3] | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
     </div>{% endif %}
-    <div class="gruss-szene">
-      {% if site.weihnachten %}<img class="baum" src="{{ '/assets/img/weihnachten/baum.png' | relative_url }}" alt="" aria-hidden="true">{% endif %}
     {% if w.video and w.video != "" %}
       {% assign endung = w.video | split: '.' | last | downcase %}
       {% if endung == 'mp4' or endung == 'webm' or endung == 'mov' %}
@@ -27,18 +25,23 @@ layout: default
       <img class="gruss-medium bild wackeln" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">
       {% endif %}
     {% endif %}
-    </div>
+    {% if site.weihnachten %}
+    <p class="gruss-titel" id="gruss-titel">{{ w.ueberschrift }}</p>
+    <img class="baum" src="{{ '/assets/img/weihnachten/baum.png' | relative_url }}" alt="" aria-hidden="true">
+    <script src="{{ '/assets/js/schnee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    {% else %}
     <div class="gruss-text">
-      <p class="{% if site.weihnachten %}gruss-titel{% else %}etikett{% endif %}">{{ w.ueberschrift | default: 'Ein Gruß zum Start' }}</p>
+      <p class="etikett">{{ w.ueberschrift | default: 'Ein Gruß zum Start' }}</p>
       {% if w.text and w.text != "" %}<p class="gruss-satz">{{ w.text | escape | newline_to_br }}</p>{% endif %}
     </div>
+    {% endif %}
   </div>
 </section>
 {% endif %}
 
-<section class="wrap texte blatt" aria-label="Neueste Texte">
+<section class="wrap texte blatt" aria-label="Frisch getippt">
   <div class="abschnitt-kopf">
-    <h2 class="etikett schwarz">Neueste Texte</h2>
+    <h2 class="etikett schwarz">Frisch getippt</h2>
     {% if site.posts.size > 4 %}<a class="mehr" href="{{ '/texte/' | relative_url }}">Alle Texte →</a>{% endif %}
   </div>
 
