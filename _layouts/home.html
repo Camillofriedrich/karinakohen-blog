@@ -14,7 +14,7 @@ layout: default
 <section class="wrap willkommen{% if site.weihnachten %} nur-weihnachten{% endif %}" aria-label="Willkommen">
   <div class="gruss{% if site.weihnachten %} festlich{% endif %}">
     {% if site.weihnachten %}<div class="kugeln" aria-hidden="true">
-      {% assign kugeln = "2.5,238,26,rot,150|7.5,40,20,gold,0|12.5,8,24,gruen,20|19,52,18,rost,0|25.5,16,22,gold,34|32,36,20,rot,0|38.5,6,26,gruen,10|45,46,18,gold,0|51.5,18,22,rost,28|58,4,20,rot,0|64.5,34,24,gold,6|71,12,18,gruen,0|77.5,50,22,rot,30|85,22,20,rost,0|91.5,150,24,gruen,70|97,62,18,gold,0" | split: "|" %}
+      {% assign kugeln = "2.5,280,26,rot,150|7.5,40,20,gold,0|12.5,8,24,gruen,20|19,52,18,rost,0|25.5,16,22,gold,34|32,36,20,rot,0|38.5,6,26,gruen,10|45,46,18,gold,0|51.5,18,22,rost,28|58,4,20,rot,0|64.5,34,24,gold,6|71,12,18,gruen,0|77.5,50,22,rot,30|85,22,20,rost,0|95.5,172,24,gruen,70|89.5,16,18,gold,0" | split: "|" %}
       {% for k in kugeln %}{% assign w2 = k | split: "," %}<span class="kugel{% if w2[4] == '0' %} nur-gross{% endif %}" style="left:{{ w2[0] }}%;--faden:{{ w2[1] }}px;--faden-m:{{ w2[4] }}px;--groesse:{{ w2[2] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[3] | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
     </div>{% endif %}
     {% if w.video and w.video != "" %}

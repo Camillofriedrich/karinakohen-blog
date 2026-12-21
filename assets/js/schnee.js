@@ -16,9 +16,9 @@
       var spitz = /[AVMW]/i.test(ch);
       s.style.setProperty('--sl', (spitz ? z(18, 26) : z(-10, 10)).toFixed(1) + '%');
       s.style.setProperty('--sr', (spitz ? z(18, 26) : z(-10, 10)).toFixed(1) + '%');
-      s.style.setProperty('--sh', z(.07, .17).toFixed(3) + 'em');
-      s.style.setProperty('--st', z(.17, .21).toFixed(3) + 'em');
-      s.style.setProperty('--br', [z(30,60),z(30,60),z(15,35),z(15,35)].map(function(v){return v.toFixed(0)+'%';}).join(' ') + ' / ' + [z(70,100),z(60,100),z(20,40),z(20,40)].map(function(v){return v.toFixed(0)+'%';}).join(' '));
+      s.style.setProperty('--sh', z(.09, .2).toFixed(3) + 'em');
+      s.style.setProperty('--sb', z(.29, .315).toFixed(3) + 'em');
+      s.style.setProperty('--br', [z(35,65),z(35,65),z(6,14),z(6,14)].map(function(v){return v.toFixed(0)+'%';}).join(' ') + ' / ' + [z(85,100),z(80,100),z(12,22),z(12,22)].map(function(v){return v.toFixed(0)+'%';}).join(' '));
       s.style.setProperty('--dauer', z(25, 80).toFixed(0) + 's');
       s.style.setProperty('--verz', z(0, 12).toFixed(1) + 's');
       w.appendChild(s); buchstaben.push(s);

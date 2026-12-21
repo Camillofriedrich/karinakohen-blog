@@ -190,7 +190,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
 /* Schnee auf den Buchstaben (assets/js/schnee.js teilt den Text in einzelne Buchstaben) */
 .gruss-titel .b{position:relative;display:inline-block}
-.gruss-titel .b::before{content:"";position:absolute;left:var(--sl,6%);right:var(--sr,6%);top:var(--st,.19em);height:var(--sh,.12em);background:#fff;border-radius:var(--br,48% 52% 30% 30%/80% 75% 25% 25%);box-shadow:0 .5px 1.5px rgba(80,60,50,.28),inset 0 -1px 1px rgba(150,165,190,.35);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .b::before{content:"";position:absolute;left:var(--sl,6%);right:var(--sr,6%);top:calc(var(--sb,.3em) - var(--sh,.12em));height:var(--sh,.12em);background:#fff;border-radius:var(--br,48% 52% 30% 30%/80% 75% 25% 25%);box-shadow:0 1px 1px rgba(80,60,50,.18),inset 0 -1.5px 1.5px rgba(150,165,190,.4);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 .flocke{position:absolute;width:var(--f,3px);height:var(--f,3px);border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(80,60,50,.35);pointer-events:none;z-index:3}
 @media (max-width:600px){
