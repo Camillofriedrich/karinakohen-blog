@@ -14,8 +14,8 @@ layout: default
 <section class="wrap willkommen{% if site.weihnachten %} nur-weihnachten{% endif %}" aria-label="Willkommen">
   <div class="gruss{% if site.weihnachten %} festlich{% endif %}">
     {% if site.weihnachten %}<div class="kugeln" aria-hidden="true">
-      {% assign kugeln = "2.5,280,26,rot,150|7.5,40,20,gold,0|12.5,8,24,gruen,20|19,52,18,rost,0|25.5,16,22,gold,34|32,36,20,rot,0|38.5,6,26,gruen,10|45,46,18,gold,0|51.5,18,22,rost,28|58,4,20,rot,0|64.5,34,24,gold,6|71,12,18,gruen,0|77.5,50,22,rot,30|85,22,20,rost,0|95.5,172,24,gruen,70|89.5,16,18,gold,0" | split: "|" %}
-      {% for k in kugeln %}{% assign w2 = k | split: "," %}<span class="kugel{% if w2[4] == '0' %} nur-gross{% endif %}" style="left:{{ w2[0] }}%;--faden:{{ w2[1] }}px;--faden-m:{{ w2[4] }}px;--groesse:{{ w2[2] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[3] | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
+      {% assign kugeln = "2.5,262,30,rot,150,n|6.5,70,24,gold,0,n|10.5,24,20,gruen,22,n|15,120,36,rost,0,n|19.5,40,22,gold,0,n|24,132,26,gold,0,v|28.5,16,18,rot,14,n|33,56,28,rost,0,n|37.5,100,22,gruen,0,h|42,42,32,gold,30,n|46.5,160,24,gruen,0,v|51,10,20,rot,0,n|55.5,48,30,rot,20,n|60,90,20,gold,0,h|64.5,22,24,gruen,0,n|69,118,22,gold,0,v|73.5,52,34,rost,26,n|78,14,12,gold,0,n|82.5,30,20,rot,0,n|87,56,26,gold,10,n|91.5,16,22,rost,0,n|98,200,28,gruen,90,n" | split: "|" %}
+      {% for k in kugeln %}{% assign w2 = k | split: "," %}<span class="kugel{% if w2[4] == '0' %} nur-gross{% endif %}{% if w2[5] == 'v' %} vor{% elsif w2[5] == 'h' %} hinter{% endif %}" style="left:{{ w2[0] }}%;--faden:{{ w2[1] }}px;--faden-m:{{ w2[4] }}px;--groesse:{{ w2[2] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[3] | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
     </div>{% endif %}
     {% if w.video and w.video != "" %}
       {% assign endung = w.video | split: '.' | last | downcase %}
@@ -27,7 +27,7 @@ layout: default
     {% endif %}
     {% if site.weihnachten %}
     <p class="gruss-titel" id="gruss-titel">{{ w.ueberschrift }}</p>
-    <img class="baum" src="{{ '/assets/img/weihnachten/baum.png' | relative_url }}" alt="" aria-hidden="true">
+    <div class="tanne" aria-hidden="true"><img src="{{ '/assets/img/weihnachten/tanne.svg' | relative_url }}" alt=""><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gold.svg' | relative_url }}" alt="" style="left:50%;top:24%;width:9%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-rot.svg' | relative_url }}" alt="" style="left:38%;top:42%;width:10%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gruen.svg' | relative_url }}" alt="" style="left:62%;top:46%;width:9%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gold.svg' | relative_url }}" alt="" style="left:30%;top:64%;width:11%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-rost.svg' | relative_url }}" alt="" style="left:54%;top:62%;width:10%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-rot.svg' | relative_url }}" alt="" style="left:72%;top:70%;width:10%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gruen.svg' | relative_url }}" alt="" style="left:44%;top:78%;width:9%"></div>
     <script src="{{ '/assets/js/schnee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% else %}
     <div class="gruss-text">
@@ -39,9 +39,9 @@ layout: default
 </section>
 {% endif %}
 
-<section class="wrap texte blatt" aria-label="Neueste Texte">
+<section class="wrap texte blatt" aria-label="Zuletzt">
   <div class="abschnitt-kopf">
-    <h2 class="etikett schwarz">Neueste Texte</h2>
+    <h2 class="etikett schwarz">Zuletzt</h2>
     {% if site.posts.size > 4 %}<a class="mehr" href="{{ '/texte/' | relative_url }}">Alle Texte →</a>{% endif %}
   </div>
 
