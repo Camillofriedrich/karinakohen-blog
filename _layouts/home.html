@@ -10,7 +10,7 @@ layout: default
   <p class="unterzeile">{{ site.description }}</p>
 </section>
 
-{% if w.anzeigen and w.text != "" %}
+{% if w.anzeigen %}
 <section class="wrap willkommen{% if site.weihnachten %} nur-weihnachten{% endif %}" aria-label="Willkommen">
   <div class="gruss{% if site.weihnachten %} geschenk festlich{% endif %}">
     {% if site.weihnachten %}<div class="kugeln" aria-hidden="true">
