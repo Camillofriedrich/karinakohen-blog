@@ -12,7 +12,7 @@ import re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 TIERE = {'elefant': 'GiElephant', 'affe': 'FluentMonkey', 'kamel': 'GiCamel', 'drache': 'GiDragonHead',
-         'fuchs': 'GiFox', 'hase': 'GiRabbitHead', 'schildkroete': 'GiTortoise'}
+         'fuchs': 'GiFox', 'hase': 'GiRabbitSitzend', 'schildkroete': 'GiTortoise'}
 FARBE_TIER = '#7D7364'
 
 # Sitz der Mütze je Tier (in Koordinaten des Tier-Bildes): Mitte der Krempe x, y, Drehung, Größe
@@ -22,7 +22,7 @@ SITZ = {
     'kamel':        (414, 40, -12, .99),   # 1,8× größer
     'drache':       (282, 122, -14, 1.116),  # 1,8× größer
     'fuchs':        (334, 104, 0, 1.05),
-    'hase':         (256, 246, 0, .94),    # 20.12.: mittig zwischen die Ohren, 1,8× größer
+    'hase':         (372, 112, 0, .9),     # 21.12.: Hase sitzend (delapouite/rabbit), Mütze gerade auf dem Kopf
     'schildkroete': (448, 222, 10, 1.008),  # 1,8× größer
 }
 
