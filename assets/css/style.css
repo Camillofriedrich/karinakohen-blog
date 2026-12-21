@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute4') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute5') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
 a{color:var(--tinte);text-decoration:none}
 a:hover{color:var(--akzent)}
 a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
@@ -160,7 +160,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 .geschenk-huelle{display:none}
 html.geschenk-zu{overflow:hidden}
 html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1000;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
-.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute4') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
+.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute5') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
 .geschenk-huelle .links{clip-path:inset(0 50% 0 0)}
 .geschenk-huelle .rechts{clip-path:inset(0 0 0 50%)}
 .geschenk-huelle .band{position:absolute;background-color:#C4161C;box-shadow:0 0 4px rgba(40,0,0,.22)}
