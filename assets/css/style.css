@@ -178,3 +178,15 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 
 /* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
+
+/* Weihnachten (21.12.): festliche Grußbox – großer Gruß in Rostrot, Baum hinter dem Wackelbild, Kugeln hängen vom oberen Rand */
+.gruss.festlich{position:relative;padding-top:78px;padding-bottom:30px;align-items:flex-end;overflow:hidden}
+.gruss-szene{position:relative;flex:0 0 auto;display:flex;align-items:flex-end;padding-left:26px;min-height:96px}
+.gruss-szene .baum{position:absolute;left:-14px;bottom:-4px;height:104px;width:auto;z-index:0}
+.gruss-szene .gruss-medium{position:relative;z-index:1}
+.gruss-titel{margin:0;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--akzent);font-size:clamp(22px,3.9vw,48px);line-height:1.08}
+.kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
+.kugel{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.85}
+.kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
+@media (max-width:600px){.gruss.festlich{padding-top:64px}.gruss-titel{font-size:clamp(17px,5.4vw,26px)}.gruss-szene{min-height:80px;padding-left:20px}.gruss-szene .baum{height:86px;left:-10px}.kugel:nth-child(even){display:none}.kugel img{width:calc(var(--groesse)*.85)}}
