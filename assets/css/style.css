@@ -189,15 +189,17 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
 .kugel{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
 .kugel.vor{z-index:3}.kugel.hinter{z-index:0}
-.kugel:nth-child(2n){--pd:3.4s;--pa:2.2deg;--pv:-1.3s}.kugel:nth-child(3n){--pd:4.6s;--pa:1.4deg;--pv:-2.1s}.kugel:nth-child(5n){--pd:5.3s;--pa:2.8deg;--pv:-.7s}.kugel:nth-child(7n){--pd:3.9s;--pa:1.8deg;--pv:-3s}
-@keyframes pendeln{from{transform:translateX(-50%) rotate(calc(-1 * var(--pa,1.8deg)))}to{transform:translateX(-50%) rotate(var(--pa,1.8deg))}}
-.kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.42}
+.kugel{--pd:2.6s;--pa:4deg}.kugel:nth-child(2n){--pd:2.2s;--pa:4.8deg;--pv:-1.1s}.kugel:nth-child(3n){--pd:3.1s;--pa:3.4deg;--pv:-1.9s}.kugel:nth-child(5n){--pd:3.5s;--pa:5.5deg;--pv:-.6s}.kugel:nth-child(7n){--pd:2.4s;--pa:3.8deg;--pv:-2.3s}
+@keyframes pendeln{from{transform:translateX(-50%) rotate(calc(-1 * var(--pa,4deg)))}to{transform:translateX(-50%) rotate(var(--pa,4deg))}}
+.kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.22}
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
 /* Schnee: Hauben nur auf den flachen Oberkanten (assets/js/schnee.js) */
 .gruss-titel .b{position:relative}
 .gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
-.gruss-titel .kappe{position:absolute;background:#fff;box-shadow:0 1px 1px rgba(80,60,50,.2),inset 0 -1.5px 1.5px rgba(150,165,190,.45);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .kappe,.tanne .kappe{position:absolute;background:#fff;box-shadow:0 1px 1px rgba(80,60,50,.2),inset 0 -1.5px 1.5px rgba(150,165,190,.45);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
+
+.flocke.hinten{z-index:0}
 .flocke{position:absolute;width:var(--f,3px);height:var(--f,3px);border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(80,60,50,.35);pointer-events:none;z-index:4}
 @media (max-width:600px){
   .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
