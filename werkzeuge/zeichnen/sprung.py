@@ -5,7 +5,7 @@ import pathlib, re, subprocess, sys
 from d import *
 import d as D
 from hase import oval, flausch
-from kanin import kopf_knick
+from kanin import kopf_lang
 TIERE = pathlib.Path(__file__).resolve().parent.parent / 'tiere'
 def lade(name):
     s = (TIERE / f'{name}.svg').read_text(); vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', s).group(1).split()]
@@ -87,7 +87,7 @@ def affe():
     return g.difference(voll.buffer(9)).union(kopf), (157,95,-6,1.47)
 def hase():
     # kleiner Hopser: runder Rücken, Hinterbein unter dem Körper geknickt, Vorderpfoten angezogen
-    k = kopf_knick(372,232,1.04)
+    k = kopf_lang(372,232,1.04)
     r = form([(100,350),(112,276),(166,222),(246,208),(326,232),(372,290),(362,346),(300,376),(210,392),(136,392)])
     vb = union(rohr([(338,316,34),(384,362,20),(424,356,15)]),oval(434,353,20,14,-8))
     vh = union(rohr([(308,336,30),(338,392,18),(378,394,14)]),oval(386,393,18,13,0))

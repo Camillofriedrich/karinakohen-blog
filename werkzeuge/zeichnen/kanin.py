@@ -72,7 +72,18 @@ def kopf_knick(x,y,s=1.0):
         g=g.difference(strich(t([(0,40),(e*9,51),(e*24,46)]),6.5))
     g=g.difference(form(t([(-13,20),(0,17),(13,20),(9,30),(0,36),(-9,30)])))
     return g.difference(strich(t([(0,30),(0,42)]),6.5))
-def k3(): return ueber(rumpf(),kopf_knick(322,232,1.12),8)
+def kopf_lang(x,y,s=1.0):
+    """von vorn, beide Ohren lang und gerade (22.12. abends, statt Knickohr)"""
+    t=T(x,y,0,s)
+    k=form(t([(0,-72),(44,-62),(74,-26),(86,18),(72,54),(38,72),(0,76),(-38,72),(-72,54),(-86,18),(-74,-26),(-44,-62)]))
+    P=[(-20,24),(-34,-50),(-32,-130),(-16,-188),(0,-204),(16,-188),(32,-130),(34,-50),(20,24)]; I=[(0,-30),(0,-95),(0,-160)]
+    g=union(k,ohrform(P,T(*t([(40,-48)])[0],13,s),I,(4,11,5)),ohrform(P,T(*t([(-40,-48)])[0],-13,s),I,(4,11,5)))
+    for e in(-1,1):
+        g=g.difference(oval(*t([(e*40,-2)])[0],13*s,15*s))
+        g=g.difference(strich(t([(0,40),(e*9,51),(e*24,46)]),6.5))
+    g=g.difference(form(t([(-13,20),(0,17),(13,20),(9,30),(0,36),(-9,30)])))
+    return g.difference(strich(t([(0,30),(0,42)]),6.5))
+def k3(): return ueber(rumpf(),kopf_lang(322,232,1.12),8)
 if __name__=='__main__':
     for n,f in dict(k1=k1,k2=k2,k3=k3,k4=k4).items():
         if len(sys.argv)<2 or n in sys.argv[1:]: schreibe(n,f(),1.8)

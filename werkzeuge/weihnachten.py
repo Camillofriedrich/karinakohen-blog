@@ -24,7 +24,7 @@ SITZ = {
     'kamel': (405, 56, -12, 0.80),
     'drache':       (370, 138, 8, .74),    # 22.12.: eigener fliegender Drache
     'fuchs': (370, 143, 0, 0.91),
-    'hase': (373, 205, 0, 0.93),
+    'hase': (367, 193, 0, .47),
     'schildkroete': (450, 208, 10, 1.008),  # 1,8× größer
 }
 
