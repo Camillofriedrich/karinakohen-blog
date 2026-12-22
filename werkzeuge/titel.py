@@ -98,7 +98,7 @@ CSS = """/* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
 .tippen .wort>span{display:inline-block;opacity:var(--druck,1);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));-webkit-mask-image:url(%(maske)s);mask-image:url(%(maske)s);-webkit-mask-size:1.4em;mask-size:1.4em;-webkit-mask-position:var(--mx,0) var(--my,0);mask-position:var(--mx,0) var(--my,0)}
 .tippen .fett{text-shadow:0 0 .7px currentColor}
 .tippen .doppelt{text-shadow:.035em .012em 0 color-mix(in srgb,currentColor 22%,transparent),0 0 .6px currentColor}
-.tippen .wort>.cursor{width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:.9;transform:translateY(.01em);-webkit-mask-image:none;mask-image:none}
+.tippen .wort>.cursor{width:.55em;height:.08em;margin-left:.08em;background:var(--tinte);opacity:.88;transform:translateY(.01em);-webkit-mask-position:61% 37%;mask-position:61% 37%}
 /* TITEL-ENDE */"""
 
 
