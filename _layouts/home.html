@@ -28,7 +28,7 @@ layout: default
     {% endif %}
     {% if site.weihnachten %}
     <p class="gruss-titel" id="gruss-titel" data-text="{{ w.ueberschrift | escape }}">{{ w.ueberschrift }}</p>
-    <span class="zweige" aria-hidden="true"><picture><source media="(max-width:600px)" srcset="{{ '/assets/img/weihnachten/tannenzweige-handy.webp' | relative_url }}"><img src="{{ '/assets/img/weihnachten/tannenzweige-desktop.webp' | relative_url }}" alt=""></picture></span>
+    <span class="zweige" aria-hidden="true"><picture><source media="(max-width:600px)" srcset="{{ '/assets/img/weihnachten/tannenzweige-handy.webp' | relative_url }}?v=2"><img src="{{ '/assets/img/weihnachten/tannenzweige-desktop.webp' | relative_url }}?v=2" alt=""></picture></span>
     <script src="{{ '/assets/js/schnee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% else %}
     <div class="gruss-text">
