@@ -247,12 +247,12 @@ html.dunkel body{background-color:#3D3D41}
 html.dunkel .unterzeile{color:#CFCAC0}
 html.dunkel .geschenk-huelle{--grund:#F7F5F0;--tinte:#1A1A1A;--leise:#5C5C57;--linie:#CFC9BE;--akzent:#A8432A}
 .kerze,.kerzen-licht{display:none}
-html.kerze .kerze{display:block;position:fixed;left:max(8px,calc(50% - 650px));bottom:18px;width:76px;height:76px;z-index:60;pointer-events:none}
+html.kerze-an .kerze{display:block;position:fixed;left:max(8px,calc(50% - 650px));bottom:18px;width:76px;height:76px;z-index:60;pointer-events:none}
 .kerze img{position:absolute;display:block}
 .kerze .koerper{inset:0;width:100%;height:100%}
 .kerze .flamme{left:34.4%;top:3.1%;width:31.25%;height:auto;transform-origin:50% 92%;animation:flackern 2.6s ease-in-out infinite}
 @keyframes flackern{0%,100%{transform:scale(1,1) rotate(0)}20%{transform:scale(.95,1.07) rotate(-2.5deg)}45%{transform:scale(1.04,.94) rotate(1.5deg)}70%{transform:scale(.97,1.05) rotate(-1deg)}85%{transform:scale(1.02,.97) rotate(2deg)}}
-html.kerze .kerzen-licht{display:block;position:fixed;left:calc(max(8px,calc(50% - 650px)) + 38px);bottom:78px;width:1800px;height:1800px;transform:translate(-50%,50%);border-radius:50%;
+html.kerze-an .kerzen-licht{display:block;position:fixed;left:calc(max(8px,calc(50% - 650px)) + 38px);bottom:78px;width:1800px;height:1800px;transform:translate(-50%,50%);border-radius:50%;
   background:radial-gradient(circle,rgba(255,200,125,.42) 0%,rgba(255,176,96,.2) 14%,rgba(255,150,80,.08) 32%,rgba(255,140,70,0) 55%);mix-blend-mode:screen;pointer-events:none;z-index:59;animation:schein 3.2s ease-in-out infinite alternate}
 @keyframes schein{0%{opacity:.85}30%{opacity:1}55%{opacity:.9}80%{opacity:.98}100%{opacity:.88}}
-@media (max-width:600px){html.kerze .kerze{width:54px;height:54px;left:6px;bottom:10px} html.kerze .kerzen-licht{left:33px;bottom:54px;width:1100px;height:1100px}}
+@media (max-width:600px){html.kerze-an .kerze{width:54px;height:54px;left:6px;bottom:10px} html.kerze-an .kerzen-licht{left:33px;bottom:54px;width:1100px;height:1100px}}
