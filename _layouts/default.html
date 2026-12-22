@@ -24,17 +24,32 @@
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-{% if site.weihnachten and page.url == '/' %}<div class="geschenk-huelle" role="button" tabindex="0" aria-label="Geschenk öffnen">
+{% if site.weihnachten and page.url == '/' %}<div class="geschenk-huelle" role="dialog" aria-label="Geschenk">
   <div class="papier links"><span class="band senkrecht"></span><span class="band waagrecht"></span></div>
   <div class="papier rechts"><span class="band senkrecht"></span><span class="band waagrecht"></span></div>
   <img class="schleife" src="{{ '/assets/img/weihnachten/schleife.svg' | relative_url }}?v=1" alt="">
+  <span class="schnur"></span>
+  <form class="anhaenger" autocomplete="off">
+    <img class="drache" src="{{ '/assets/img/weihnachten/drache.svg' | relative_url }}" alt="">
+    <label for="raetsel">Wen liebt der Drache?</label>
+    <div class="zeile"><input id="raetsel" name="raetsel" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">Öffnen</button></div>
+    <p class="hinweis" aria-live="polite"></p>
+  </form>
 </div>
 <script>
-(function(){var g=document.querySelector('.geschenk-huelle');if(!g)return;var offen=false;
-function auf(){if(offen)return;offen=true;try{sessionStorage.setItem('geschenk-offen','1')}catch(e){}g.classList.add('oeffnen');
-setTimeout(function(){document.documentElement.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g)},1500);}
-g.addEventListener('click',auf);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();auf();}});
-if(document.documentElement.classList.contains('geschenk-zu'))g.focus({preventScroll:true});})();
+/* Geschenk: erst das Rätsel (Antwort: Affe), dann geht das Papier nach links und rechts auf */
+(function(){var g=document.querySelector('.geschenk-huelle');if(!g)return;var h=document.documentElement,offen=false;
+var a=g.querySelector('.anhaenger'),s=g.querySelector('.schnur'),i=a.querySelector('input'),hinweis=a.querySelector('.hinweis');
+function schnur(){var r=a.getBoundingClientRect(),cx=innerWidth/2,cy=innerHeight/2+6,dx=r.left+16-cx,dy=r.top+22-cy;
+s.style.left=cx+'px';s.style.top=cy+'px';s.style.width=Math.hypot(dx,dy)+'px';s.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';}
+schnur();addEventListener('resize',schnur);
+a.addEventListener('submit',function(e){e.preventDefault();if(offen)return;
+  var w=i.value.toLowerCase().replace(/[^a-zäöüß]+/g,' ').trim().split(' ');
+  if(w.indexOf('affe')>-1||w.indexOf('affen')>-1){offen=true;try{sessionStorage.setItem('geschenk-offen','1')}catch(x){}i.blur();g.classList.add('oeffnen');
+    setTimeout(function(){h.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g)},1500);}
+  else{hinweis.textContent=i.value.trim()?'Nein … rat noch mal.':'Erst raten, dann öffnen.';a.classList.remove('falsch');void a.offsetWidth;a.classList.add('falsch');i.select();}
+});
+if(h.classList.contains('geschenk-zu'))setTimeout(function(){i.focus({preventScroll:true})},400);})();
 </script>{% endif %}
 <header class="kopf">
   <div class="wrap kopf-innen">

@@ -159,7 +159,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 /* Weihnachten: Geschenk beim Aufruf der Startseite (_layouts/default.html). Nur mit JS sichtbar. */
 .geschenk-huelle{display:none}
 html.geschenk-zu{overflow:hidden}
-html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1000;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1000;outline:none}
 .geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute5') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
 .geschenk-huelle .links{clip-path:inset(0 50% 0 0)}
 .geschenk-huelle .rechts{clip-path:inset(0 0 0 50%)}
@@ -169,13 +169,29 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 .geschenk-huelle .waagrecht{left:0;right:0;top:50%;height:64px;margin-top:-32px;
   background-image:linear-gradient(180deg,rgba(90,0,6,.45) 0,rgba(90,0,6,.45) 1px,rgba(255,190,190,.45) 2px,rgba(255,190,190,0) 4px,rgba(255,190,190,0) calc(100% - 4px),rgba(255,190,190,.4) calc(100% - 2px),rgba(90,0,6,.5) calc(100% - 1px)),linear-gradient(180deg,rgba(70,0,4,.16) 0,rgba(255,255,255,0) 22%,rgba(255,235,235,.26) 44%,rgba(255,255,255,.08) 60%,rgba(70,0,4,0) 78%,rgba(70,0,4,.2) 100%)}
 .geschenk-huelle .schleife{position:fixed;left:50%;top:50%;width:min(340px,72vw);height:auto;transform:translate(-50%,-42%);transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .45s ease-in}
-.geschenk-huelle:hover .schleife{transform:translate(-50%,-42%) scale(1.03)}
 .geschenk-huelle.oeffnen .schleife{transform:translate(-50%,-160%) scale(.85) rotate(-8deg);opacity:0}
 .geschenk-huelle.oeffnen .links{transform:translateX(-52%)}
 .geschenk-huelle.oeffnen .rechts{transform:translateX(52%)}
 @media (max-width:600px){.geschenk-huelle .senkrecht{width:48px;margin-left:-24px}.geschenk-huelle .waagrecht{height:48px;margin-top:-24px}}
 @media (prefers-reduced-motion:reduce){.geschenk-huelle .papier,.geschenk-huelle .schleife{transition:opacity .6s}.geschenk-huelle.oeffnen .papier{transform:none;opacity:0}}
 
+/* Geschenkanhänger mit Rätsel (seit 22.12.) */
+.geschenk-huelle .schnur{position:fixed;height:1px;background:#B8913A;transform-origin:0 50%;z-index:1;transition:opacity .25s}
+.geschenk-huelle .anhaenger{position:fixed;left:calc(50% + 74px);top:calc(50% + 96px);z-index:2;width:260px;box-sizing:border-box;padding:16px 18px 14px 42px;margin:0;background:#FBF9F4;color:var(--tinte);transform:rotate(-5deg);transform-origin:14px 22px;
+  clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px),0 18px);filter:drop-shadow(0 3px 6px rgba(40,20,10,.25));transition:transform .7s cubic-bezier(.5,0,.8,.3)}
+.geschenk-huelle .anhaenger::before{content:"";position:absolute;left:10px;top:16px;width:9px;height:9px;border-radius:50%;background:#C9C2B6;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.geschenk-huelle .anhaenger .drache{position:absolute;right:12px;top:10px;width:34px;height:auto;opacity:.75}
+.geschenk-huelle .anhaenger label{display:block;font-family:'Parisienne',cursive;font-size:27px;line-height:1.15;color:var(--akzent);padding-right:34px}
+.geschenk-huelle .anhaenger .zeile{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.geschenk-huelle .anhaenger input{flex:1;min-width:0;font:16px var(--mono);border:0;border-bottom:1px solid var(--linie);background:transparent;padding:3px 0;color:var(--tinte);outline:none;border-radius:0}
+.geschenk-huelle .anhaenger input:focus{border-bottom-color:var(--akzent)}
+.geschenk-huelle .anhaenger button{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:var(--akzent);padding:4px 0;cursor:pointer}
+.geschenk-huelle .anhaenger .hinweis{margin:6px 0 0;min-height:1.3em;font:13px var(--mono);color:var(--leise)}
+.geschenk-huelle .anhaenger.falsch{animation:wackelnein .45s}
+@keyframes wackelnein{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-5px}80%{translate:3px}}
+.geschenk-huelle.oeffnen .anhaenger{transform:translateY(110vh) rotate(24deg)}
+.geschenk-huelle.oeffnen .schnur{opacity:0}
+@media (max-width:600px){.geschenk-huelle .anhaenger{left:calc(50% - 120px);top:calc(50% + 84px);width:240px}}
 /* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
