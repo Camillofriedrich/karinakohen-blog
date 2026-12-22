@@ -20,11 +20,11 @@ FARBE_TIER = '#7D7364'
 # Sitz der Mütze je Tier (in Koordinaten des Tier-Bildes): Mitte der Krempe x, y, Drehung, Größe
 SITZ = {
     'elefant': (416, 109, 6, 1.26),
-    'affe': (157, 66, -6, 1.42),
+    'affe': (152, 51, -6, 1.45),
     'kamel': (405, 56, -12, 0.80),
     'drache':       (370, 138, 8, .74),    # 22.12.: eigener fliegender Drache
     'fuchs': (370, 143, 0, 0.91),
-    'hase': (402, 210, 0, 1.00),
+    'hase': (373, 205, 0, 0.93),
     'schildkroete': (450, 208, 10, 1.008),  # 1,8× größer
 }
 
