@@ -197,8 +197,8 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
-.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(60% 50% at 58% 45%,rgba(78,96,134,.32),rgba(78,96,134,0) 72%),linear-gradient(180deg,#1D263A 0%,#25314B 40%,#2D3B58 75%,#34435F 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
-.gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
+.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 101px);background:radial-gradient(60% 50% at 58% 45%,rgba(78,96,134,.32),rgba(78,96,134,0) 72%),linear-gradient(180deg,#1D263A 0%,#25314B 40%,#2D3B58 75%,#34435F 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
+.gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:105px}
 .gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:7.8em;text-wrap:balance;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;color:#EBCFC2;font-size:clamp(40px,8vw,100px);line-height:1.18}
 /* Gegenlicht (seit 22.12.): neutral weißer, schwacher Lichtschein (vorher warm, dann bläulich) entlang der Buchstaben, wie von hinten angestrahlt.
    Eigene Textkopie dahinter (::before, unsichtbare Schrift + text-shadow) – ein filter auf dem Gruß leuchtete in Safari nur beim F */
@@ -214,23 +214,23 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 @keyframes pendeln{from{transform:translateX(-50%) rotate(calc(-1 * var(--pa,4deg)))}to{transform:translateX(-50%) rotate(var(--pa,4deg))}}
 .kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.22}
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
-/* Schnee: weiche, rundliche Hauben (seit 22.12. ~14:15: unten rund und auslaufend statt gerade) */
+/* Schnee auf der Schrift: drei Bilder (canvas) aus assets/js/schnee.js, blenden nacheinander ein */
 .gruss-titel .b{position:relative}
 .gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .dackel{position:relative;display:block;flex:0 0 auto;line-height:0}
-.gruss-titel .kappe{position:absolute;background:radial-gradient(ellipse 110% 125% at 50% 28%,#fff 52%,#f3f6fb 70%,rgba(240,244,250,.55) 86%,rgba(240,244,250,0) 100%);box-shadow:0 1px 2px rgba(50,60,80,.16);translate:0 22%;transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .schnee{position:absolute;z-index:1;opacity:0;pointer-events:none;animation:polster 16s ease-in-out 3s forwards}
+.gruss-titel .schnee.s2{animation:polster 22s ease-in-out 17s forwards}.gruss-titel .schnee.s3{animation:polster 26s ease-in-out 36s forwards}.gruss-titel .schnee.da{animation:none;opacity:1}
 /* Schnee auf dem Wackelbild (seit 22.12. ~15 Uhr): drei Stufen weicher Polster, werkzeuge/schnee_wackelbild.py; Bilder ragen oben 40/632 hinaus */
 .dackel .polster{position:absolute;left:0;top:-6.329%;width:100%;height:auto;opacity:0;animation:polster 16s ease-in-out 3s forwards;pointer-events:none}
 .dackel .polster.p2{animation:polster 22s ease-in-out 17s forwards}.dackel .polster.p3{animation:polster 26s ease-in-out 36s forwards}
 @keyframes polster{to{opacity:1}}
-@keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 
 .flocke.hinten{z-index:0}
 .flocke{position:absolute;width:var(--f,3px);height:var(--f,3px);border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(80,60,50,.35);pointer-events:none;z-index:4}
 @media (max-width:600px){
   .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
   .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(32px,11vw,52px)}
-  .gruss.festlich .gruss-medium.bild{height:110px}
+  .gruss.festlich .gruss-medium.bild{height:77px}
   .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
   .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }
