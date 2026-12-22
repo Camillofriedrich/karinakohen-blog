@@ -228,3 +228,9 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
   .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
   .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }
+
+/* Nachtfarben ab 22 Uhr (Klasse html.nacht, gesetzt in default.html): graue Tapete, Titel und Untertitel hell, „.Blog“ bleibt rostrot */
+html.nacht body{background-color:#414144}
+html.nacht .tippen{color:#F2EEE6}
+html.nacht .tippen .wort>.cursor{background:#F2EEE6}
+html.nacht .unterzeile{color:#CFCAC0}

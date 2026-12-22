@@ -21,6 +21,10 @@
 </script>{% endif %}
 {% feed_meta %}
 {% seo %}
+<script>
+/* Nachtfarben: von 22 bis 6 Uhr (Uhr des Besuchers) graue Tapete und helle Titelschrift. Test: ?nacht bzw. ?tag in der Adresse */
+(function(){var h=document.documentElement,q=location.search;function pruefen(){var s=new Date().getHours(),n=/[?&]nacht/.test(q)||(!/[?&]tag/.test(q)&&(s>=22||s<6));h.classList.toggle('nacht',n);}pruefen();setInterval(pruefen,60000);})();
+</script>
 {% if page.vorschau_css %}<meta name="robots" content="noindex"><style>{{ page.vorschau_css }}</style>{% endif %}
 </head>
 <body>
