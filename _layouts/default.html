@@ -23,7 +23,7 @@
 {% seo %}
 <script>
 /* Nachtfarben: von 22 bis 6 Uhr (Uhr des Besuchers) graue Tapete und helle Titelschrift. Test: ?nacht bzw. ?tag in der Adresse */
-(function(){var h=document.documentElement,q=location.search;function pruefen(){var s=new Date().getHours(),n=/[?&]nacht/.test(q)||(!/[?&]tag/.test(q)&&(s>=22||s<6));h.classList.toggle('nacht',n);}pruefen();setInterval(pruefen,60000);})();
+(function(){var h=document.documentElement,q=location.search;function pruefen(){var s=new Date().getHours(),t=0;try{t=sessionStorage.getItem('tag-erzwungen')}catch(e){}var n=/[?&]nacht/.test(q)||(!/[?&]tag/.test(q)&&!t&&(s>=22||s<6));h.classList.toggle('nacht',n);}pruefen();setInterval(pruefen,60000);})();
 </script>
 <script>
 /* Ansicht merken: hell | dunkel | kerze (Knopf unter dem Untertitel) */
@@ -49,14 +49,14 @@
 (function(){var g=document.querySelector('.geschenk-huelle');if(!g)return;var h=document.documentElement,offen=false;
 var a=g.querySelector('.anhaenger'),i=a.querySelector('input'),hinweis=a.querySelector('.hinweis');
 function oben(){window.scrollTo(0,0);document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0;}
-/* solange das Geschenk zu ist, bleibt die Seite darunter oben (die Handy-Tastatur schiebt sie sonst weg) */
-addEventListener('scroll',function(){if(h.classList.contains('geschenk-zu'))oben();},{passive:true});
 a.addEventListener('submit',function(e){e.preventDefault();if(offen)return;
   var w=i.value.toLowerCase().replace(/[^a-zäöüß]+/g,' ').trim().split(' ');
   if(w.indexOf('affe')>-1||w.indexOf('affen')>-1){offen=true;try{sessionStorage.setItem('geschenk-offen','1')}catch(x){}i.blur();oben();
-    /* erst warten, bis die Handy-Tastatur weg ist und die Seite oben steht, dann aufmachen */
+    /* Beim Tippen darf das Handy die Seite verschieben (damit das Feld sichtbar bleibt). Nach der richtigen Antwort:
+       Tastatur zu, warten, Seite nach oben, erst dann aufmachen */
+    setTimeout(oben,200);
     setTimeout(function(){oben();g.classList.add('oeffnen');
-      setTimeout(function(){h.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g);oben()},1500);},350);}
+      setTimeout(function(){h.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g);oben()},1500);},450);}
   else{hinweis.textContent=i.value.trim()?'Nein … rat noch mal.':'Erst raten, dann öffnen.';a.classList.remove('falsch');void a.offsetWidth;a.classList.add('falsch');i.select();}
 });
 if(h.classList.contains('geschenk-zu')){try{history.scrollRestoration='manual'}catch(x){}window.scrollTo(0,0);setTimeout(function(){i.focus({preventScroll:true})},400);}})();
@@ -88,10 +88,18 @@ if(h.classList.contains('geschenk-zu')){try{history.scrollRestoration='manual'}c
 <script>
 (function(){var k=document.querySelector('.licht-knopf');if(!k)return;var h=document.documentElement;
 var TEXT={hell:'Dunkel spart Energie',dunkel:'Zu dunkel? Kerze anzünden',kerze:'Wieder hell machen'};
-function ansicht(){return h.classList.contains('kerze-an')?'kerze':h.classList.contains('dunkel')?'dunkel':'hell';}
-function setzen(a){h.classList.toggle('dunkel',a!=='hell');h.classList.toggle('kerze-an',a==='kerze');k.textContent=TEXT[a];try{localStorage.setItem('ansicht',a)}catch(e){}}
-k.textContent=TEXT[ansicht()];
-k.addEventListener('click',function(){var a=ansicht();setzen(a==='hell'?'dunkel':a==='dunkel'?'kerze':'hell');});})();
+/* sichtbarer Zustand: nachts (html.nacht) gilt die Seite schon als dunkel */
+function ansicht(){return h.classList.contains('kerze-an')?'kerze':(h.classList.contains('dunkel')||h.classList.contains('nacht'))?'dunkel':'hell';}
+function merken(a){try{localStorage.setItem('ansicht',a)}catch(e){}}
+function beschriften(){k.textContent=TEXT[ansicht()];}
+k.addEventListener('click',function(){var a=ansicht();
+  if(a==='hell'){h.classList.add('dunkel');merken('dunkel');}
+  else if(a==='dunkel'){h.classList.add('dunkel','kerze-an');merken('kerze');}
+  else{h.classList.remove('dunkel','kerze-an');merken('hell');
+    /* nachts: für diesen Besuch wirklich hell */
+    if(h.classList.contains('nacht')){h.classList.remove('nacht');try{sessionStorage.setItem('tag-erzwungen','1')}catch(e){}}}
+  beschriften();});
+beschriften();setInterval(beschriften,60000);})();
 </script>
 </body>
 </html>

@@ -189,7 +189,9 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 .geschenk-huelle .anhaenger.falsch{animation:wackelnein .45s}
 @keyframes wackelnein{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-5px}80%{translate:3px}}
 .geschenk-huelle.oeffnen .anhaenger{transform:translateY(110vh) rotate(24deg)}
-@media (max-width:600px){.geschenk-huelle .anhaenger{left:calc(50% - 120px);top:calc(50% + 84px);width:240px}}
+@media (max-width:600px){.geschenk-huelle .anhaenger{left:calc(50% - 120px);top:calc(36% + 84px);width:240px}
+  /* Handy: Band-Kreuz und Schleife höher, damit der Anhänger über der Tastatur bleibt */
+  .geschenk-huelle .waagrecht{top:36%} .geschenk-huelle .schleife{top:36%}}
 /* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
