@@ -182,7 +182,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 /* Weihnachten (21.12., 3. Fassung): Wackelbild und Tanne gleich groß, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
 .gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px;justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
-.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:9.2em;text-align:center;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--akzent);font-size:clamp(28px,6vw,76px);line-height:1.12}
+.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:6.4em;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:var(--akzent);font-size:clamp(46px,8.4vw,108px);line-height:1.18}
 .tanne{position:relative;flex:0 0 auto;height:150px;aspect-ratio:1}
 .tanne img{display:block;width:100%;height:100%}
 .tanne img.mini{position:absolute;height:auto;transform:translate(-50%,-50%)}
@@ -194,13 +194,14 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.42}
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
 /* Schnee: Hauben nur auf den flachen Oberkanten (assets/js/schnee.js) */
-.gruss-titel .b{position:relative;display:inline-block}
+.gruss-titel .b{position:relative}
+.gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .gruss-titel .kappe{position:absolute;background:#fff;box-shadow:0 1px 1px rgba(80,60,50,.2),inset 0 -1.5px 1.5px rgba(150,165,190,.45);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 .flocke{position:absolute;width:var(--f,3px);height:var(--f,3px);border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(80,60,50,.35);pointer-events:none;z-index:4}
 @media (max-width:600px){
   .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
-  .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(24px,8.6vw,38px)}
+  .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(36px,11.5vw,56px)}
   .gruss.festlich .gruss-medium.bild,.tanne{height:110px}
   .kugel{--faden:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }
