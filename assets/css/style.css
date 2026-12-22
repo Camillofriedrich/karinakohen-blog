@@ -239,7 +239,7 @@ html.nacht .tippen .wort>.cursor{background:#F2EEE6}
 html.nacht .unterzeile{color:#CFCAC0}
 
 /* Dunkel-Knopf und Kerze (Vorschau 22.12., nur auf Seiten mit vorschau_dunkel) */
-.licht-knopf{display:inline-block;margin-top:20px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--leise);background:none;border:1px solid var(--linie);padding:9px 14px;cursor:pointer}
+.licht-knopf{display:inline-block;align-self:flex-start;width:auto;margin-top:20px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--leise);background:none;border:1px solid var(--linie);padding:9px 14px;cursor:pointer}
 .licht-knopf:hover{color:var(--akzent);border-color:var(--akzent)}
 html.nacht .licht-knopf{color:#CFCAC0;border-color:#77777C}
 html.dunkel{--grund:#4C4C51;--flaeche:#56565B;--tinte:#EEEAE2;--text:#DCD7CE;--leise:#B5B0A7;--linie:#6E6E74;--akzent:#D86E4E}
