@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute6') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute7') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
 a{color:var(--tinte);text-decoration:none}
 a:hover{color:var(--akzent)}
 a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
@@ -83,7 +83,7 @@ img,video{max-width:100%;display:block}
 .abschnitt-kopf{border-top:2px solid var(--tinte);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .abschnitt-kopf h2{margin:0}
 .mehr{font-size:14px;font-weight:500;padding:12px 0}
-.aufmacher{padding:40px 0;border-bottom:2px solid var(--tinte);display:flex;flex-wrap:wrap;gap:12px 64px}
+.aufmacher{padding:40px 0;border-bottom:1.5px solid var(--akzent);display:flex;flex-wrap:wrap;gap:12px 64px}
 .aufmacher-meta{flex:1 1 200px;padding-top:12px}
 /* rundes Bild unter Thema · Datum (Feld symbol, z. B. Kali) */
 .symbol-rund{display:block;width:104px;height:104px;margin-top:20px;border-radius:50%;object-fit:cover}
@@ -96,7 +96,7 @@ img,video{max-width:100%;display:block}
 .aufmacher h3{margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
 .anriss{margin:0;max-width:680px;font-family:var(--serif);font-size:19px;line-height:1.65;color:var(--text)}
 .anriss.klein{font-size:17px;line-height:1.6}
-.raster{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--tinte)}
+.raster{display:flex;flex-wrap:wrap;border-bottom:1.5px solid var(--akzent)}
 /* Trennlinien seit 22.12. kräftig schwarz wie über „Zuletzt“ – die dünnen grauen sahen aus wie die leeren Schreiblinien */
 .karte{flex:1 1 280px;min-width:0;padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:12px}
 .karte h3{margin:0;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
@@ -161,7 +161,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 .geschenk-huelle{display:none}
 html.geschenk-zu{overflow:hidden}
 html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1000;outline:none}
-.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute6') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
+.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute7') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
 .geschenk-huelle .links{clip-path:inset(0 50% 0 0)}
 .geschenk-huelle .rechts{clip-path:inset(0 0 0 50%)}
 .geschenk-huelle .band{position:absolute;background-color:#C4161C;box-shadow:0 0 4px rgba(40,0,0,.22)}
@@ -181,7 +181,7 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
   clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px),0 18px);filter:drop-shadow(0 3px 6px rgba(40,20,10,.25));transition:transform .7s cubic-bezier(.5,0,.8,.3)}
 .geschenk-huelle .anhaenger::before{content:"";position:absolute;left:10px;top:16px;width:9px;height:9px;border-radius:50%;background:#C9C2B6;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
 .geschenk-huelle .anhaenger .drache{position:absolute;right:12px;top:10px;width:34px;height:auto;opacity:.75}
-.geschenk-huelle .anhaenger label{display:block;font-family:'Parisienne',cursive;font-size:27px;line-height:1.15;color:var(--akzent);padding-right:34px}
+.geschenk-huelle .anhaenger label{display:block;font-family:'Dancing Script',cursive;font-weight:700;font-size:27px;line-height:1.15;color:var(--akzent);padding-right:34px}
 .geschenk-huelle .anhaenger .zeile{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
 .geschenk-huelle .anhaenger input{flex:1;min-width:0;font:16px var(--mono);border:0;border-bottom:1px solid var(--linie);background:transparent;padding:3px 0;color:var(--tinte);outline:none;border-radius:0}
 .geschenk-huelle .anhaenger input:focus{border-bottom-color:var(--akzent)}
@@ -218,7 +218,11 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .gruss-titel .b{position:relative}
 .gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .dackel{position:relative;display:block;flex:0 0 auto;line-height:0}
-.gruss-titel .kappe,.dackel .kappe{position:absolute;background:radial-gradient(ellipse 110% 125% at 50% 28%,#fff 52%,#f3f6fb 70%,rgba(240,244,250,.55) 86%,rgba(240,244,250,0) 100%);box-shadow:0 1px 2px rgba(50,60,80,.16);translate:0 22%;transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .kappe{position:absolute;background:radial-gradient(ellipse 110% 125% at 50% 28%,#fff 52%,#f3f6fb 70%,rgba(240,244,250,.55) 86%,rgba(240,244,250,0) 100%);box-shadow:0 1px 2px rgba(50,60,80,.16);translate:0 22%;transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+/* Schnee auf dem Wackelbild (seit 22.12. ~15 Uhr): drei Stufen weicher Polster, werkzeuge/schnee_wackelbild.py; Bilder ragen oben 40/632 hinaus */
+.dackel .polster{position:absolute;left:0;top:-6.329%;width:100%;height:auto;opacity:0;animation:polster 16s ease-in-out 3s forwards;pointer-events:none}
+.dackel .polster.p2{animation:polster 22s ease-in-out 17s forwards}.dackel .polster.p3{animation:polster 26s ease-in-out 36s forwards}
+@keyframes polster{to{opacity:1}}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 
 .flocke.hinten{z-index:0}
@@ -232,7 +236,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 }
 
 /* Nachtfarben ab 22 Uhr (Klasse html.nacht, gesetzt in default.html): graue Tapete, Titel und Untertitel hell, „.Blog“ bleibt rostrot */
-html.nacht body{background-color:#414144;background-image:url('../img/tapete-dunkel.svg?v=1')}
+html.nacht body{background-color:#414144;background-image:url('../img/tapete-dunkel.svg?v=2')}
 html.nacht .tippen{color:#F2EEE6}
 html.nacht .tippen .wort>.cursor{background:#F2EEE6}
 html.nacht .unterzeile{color:#CFCAC0}
@@ -242,7 +246,7 @@ html.nacht .unterzeile{color:#CFCAC0}
 .licht-knopf:hover{color:var(--akzent);border-color:var(--akzent)}
 html.nacht .licht-knopf{color:#CFCAC0;border-color:#77777C}
 html.dunkel{--grund:#4C4C51;--flaeche:#56565B;--tinte:#EEEAE2;--text:#DCD7CE;--leise:#B5B0A7;--linie:#6E6E74;--akzent:#D86E4E}
-html.dunkel body{background-color:#3D3D41;background-image:url('../img/tapete-dunkel.svg?v=1')}
+html.dunkel body{background-color:#3D3D41;background-image:url('../img/tapete-dunkel.svg?v=2')}
 html.dunkel .unterzeile{color:#CFCAC0}
 html.dunkel .geschenk-huelle{--grund:#F7F5F0;--tinte:#1A1A1A;--leise:#5C5C57;--linie:#CFC9BE;--akzent:#A8432A}
 .kerze,.kerzen-licht{display:none}

@@ -23,7 +23,7 @@ layout: default
       {% if endung == 'mp4' or endung == 'webm' or endung == 'mov' %}
       <video class="gruss-medium" src="{{ w.video | relative_url }}" autoplay muted loop playsinline aria-label="Kleines Video zur Begrüßung"></video>
       {% else %}
-      {% if site.weihnachten %}<span class="dackel-platz"><span class="dackel wackeln"><img class="gruss-medium bild" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung"></span></span>{% else %}<img class="gruss-medium bild wackeln" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">{% endif %}
+      {% if site.weihnachten %}<span class="dackel-platz"><span class="dackel wackeln"><img class="gruss-medium bild" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">{% for i in (1..3) %}<img class="polster p{{ i }}" src="{{ '/assets/img/weihnachten/schnee-' | append: i | append: '.webp' | relative_url }}" alt="" aria-hidden="true">{% endfor %}</span></span>{% else %}<img class="gruss-medium bild wackeln" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">{% endif %}
       {% endif %}
     {% endif %}
     {% if site.weihnachten %}

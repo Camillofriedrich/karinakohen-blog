@@ -1,5 +1,5 @@
 import re, random, math
-names={'elefant':'GiElephant','affe':'FluentMonkey','kamel':'GiCamel','drache':'GiWyvern','fuchs':'GiFox','hase':'GiRabbitSitzend','schildkroete':'GiTortoise'}
+names={'elefant':'GiElephant','affe':'FluentMonkey','kamel':'GiCamel','drache':'Drache','fuchs':'GiFox','hase':'Kaninchen','schildkroete':'GiTortoise'}
 sym=[]
 for k,f in names.items():
     s=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tiere',f+'.svg')).read()
@@ -62,7 +62,7 @@ def svg(animal_col,trail_col,deckung=1,dunkel=False):
     else:
         LF,LD,RF,RD=GOLD,GOLD_DECKUNG,trail_col,RAUTE_DECKUNG
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-      f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Affe: Microsoft Fluent Emoji (MIT) -->'
+      f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Drache und Kaninchen: eigene Zeichnung; Affe: Microsoft Fluent Emoji (MIT) -->'
       f'<defs>{"".join(sym)}</defs>'
       f'<g opacity="{LD}"><g fill="none" stroke="{LF}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
       f'<g fill="{LF}">{"".join(leaves)}</g></g>'
