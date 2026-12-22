@@ -45,7 +45,7 @@ img,video{max-width:100%;display:block}
 .hero-zeile{display:flex;align-items:center;justify-content:space-between;gap:16px 40px}
 .hero-zeile .tippen{flex:1 1 auto;min-width:0}
 .logo{height:clamp(76px,14vw,168px);width:auto;flex:0 0 auto;border-radius:50%}
-.blatt{background:var(--grund);box-shadow:0 0 0 1px rgba(26,26,26,.06);border-radius:8px}
+.blatt{background:var(--grund);box-shadow:0 0 0 1px rgba(26,26,26,.06)}
 /* TITEL-ANFANG (erzeugt von werkzeuge/titel.py) */
 .tippen{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(34px,6vw,74px);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.6em;align-items:baseline}
 .tippen .wort,.tippen .gruppe{white-space:nowrap}
@@ -60,7 +60,7 @@ img,video{max-width:100%;display:block}
 @keyframes einblenden{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* Gruß */
-.gruss{background:var(--flaeche);border-radius:8px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:72px}
+.gruss{background:var(--flaeche);padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:72px}
 .gruss-medium{flex:0 0 auto;width:180px;aspect-ratio:4/5;object-fit:cover}
 .gruss-medium.bild{object-fit:contain;object-position:50% 100%;height:54px;aspect-ratio:auto;width:auto}
 .flieger{position:fixed;left:0;top:0;z-index:50;pointer-events:none;height:auto;max-width:none}
@@ -199,8 +199,8 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#F3E3C3;font-size:clamp(40px,8vw,100px);line-height:1.18}
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
 /* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
-.zweige{position:absolute;left:0;right:0;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
-.zweige img{display:block;width:100%;height:auto}
+.zweige{position:absolute;left:-1.5%;right:-1.5%;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
+.zweige picture,.zweige img{display:block;width:100%;height:auto}
 .kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
 .kugel{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
 .kugel.vor{z-index:3}.kugel.hinter{z-index:0}
@@ -221,6 +221,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
   .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
   .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(30px,8.6vw,48px)}
   .gruss.festlich .gruss-medium.bild{height:110px}
+  .zweige{left:-4%;right:-4%} .gruss.festlich{padding-bottom:42px}
   .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
   .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }
