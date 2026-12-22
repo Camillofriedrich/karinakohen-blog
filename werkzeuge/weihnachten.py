@@ -22,9 +22,12 @@ SITZ = {
     'kamel':        (414, 40, -12, .99),   # 1,8× größer
     'drache':       (370, 138, 8, .74),    # 22.12.: eigener fliegender Drache
     'fuchs':        (334, 104, 0, 1.05),
-    'hase':         (346, 126, 0, 1.04),   # 22.12.: eigenes Kaninchen, Gesicht von vorn
+    'hase':         (325, 200, 0, .86),    # 22.12.: eigenes Kaninchen, lange Ohren, eins geknickt
     'schildkroete': (448, 222, 10, 1.008),  # 1,8× größer
 }
+
+# Seitlich leeren Rand abschneiden (links, rechts): hochkant gezeichnete Tiere fliegen dadurch etwas größer
+ENGER = {'hase': (44, 36)}
 
 # Mütze in eigenen Koordinaten: Krempe mittig um (0, 0), Spitze kippt nach rechts
 KEGEL = ('M-58,-4 C-60,-62 -24,-114 46,-110 C80,-106 100,-84 108,-48 '
@@ -58,6 +61,8 @@ def main():
     for name, datei in TIERE.items():
         s = (REPO / 'werkzeuge/tiere' / f'{datei}.svg').read_text()
         vx, vy, vw, vh = map(float, re.search(r'viewBox="([^"]+)"', s).group(1).split())
+        li, re_ = ENGER.get(name, (0, 0))
+        vx, vw = vx + li, vw - li - re_
         pfade = ''.join(f'<path d="{d}"/>' for d in re.findall(r'<path[^>]*\sd="([^"]+)"', s))
         sitz = SITZ[name]
         xs, ys = zip(*ecken(*sitz))

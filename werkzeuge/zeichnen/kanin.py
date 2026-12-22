@@ -58,7 +58,21 @@ def k4(): return ueber(rumpf_kugel(),kopf_zwerg(306,232),8)
 def k1(): return ueber(rumpf(),kopf_wild(338,208),8)
 def k2():
     k,o=kopf_widder(332,206); return ueber(ueber(rumpf(),k,8),o,8)
-def k3(): return ueber(rumpf(),kopf_vorn(322,212,1.12),8)
+def kopf_knick(x,y,s=1.0):
+    """von vorn, rechtes Ohr lang und gerade, linkes Ohr mit Knick nach außen (22.12., damit man das Kaninchen klein erkennt)"""
+    t=T(x,y,0,s)
+    k=form(t([(0,-72),(44,-62),(74,-26),(86,18),(72,54),(38,72),(0,76),(-38,72),(-72,54),(-86,18),(-74,-26),(-44,-62)]))
+    lang=ohrform([(-20,24),(-34,-50),(-32,-130),(-16,-188),(2,-204),(20,-186),(34,-130),(33,-50),(20,24)],T(*t([(36,-50)])[0],11,s),[(0,-30),(0,-95),(0,-160)],(4,11,5))
+    u=rohr([(*q,r*s) for q,r in zip(t([(-34,-40),(-44,-90),(-56,-140),(-70,-166)]),(20,29,30,24))])
+    u=u.difference(rohr([(*q,r*s) for q,r in zip(t([(-39,-78),(-47,-108),(-54,-130)]),(4,9,6))]))
+    kl=form(t([(-46,-190),(-84,-196),(-122,-168),(-146,-122),(-152,-84,1),(-116,-92),(-84,-116),(-56,-148),(-40,-170)]))
+    g=union(k,lang,ueber(u,kl,8))
+    for e in(-1,1):
+        g=g.difference(oval(*t([(e*40,-2)])[0],13*s,15*s))
+        g=g.difference(strich(t([(0,40),(e*9,51),(e*24,46)]),6.5))
+    g=g.difference(form(t([(-13,20),(0,17),(13,20),(9,30),(0,36),(-9,30)])))
+    return g.difference(strich(t([(0,30),(0,42)]),6.5))
+def k3(): return ueber(rumpf(),kopf_knick(322,232,1.12),8)
 if __name__=='__main__':
     for n,f in dict(k1=k1,k2=k2,k3=k3,k4=k4).items():
         if len(sys.argv)<2 or n in sys.argv[1:]: schreibe(n,f(),1.8)
