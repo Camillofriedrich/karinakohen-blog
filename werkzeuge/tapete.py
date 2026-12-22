@@ -1,5 +1,5 @@
 import re, random, math
-names={'elefant':'GiElephant','affe':'FluentMonkey','kamel':'GiCamel','drache':'Drache','fuchs':'GiFox','hase':'Kaninchen','schildkroete':'GiTortoise'}
+names={'elefant':'ElefantOhneStosszahn','affe':'FluentMonkey','kamel':'GiCamel','drache':'Drache','fuchs':'GiFox','hase':'Kaninchen','schildkroete':'GiTortoise'}
 sym=[]
 for k,f in names.items():
     s=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tiere',f+'.svg')).read()

@@ -28,8 +28,13 @@ def kamel():
     g = ueber(union(vf,hf,schw),k,0)
     g = ueber(ueber(g,hn,7),vn,7)
     return union(g,k.buffer(-9),k.intersection(poly([(330,-80),(600,-80),(600,262),(330,262)]))), (410,18,-12,.99)
+def ohne_stosszahn(m):
+    """Stoßzahn weg, Rüssel geht ohne Lücke vom Kopf bis zur Spitze durch (22.12.)"""
+    n, teile = cv2.connectedComponents(m.m.astype(np.uint8))
+    m = G(m.m & (teile != teile[int((230+R)*S), int((400+R)*S)]))
+    return m.union(form([(350,215,1),(356,172,1),(384,166,1),(405,184,1),(478,238,1),(480,270),(477,304,1),(439,292,1),(437,268),(425,247),(404,236),(380,236),(364,246,1)]))
 def elefant():
-    m = lade('GiElephant')
+    m = ohne_stosszahn(lade('GiElephant'))
     k = m.difference(poly([(-80,296),(346,296),(346,600),(-80,600)])).difference(poly([(-80,250),(45,250),(45,400),(-80,400)]))
     bauch = form([(28,190),(60,290),(140,322),(230,322),(318,290,1),(262,200,1)])
     fuss = lambda P: union(rohr(P))
@@ -92,6 +97,8 @@ def hase():
     return ueber(g,k,8), (378,172,0,.96)
 if __name__ == '__main__':
     ziel = TIERE / 'sprung'; ziel.mkdir(exist_ok=True)
+    # ruhiger Elefant für die Tapete, ebenfalls ohne Stoßzahn
+    if len(sys.argv) == 1 or 'elefant' in sys.argv[1:]: schreibe(str(TIERE / 'ElefantOhneStosszahn'), ohne_stosszahn(lade('GiElephant')), .8)
     for n, f in dict(elefant=elefant, kamel=kamel, fuchs=fuchs, affe=affe, hase=hase).items():
         if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
         g, (x, y, w, s) = f()
