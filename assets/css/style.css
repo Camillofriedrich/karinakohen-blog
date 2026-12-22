@@ -196,7 +196,8 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
 .gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(120% 90% at 50% 110%,#3A4A68 0%,#24304A 55%,#1A2337 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
-.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#C4161C;font-size:clamp(40px,8vw,100px);line-height:1.18;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#C4161C;font-size:clamp(40px,8vw,100px);line-height:1.18;filter:drop-shadow(0 0 3px rgba(255,226,180,.55)) drop-shadow(0 0 12px rgba(255,196,140,.45)) drop-shadow(0 0 28px rgba(255,170,110,.28))}
+/* Gegenlicht (seit 22.12.): warmer Lichtschein nur entlang der Buchstabenform, wie von hinten angestrahlt */
 /* Gruß rot glänzend wie die Kugeln (seit 22.12.): Verlauf je Buchstabe, nur wo background-clip:text geht.
    Innenabstand + gleich großer negativer Rand: der Verlauf reicht auch unter die Schnörkel (Safari schnitt sie sonst ab) */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.gruss-titel .b{padding:.5em .35em .6em;margin:0 -.35em;background:linear-gradient(180deg,#F79A9A 30%,#E8474A 42%,#C4161C 55%,#9A0E13 70%,#C4161C 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
