@@ -56,15 +56,19 @@ for (c,r),a in grid.items():
         rauten.append(f'M{cx:.1f} {y-RAUTE_H:.1f}L{cx+RAUTE_B:.1f} {y:.1f}L{cx:.1f} {y+RAUTE_H:.1f}L{cx-RAUTE_B:.1f} {y:.1f}Z')
         punkte += [f'<circle cx="{cx:.1f}" cy="{y-PUNKT_Y:.1f}" r="{PUNKT_R}"/>', f'<circle cx="{cx:.1f}" cy="{y+PUNKT_Y:.1f}" r="{PUNKT_R}"/>']
 RAUTE_DECKUNG=.22  # seit 22.12.: Rauten und Punkte rostrot, Linien gold (vorher umgekehrt)
-def svg(animal_col,trail_col,deckung=1):
+def svg(animal_col,trail_col,deckung=1,dunkel=False):
+    if dunkel:  # dunkle Ansicht/Nacht: wie bis 22.12. – Linien rostrot, Rauten und Punkte gold
+        LF,LD,RF,RD=trail_col,deckung,GOLD,GOLD_DECKUNG
+    else:
+        LF,LD,RF,RD=GOLD,GOLD_DECKUNG,trail_col,RAUTE_DECKUNG
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
       f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Affe: Microsoft Fluent Emoji (MIT) -->'
       f'<defs>{"".join(sym)}</defs>'
-      f'<g opacity="{GOLD_DECKUNG}"><g fill="none" stroke="{GOLD}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
-      f'<g fill="{GOLD}">{"".join(leaves)}</g></g>'
+      f'<g opacity="{LD}"><g fill="none" stroke="{LF}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
+      f'<g fill="{LF}">{"".join(leaves)}</g></g>'
       f'<g opacity="{deckung}"><g fill="{animal_col}">{"".join(uses)}</g></g>'
-      f'<g opacity="{RAUTE_DECKUNG}"><path fill="none" stroke="{trail_col}" stroke-width=".6" d="{" ".join(rauten)}"/>'
-      f'<g fill="{trail_col}">{"".join(punkte)}</g></g></svg>')
+      f'<g opacity="{RD}"><path fill="none" stroke="{RF}" stroke-width=".6" d="{" ".join(rauten)}"/>'
+      f'<g fill="{RF}">{"".join(punkte)}</g></g></svg>')
 open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.2))  # seit 20.12.: Rostrot, 20 % Deckung (60 % zu intensiv, dann 40, 30, 20 %) (vorher blass #D5CCBC/#DFD8CB)
-open('/tmp/tapete_dunkel.svg','w').write(svg('#1A1A1A','#555'))
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete-dunkel.svg'),'w').write(svg('#A8432A','#A8432A',.2,dunkel=True))  # seit 22.12. für html.dunkel/html.nacht
 print(W,H)
