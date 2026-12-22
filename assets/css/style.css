@@ -195,13 +195,14 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 /* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
-/* Weihnachten (21.12., 3. Fassung): Wackelbild und Tanne gleich groß, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
+/* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
 .gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px;justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
 .gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:var(--akzent);font-size:clamp(40px,6.1vw,78px);line-height:1.18}
-.tanne{position:relative;flex:0 0 auto;height:150px;aspect-ratio:1}
-.tanne img{display:block;width:100%;height:100%}
-.tanne img.mini{position:absolute;height:auto;transform:translate(-50%,-50%)}
+.dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
+/* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
+.zweige{position:absolute;left:0;right:0;bottom:-28px;z-index:4;line-height:0;pointer-events:none}
+.zweige img{display:block;width:100%;height:auto}
 .kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
 .kugel{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
 .kugel.vor{z-index:3}.kugel.hinter{z-index:0}
@@ -213,7 +214,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .gruss-titel .b{position:relative}
 .gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .dackel{position:relative;display:block;flex:0 0 auto;line-height:0}
-.gruss-titel .kappe,.tanne .kappe,.dackel .kappe{position:absolute;background:#fff;box-shadow:0 1px 1px rgba(80,60,50,.2),inset 0 -1.5px 1.5px rgba(150,165,190,.45);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .kappe,.zweige .kappe,.dackel .kappe{position:absolute;background:#fff;box-shadow:0 1px 1px rgba(80,60,50,.2),inset 0 -1.5px 1.5px rgba(150,165,190,.45);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 
 .flocke.hinten{z-index:0}
@@ -221,6 +222,8 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 @media (max-width:600px){
   .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
   .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(30px,8.6vw,48px)}
-  .gruss.festlich .gruss-medium.bild,.tanne{height:110px}
+  .gruss.festlich .gruss-medium.bild{height:110px}
+  .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
+  .willkommen{overflow-x:clip} .zweige{left:-25%;right:-25%;bottom:-20px}
   .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }

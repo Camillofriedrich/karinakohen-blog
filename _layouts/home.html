@@ -14,7 +14,7 @@ layout: default
 <section class="wrap willkommen{% if site.weihnachten %} nur-weihnachten{% endif %}" aria-label="Willkommen">
   <div class="gruss{% if site.weihnachten %} festlich{% endif %}">
     {% if site.weihnachten %}<div class="kugeln" aria-hidden="true">
-      {% assign kugeln = "1.5,262,30,rot,150,n|6.5,70,24,gold,0,n|10.5,24,20,gruen,22,n|15,120,36,rost,0,n|24,132,26,gold,0,v|33,56,28,rost,0,n|42,42,32,gold,30,n|46.5,160,24,gruen,0,v|49.5,118,26,gold,0,h|55.5,48,30,rot,20,n|56.5,262,24,gruen,0,h|64.5,22,24,gruen,0,n|69,118,22,gold,0,v|73.5,52,34,rost,26,n|78,14,12,gold,0,n|82.5,30,20,rot,0,n|87,56,26,gold,10,n|98,200,28,gruen,90,n" | split: "|" %}
+      {% assign kugeln = "1.5,262,30,rot,150,n|6.5,70,24,gold,0,n|10.5,24,20,gruen,22,n|17.5,120,36,rost,0,n|24,132,26,gold,0,v|33,56,28,rost,0,n|42,42,32,gold,30,n|46.5,160,24,gruen,0,v|49.5,118,26,gold,0,h|55.5,48,30,rot,20,n|56.5,262,24,gruen,0,h|64.5,22,24,gruen,0,n|69,118,22,gold,0,v|73.5,52,34,rost,26,n|78,14,12,gold,0,n|82.5,30,20,rot,0,n|87,56,26,gold,10,n|98,200,28,gruen,90,n" | split: "|" %}
       {% for k in kugeln %}{% assign w2 = k | split: "," %}<span class="kugel{% if w2[4] == '0' %} nur-gross{% endif %}{% if w2[5] == 'v' %} vor{% elsif w2[5] == 'h' %} hinter{% endif %}" style="left:{{ w2[0] }}%;--faden:{{ w2[1] }}px;--faden-m:{{ w2[4] }}px;--groesse:{{ w2[2] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[3] | append: '.svg' | relative_url }}" alt=""></span>{% endfor %}
     </div>{% endif %}
     {% if w.video and w.video != "" %}
@@ -22,12 +22,12 @@ layout: default
       {% if endung == 'mp4' or endung == 'webm' or endung == 'mov' %}
       <video class="gruss-medium" src="{{ w.video | relative_url }}" autoplay muted loop playsinline aria-label="Kleines Video zur Begrüßung"></video>
       {% else %}
-      {% if site.weihnachten %}<span class="dackel wackeln"><img class="gruss-medium bild" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung"></span>{% else %}<img class="gruss-medium bild wackeln" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">{% endif %}
+      {% if site.weihnachten %}<span class="dackel-platz"><span class="dackel wackeln"><img class="gruss-medium bild" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung"></span></span>{% else %}<img class="gruss-medium bild wackeln" src="{{ w.video | relative_url }}" alt="Camilo zur Begrüßung">{% endif %}
       {% endif %}
     {% endif %}
     {% if site.weihnachten %}
     <p class="gruss-titel" id="gruss-titel">{{ w.ueberschrift }}</p>
-    <div class="tanne" aria-hidden="true"><img src="{{ '/assets/img/weihnachten/tanne.svg' | relative_url }}" alt=""><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gold.svg' | relative_url }}" alt="" style="left:50%;top:24%;width:9%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-rot.svg' | relative_url }}" alt="" style="left:38%;top:42%;width:10%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gruen.svg' | relative_url }}" alt="" style="left:62%;top:46%;width:9%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gold.svg' | relative_url }}" alt="" style="left:30%;top:64%;width:11%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-rost.svg' | relative_url }}" alt="" style="left:54%;top:62%;width:10%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-rot.svg' | relative_url }}" alt="" style="left:72%;top:70%;width:10%"><img class="mini" src="{{ '/assets/img/weihnachten/kugel-gruen.svg' | relative_url }}" alt="" style="left:44%;top:78%;width:9%"></div>
+    <span class="zweige" aria-hidden="true"><img src="{{ '/assets/img/weihnachten/tannenzweige.webp' | relative_url }}" alt=""></span>
     <script src="{{ '/assets/js/schnee.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% else %}
     <div class="gruss-text">
