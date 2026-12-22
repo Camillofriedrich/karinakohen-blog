@@ -174,7 +174,6 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 .geschenk-huelle.oeffnen .links{transform:translateX(-52%)}
 .geschenk-huelle.oeffnen .rechts{transform:translateX(52%)}
 @media (max-width:600px){.geschenk-huelle .senkrecht{width:48px;margin-left:-24px}.geschenk-huelle .waagrecht{height:48px;margin-top:-24px}}
-@media (prefers-reduced-motion:reduce){.geschenk-huelle .papier,.geschenk-huelle .schleife{transition:opacity .6s}.geschenk-huelle.oeffnen .papier{transform:none;opacity:0}}
 
 /* Geschenkanhänger mit Rätsel (seit 22.12.) */
 .geschenk-huelle .anhaenger{position:fixed;left:calc(50% + 74px);top:calc(50% + 96px);z-index:2;width:260px;box-sizing:border-box;padding:16px 18px 14px 42px;margin:0;background:#FBF9F4;color:var(--tinte);transform:rotate(-5deg);transform-origin:14px 22px;
