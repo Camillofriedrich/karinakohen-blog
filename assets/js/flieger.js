@@ -9,6 +9,8 @@
   var versionsteil = version ? '?v=' + version : '';
   var tiere = ['elefant', 'affe', 'kamel', 'drache', 'fuchs', 'hase', 'schildkroete'];
   var unterwegs = 0;
+  // Größe je Tier, damit alle etwa gleich groß wirken
+  var MASS = { elefant: 1.2, affe: 1, kamel: 1.12, drache: 1, fuchs: 1.12, hase: .94, schildkroete: 1.17 };
 
   function zufall(a, b) { return a + Math.random() * (b - a); }
   function eins(liste) { return liste[Math.floor(Math.random() * liste.length)]; }
@@ -26,7 +28,7 @@
   // ankunft (ms, optional): wann das Tier den Punkt (px, py) erreichen soll – damit sich zwei Tiere dort kreuzen
   function flieg(tier, px, py, winkel, tempo, ankunft) {
     if (!document.body || !document.body.animate) return;
-    var groesse = Math.round(zufall(26, 34));
+    var groesse = Math.round(zufall(26, 34) * MASS[tier]);
     var b = window.innerWidth, h = window.innerHeight, rand = groesse * 2;
     var dx = Math.cos(winkel), dy = Math.sin(winkel);
     var hin = bisRand(px, py, dx, dy, b, h, rand);

@@ -74,3 +74,6 @@ def schreibe(name,g,weich=1.6):
     p=''.join(T)
     open(name+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="{p}"/></svg>')
     print(name,len(p),'Zeichen')
+    # Umrechnung Zeichen-Koordinaten -> Bild: x*k+ox
+    e=k*S; v=k*(R*S+4)
+    return e, v+ox, v+oy

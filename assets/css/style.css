@@ -197,9 +197,9 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
-.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 101px);background:radial-gradient(60% 50% at 58% 45%,rgba(78,96,134,.32),rgba(78,96,134,0) 72%),linear-gradient(180deg,#1D263A 0%,#25314B 40%,#2D3B58 75%,#34435F 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
+.gruss.festlich{--fs:clamp(40px,8.6vw,108px);position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 101px);background:radial-gradient(60% 50% at 58% 45%,rgba(78,96,134,.32),rgba(78,96,134,0) 72%),linear-gradient(180deg,#1D263A 0%,#25314B 40%,#2D3B58 75%,#34435F 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:105px}
-.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:7.8em;text-wrap:balance;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;color:#EBCFC2;font-size:clamp(40px,8.6vw,108px);line-height:1.18}
+.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:7.8em;text-wrap:balance;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;color:#EBCFC2;font-size:var(--fs);line-height:1.18}
 /* Gegenlicht (seit 22.12.): neutral weißer, schwacher Lichtschein (vorher warm, dann bläulich) entlang der Buchstaben, wie von hinten angestrahlt.
    Eigene Textkopie dahinter (::before, unsichtbare Schrift + text-shadow) – ein filter auf dem Gruß leuchtete in Safari nur beim F */
 .gruss-titel::before{content:attr(data-text);position:absolute;inset:0;z-index:-1;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 3px rgba(255,248,238,.38),0 0 12px rgba(235,238,250,.22),0 0 28px rgba(215,222,245,.12)}
@@ -209,15 +209,15 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
 /* Kugeln am Rand schwingen aus der Box, sollen aber keinen Querbalken zum Scrollen erzeugen */
 main{overflow-x:clip}
-.kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none;--bogen:30px}
+.kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none;--bogen:30px;--rand:3%}
 .girlande{position:absolute;left:0;top:0;z-index:2;overflow:visible;filter:drop-shadow(0 1px 1px rgba(10,14,28,.45))}
 .kugel.bogen{top:var(--bogen)}
-.kugel{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
+.kugel{position:absolute;top:0;left:calc(var(--rand) + var(--platz)*(100% - 2*var(--rand))/16);z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
 .kugel.vor{z-index:3}.kugel.hinter{z-index:0}
 .kugel{--pd:2.6s;--pa:4deg}.kugel:nth-child(2n){--pd:2.2s;--pa:4.8deg;--pv:-1.1s}.kugel:nth-child(3n){--pd:3.1s;--pa:3.4deg;--pv:-1.9s}.kugel:nth-child(5n){--pd:3.5s;--pa:5.5deg;--pv:-.6s}.kugel:nth-child(7n){--pd:2.4s;--pa:3.8deg;--pv:-2.3s}
 @keyframes pendeln{from{transform:translateX(-50%) rotate(calc(-1 * var(--pa,4deg)))}to{transform:translateX(-50%) rotate(var(--pa,4deg))}}
 .kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.22}
-.kugel:first-child{--pa:2.4deg}
+.kugel:nth-child(1){--pa:1.6deg}.kugel:nth-child(17){--pa:2.4deg}
 .kugel img{display:block;max-width:none;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
 /* Schnee auf der Schrift: drei Bilder (canvas) aus assets/js/schnee.js, blenden nacheinander ein */
 .gruss-titel .b{position:relative}
@@ -232,11 +232,11 @@ main{overflow-x:clip}
 .flocke.hinten{z-index:0}
 .flocke{position:absolute;width:var(--f,3px);height:var(--f,3px);border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(80,60,50,.35);pointer-events:none;z-index:4}
 @media (max-width:600px){
-  .gruss.festlich{flex-wrap:wrap;padding:76px 10px 30px;gap:14px 24px}
-  .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(32px,11.4vw,56px)}
+  .gruss.festlich{--fs:clamp(32px,11.4vw,56px);flex-wrap:wrap;padding:76px 10px 30px;gap:14px 24px}
+  .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:var(--fs)}
   .gruss.festlich .gruss-medium.bild{height:77px}
   .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
-  .kugeln{--bogen:20px} .kugel.bogen-handy{top:var(--bogen)} .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
+  .kugeln{--bogen:20px;--rand:6.5%} .kugel.bogen-handy{top:var(--bogen)} .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }
 
 /* Nachtfarben ab 22 Uhr (Klasse html.nacht, gesetzt in default.html): graue Tapete, Titel und Untertitel hell, „.Blog“ bleibt rostrot */

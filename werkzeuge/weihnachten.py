@@ -11,23 +11,25 @@ import pathlib
 import re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-TIERE = {'elefant': 'GiElephant', 'affe': 'FluentMonkey', 'kamel': 'GiCamel', 'drache': 'Drache',
-         'fuchs': 'GiFox', 'hase': 'Kaninchen', 'schildkroete': 'GiTortoise'}
+# Seit 22.12. ~15:50 fliegen eigene Fassungen im Sprung/Lauf (tiere/sprung/, gezeichnet von zeichnen/sprung.py, Köpfe unverändert);
+# die Tapete behält die ruhigen Tiere.
+TIERE = {'elefant': 'sprung/elefant', 'affe': 'sprung/affe', 'kamel': 'sprung/kamel', 'drache': 'Drache',
+         'fuchs': 'sprung/fuchs', 'hase': 'sprung/hase', 'schildkroete': 'GiTortoise'}
 FARBE_TIER = '#7D7364'
 
 # Sitz der Mütze je Tier (in Koordinaten des Tier-Bildes): Mitte der Krempe x, y, Drehung, Größe
 SITZ = {
-    'elefant':      (392, 96, 6, 1.4),     # 20.12.: auf den Kopf gerückt, 1,8× größer
-    'affe':         (9.8, 6.3, -6, .092),
-    'kamel':        (414, 40, -12, .99),   # 1,8× größer
+    'elefant': (416, 109, 6, 1.26),
+    'affe': (157, 66, -6, 1.42),
+    'kamel': (405, 56, -12, 0.80),
     'drache':       (370, 138, 8, .74),    # 22.12.: eigener fliegender Drache
-    'fuchs':        (334, 104, 0, 1.05),
-    'hase':         (325, 200, 0, .86),    # 22.12.: eigenes Kaninchen, lange Ohren, eins geknickt
-    'schildkroete': (448, 222, 10, 1.008),  # 1,8× größer
+    'fuchs': (370, 143, 0, 0.91),
+    'hase': (402, 210, 0, 1.00),
+    'schildkroete': (450, 208, 10, 1.008),  # 1,8× größer
 }
 
 # Seitlich leeren Rand abschneiden (links, rechts): hochkant gezeichnete Tiere fliegen dadurch etwas größer
-ENGER = {'hase': (44, 36)}
+ENGER = {}
 
 # Mütze in eigenen Koordinaten: Krempe mittig um (0, 0), Spitze kippt nach rechts
 KEGEL = ('M-58,-4 C-60,-62 -24,-114 46,-110 C80,-106 100,-84 108,-48 '
