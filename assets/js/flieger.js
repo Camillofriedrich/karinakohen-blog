@@ -46,7 +46,8 @@
     var seite = dx >= 0 ? 1 : -1;                       // nach links fliegende Tiere schauen nach links
     var neigung = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI * 0.5 * seite;
     var welle = zufall(6, 22), wellen = zufall(1.5, 3.5);
-    var spiegeln = seite < 0 ? ' scaleX(-1)' : '';
+    // Der Affe schaut im Bild nach links, alle anderen nach rechts → beim Affen umgekehrt spiegeln
+    var spiegeln = (seite < 0) !== (tier === 'affe') ? ' scaleX(-1)' : '';
     var schritte = [];
     for (var i = 0; i <= 40; i++) {
       var t = i / 40;

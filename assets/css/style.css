@@ -197,15 +197,15 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
-.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(120% 90% at 50% 110%,#3A4A68 0%,#24304A 55%,#1A2337 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
+.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(60% 50% at 58% 45%,rgba(78,96,134,.32),rgba(78,96,134,0) 72%),linear-gradient(180deg,#1D263A 0%,#25314B 40%,#2D3B58 75%,#34435F 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
-.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:7.8em;text-wrap:balance;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;color:#E8921F;font-size:clamp(40px,8vw,100px);line-height:1.18}
+.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:7.8em;text-wrap:balance;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;color:#EBCFC2;font-size:clamp(40px,8vw,100px);line-height:1.18}
 /* Gegenlicht (seit 22.12.): neutral weißer, schwacher Lichtschein (vorher warm, dann bläulich) entlang der Buchstaben, wie von hinten angestrahlt.
    Eigene Textkopie dahinter (::before, unsichtbare Schrift + text-shadow) – ein filter auf dem Gruß leuchtete in Safari nur beim F */
 .gruss-titel::before{content:attr(data-text);position:absolute;inset:0;z-index:-1;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 3px rgba(255,248,238,.38),0 0 12px rgba(235,238,250,.22),0 0 28px rgba(215,222,245,.12)}
-/* Gruß bernsteinfarben glänzend (seit 22.12. ~14 Uhr, vorher rot): Verlauf je Buchstabe, nur wo background-clip:text geht.
+/* Gruß Rosé-Champagner glänzend (seit 22.12. ~14:15; davor Bernstein, davor Rot): Verlauf je Buchstabe, nur wo background-clip:text geht.
    Innenabstand + gleich großer negativer Rand: der Verlauf reicht auch unter die Schnörkel (Safari schnitt sie sonst ab) */
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.gruss-titel .b{padding:.5em .35em .6em;margin:0 -.35em;background:linear-gradient(180deg,#FFE7AE 30%,#F9BC4E 42%,#E8921F 56%,#B0620C 70%,#D07A14 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.gruss-titel .b{padding:.5em .35em .6em;margin:0 -.35em;background:linear-gradient(180deg,#FFF8F3 30%,#F7E5DA 42%,#E8C9BB 56%,#B88F83 70%,#D6B0A2 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
 /* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
 .zweige{position:absolute;left:-1.5%;right:-1.5%;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
@@ -217,11 +217,11 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 @keyframes pendeln{from{transform:translateX(-50%) rotate(calc(-1 * var(--pa,4deg)))}to{transform:translateX(-50%) rotate(var(--pa,4deg))}}
 .kugel::before{content:"";width:1px;height:var(--faden);background:#B8913A;opacity:.22}
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
-/* Schnee: Hauben nur auf den flachen Oberkanten (assets/js/schnee.js) */
+/* Schnee: weiche, rundliche Hauben (seit 22.12. ~14:15: unten rund und auslaufend statt gerade) */
 .gruss-titel .b{position:relative}
 .gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .dackel{position:relative;display:block;flex:0 0 auto;line-height:0}
-.gruss-titel .kappe,.zweige .kappe,.dackel .kappe{position:absolute;background:#fff;box-shadow:0 1px 1px rgba(80,60,50,.2),inset 0 -1.5px 1.5px rgba(150,165,190,.45);transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .kappe,.zweige .kappe,.dackel .kappe{position:absolute;background:radial-gradient(ellipse 110% 125% at 50% 28%,#fff 52%,#f3f6fb 70%,rgba(240,244,250,.55) 86%,rgba(240,244,250,0) 100%);box-shadow:0 1px 2px rgba(50,60,80,.16);translate:0 22%;transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 
 .flocke.hinten{z-index:0}
