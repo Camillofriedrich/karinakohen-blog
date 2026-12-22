@@ -31,6 +31,7 @@
       if (!segs.length) return;
       var m = document.createElement('i'); m.className = 'grundlinie'; s.appendChild(m);
       var grund = (m.getBoundingClientRect().bottom - s.getBoundingClientRect().top) / fs;
+      var links = parseFloat(getComputedStyle(s).paddingLeft) / fs || 0; // Innenabstand des Buchstabens (Verlauf-Fläche)
       s.removeChild(m);
       segs.forEach(function (seg) {
         var lang = Math.hypot(seg[1] - seg[0], seg[3] - seg[2]);
@@ -39,7 +40,7 @@
         var h = Math.min(.12, z(.28, .5) * breite + z(.01, .03));
         var mx = (seg[0] + seg[1]) / 2, my = (seg[2] + seg[3]) / 2;
         var k = document.createElement('span'); k.className = 'kappe';
-        k.style.left = (mx - breite / 2).toFixed(3) + 'em'; k.style.width = breite.toFixed(3) + 'em';
+        k.style.left = (links + mx - breite / 2).toFixed(3) + 'em'; k.style.width = breite.toFixed(3) + 'em';
         k.style.top = (grund - my + .01 - h).toFixed(3) + 'em'; k.style.height = h.toFixed(3) + 'em';
         k.style.rotate = (Math.atan2(seg[2] - seg[3], seg[1] - seg[0]) * 180 / Math.PI).toFixed(1) + 'deg';
         form(k); s.appendChild(k);
