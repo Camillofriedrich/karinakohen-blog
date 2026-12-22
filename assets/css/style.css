@@ -197,9 +197,9 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(120% 90% at 50% 110%,#3A4A68 0%,#24304A 55%,#1A2337 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
 .gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#C4161C;font-size:clamp(40px,8vw,100px);line-height:1.18}
-/* Gegenlicht (seit 22.12.): warmer Lichtschein entlang der Buchstaben, wie von hinten angestrahlt.
+/* Gegenlicht (seit 22.12.): kühler, bläulich-weißer Lichtschein (vorher warm) entlang der Buchstaben, wie von hinten angestrahlt.
    Eigene Textkopie dahinter (::before, unsichtbare Schrift + text-shadow) – ein filter auf dem Gruß leuchtete in Safari nur beim F */
-.gruss-titel::before{content:attr(data-text);position:absolute;inset:0;z-index:-1;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 3px rgba(255,226,180,.42),0 0 11px rgba(255,196,140,.32),0 0 26px rgba(255,170,110,.2)}
+.gruss-titel::before{content:attr(data-text);position:absolute;inset:0;z-index:-1;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 3px rgba(220,235,255,.45),0 0 11px rgba(175,205,255,.34),0 0 26px rgba(140,180,255,.22)}
 /* Gruß rot glänzend wie die Kugeln (seit 22.12.): Verlauf je Buchstabe, nur wo background-clip:text geht.
    Innenabstand + gleich großer negativer Rand: der Verlauf reicht auch unter die Schnörkel (Safari schnitt sie sonst ab) */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.gruss-titel .b{padding:.5em .35em .6em;margin:0 -.35em;background:linear-gradient(180deg,#F79A9A 30%,#E8474A 42%,#C4161C 55%,#9A0E13 70%,#C4161C 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
@@ -237,3 +237,22 @@ html.nacht body{background-color:#414144}
 html.nacht .tippen{color:#F2EEE6}
 html.nacht .tippen .wort>.cursor{background:#F2EEE6}
 html.nacht .unterzeile{color:#CFCAC0}
+
+/* Dunkel-Knopf und Kerze (Vorschau 22.12., nur auf Seiten mit vorschau_dunkel) */
+.licht-knopf{display:inline-block;margin-top:20px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--leise);background:none;border:1px solid var(--linie);padding:9px 14px;cursor:pointer}
+.licht-knopf:hover{color:var(--akzent);border-color:var(--akzent)}
+html.nacht .licht-knopf{color:#CFCAC0;border-color:#77777C}
+html.dunkel{--grund:#4C4C51;--flaeche:#56565B;--tinte:#EEEAE2;--text:#DCD7CE;--leise:#B5B0A7;--linie:#6E6E74;--akzent:#D86E4E}
+html.dunkel body{background-color:#3D3D41}
+html.dunkel .unterzeile{color:#CFCAC0}
+html.dunkel .geschenk-huelle{--grund:#F7F5F0;--tinte:#1A1A1A;--leise:#5C5C57;--linie:#CFC9BE;--akzent:#A8432A}
+.kerze,.kerzen-licht{display:none}
+html.kerze .kerze{display:block;position:fixed;left:max(8px,calc(50% - 650px));bottom:18px;width:76px;height:76px;z-index:60;pointer-events:none}
+.kerze img{position:absolute;display:block}
+.kerze .koerper{inset:0;width:100%;height:100%}
+.kerze .flamme{left:34.4%;top:3.1%;width:31.25%;height:auto;transform-origin:50% 92%;animation:flackern 2.6s ease-in-out infinite}
+@keyframes flackern{0%,100%{transform:scale(1,1) rotate(0)}20%{transform:scale(.95,1.07) rotate(-2.5deg)}45%{transform:scale(1.04,.94) rotate(1.5deg)}70%{transform:scale(.97,1.05) rotate(-1deg)}85%{transform:scale(1.02,.97) rotate(2deg)}}
+html.kerze .kerzen-licht{display:block;position:fixed;left:calc(max(8px,calc(50% - 650px)) + 38px);bottom:78px;width:1800px;height:1800px;transform:translate(-50%,50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,200,125,.42) 0%,rgba(255,176,96,.2) 14%,rgba(255,150,80,.08) 32%,rgba(255,140,70,0) 55%);mix-blend-mode:screen;pointer-events:none;z-index:59;animation:schein 3.2s ease-in-out infinite alternate}
+@keyframes schein{0%{opacity:.85}30%{opacity:1}55%{opacity:.9}80%{opacity:.98}100%{opacity:.88}}
+@media (max-width:600px){html.kerze .kerze{width:54px;height:54px;left:6px;bottom:10px} html.kerze .kerzen-licht{left:33px;bottom:54px;width:1100px;height:1100px}}

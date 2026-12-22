@@ -25,6 +25,10 @@
 /* Nachtfarben: von 22 bis 6 Uhr (Uhr des Besuchers) graue Tapete und helle Titelschrift. Test: ?nacht bzw. ?tag in der Adresse */
 (function(){var h=document.documentElement,q=location.search;function pruefen(){var s=new Date().getHours(),n=/[?&]nacht/.test(q)||(!/[?&]tag/.test(q)&&(s>=22||s<6));h.classList.toggle('nacht',n);}pruefen();setInterval(pruefen,60000);})();
 </script>
+{% if page.vorschau_dunkel %}<script>
+/* Ansicht merken: hell | dunkel | kerze (Knopf unter dem Untertitel) */
+(function(){try{var a=localStorage.getItem('ansicht'),h=document.documentElement;if(a==='dunkel'||a==='kerze')h.classList.add('dunkel');if(a==='kerze')h.classList.add('kerze');}catch(e){}})();
+</script>{% endif %}
 {% if page.vorschau_css %}<meta name="robots" content="noindex"><style>{{ page.vorschau_css }}</style>{% endif %}
 </head>
 <body>
@@ -74,5 +78,15 @@ if(h.classList.contains('geschenk-zu')){try{history.scrollRestoration='manual'}c
   </div>
 </footer>
 {% if site.weihnachten %}<script src="{{ '/assets/js/flieger.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-pfad="{{ '/assets/img/weihnachten/' | relative_url }}" data-version="{{ site.time | date: '%s' }}" defer></script>{% endif %}
+{% if page.vorschau_dunkel %}<div class="kerzen-licht" aria-hidden="true"></div>
+<div class="kerze" aria-hidden="true"><img class="koerper" src="{{ '/assets/img/kerze.webp' | relative_url }}" alt=""><img class="flamme" src="{{ '/assets/img/kerze-flamme.webp' | relative_url }}" alt=""></div>
+<script>
+(function(){var k=document.querySelector('.licht-knopf');if(!k)return;var h=document.documentElement;
+var TEXT={hell:'Dunkel spart Energie',dunkel:'Zu dunkel? Kerze anzünden',kerze:'Wieder hell machen'};
+function ansicht(){return h.classList.contains('kerze')?'kerze':h.classList.contains('dunkel')?'dunkel':'hell';}
+function setzen(a){h.classList.toggle('dunkel',a!=='hell');h.classList.toggle('kerze',a==='kerze');k.textContent=TEXT[a];try{localStorage.setItem('ansicht',a)}catch(e){}}
+k.textContent=TEXT[ansicht()];
+k.addEventListener('click',function(){var a=ansicht();setzen(a==='hell'?'dunkel':a==='dunkel'?'kerze':'hell');});})();
+</script>{% endif %}
 </body>
 </html>

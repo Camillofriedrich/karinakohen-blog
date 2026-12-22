@@ -8,6 +8,7 @@ layout: default
   <img class="logo" src="{{ '/assets/img/logo-auge.webp' | relative_url }}" alt="" width="340" height="340">
   </div>
   <p class="unterzeile">{{ site.description }}</p>
+  {% if page.vorschau_dunkel %}<button class="licht-knopf" type="button">Dunkel spart Energie</button>{% endif %}
 </section>
 
 {% if w.anzeigen %}
