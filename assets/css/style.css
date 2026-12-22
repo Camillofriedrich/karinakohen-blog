@@ -216,7 +216,6 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .kugel img{display:block;width:var(--groesse);height:auto;margin-top:-3px;filter:drop-shadow(0 2px 2px rgba(60,20,10,.18))}
 /* Schnee auf der Schrift: drei Bilder (canvas) aus assets/js/schnee.js, blenden nacheinander ein */
 .gruss-titel .b{position:relative}
-.gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .dackel{position:relative;display:block;flex:0 0 auto;line-height:0}
 .gruss-titel .schnee{position:absolute;z-index:1;opacity:0;pointer-events:none;animation:polster 16s ease-in-out 3s forwards}
 .gruss-titel .schnee.s2{animation:polster 22s ease-in-out 17s forwards}.gruss-titel .schnee.s3{animation:polster 26s ease-in-out 36s forwards}.gruss-titel .schnee.da{animation:none;opacity:1}

@@ -30,7 +30,15 @@
     return q;
   }
 
+  // Lage aller Buchstaben im Absatz – ändert sie sich, muss neu gezeichnet werden
+  function lage(buchstaben) {
+    var o = p.getBoundingClientRect();
+    return buchstaben.map(function (b) { var q = b[0].getBoundingClientRect(); return Math.round(q.left - o.left) + ',' + Math.round(q.top - o.top); }).join(' ');
+  }
+
+  var lauf = 0;
   function zeichnen(buchstaben, sofort) {
+    var dieser = ++lauf;
     [].forEach.call(p.querySelectorAll('canvas.schnee'), function (c) { c.remove(); });
     var stil = getComputedStyle(p), fs = parseFloat(stil.fontSize), pr = p.getBoundingClientRect();
     var m = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), rand = RAND * fs, F = fs * m;
@@ -39,11 +47,13 @@
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var g = c.getContext('2d', { willReadFrequently: true });
     g.font = stil.fontWeight + ' ' + F + 'px ' + stil.fontFamily; g.textBaseline = 'alphabetic';
+    // Beim Messen nichts in den Text einfügen: das ließ Safari vermutlich kurz anders umbrechen, und der Schnee hing neben den Buchstaben in der Luft
+    var maass = g.measureText('H'), auf = maass.fontBoundingBoxAscent || F * .92, ab_ = maass.fontBoundingBoxDescent || F * .28;
     buchstaben.forEach(function (b) {
-      var s = b[0], hilf = document.createElement('i'); hilf.className = 'grundlinie'; s.appendChild(hilf);
-      var sr = s.getBoundingClientRect(), grund = hilf.getBoundingClientRect().bottom;
-      s.removeChild(hilf);
-      g.fillText(b[1], (sr.left + (parseFloat(getComputedStyle(s).paddingLeft) || 0) - pr.left + rand) * m, (grund - pr.top + rand) * m);
+      var sr = b[0].getBoundingClientRect(), bs = getComputedStyle(b[0]);
+      var pl = parseFloat(bs.paddingLeft) || 0, po = parseFloat(bs.paddingTop) || 0, pu = parseFloat(bs.paddingBottom) || 0;
+      var grund = sr.top + po + (sr.height - po - pu) * auf / (auf + ab_);
+      g.fillText(b[1], (sr.left + pl - pr.left + rand) * m, (grund - pr.top + rand) * m);
     });
     var d = g.getImageData(0, 0, w, h).data, a = new Float32Array(w * h), i, x, y;
     for (i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] / 255;
@@ -75,6 +85,7 @@
 
     STUFEN.forEach(function (st, nr) {
       setTimeout(function () {
+        if (dieser !== lauf) return;                       // inzwischen neu gezeichnet
         var H = new Float32Array(w * h);
         kugeln.forEach(function (q) {
           var r = q[2] * st, r2 = r * r, x1 = Math.min(w - 1, Math.ceil(q[0] + r)), y1 = Math.min(h - 1, Math.ceil(q[1] + r));
@@ -117,16 +128,21 @@
       p.appendChild(w);
       if (i < alle.length - 1) p.appendChild(document.createTextNode(' '));
     });
-    var start = Date.now(), breite = p.offsetWidth, warten;
+    var start = Date.now(), stand = lage(buchstaben), warten;
     zeichnen(buchstaben, false);
-    // Fenster schmaler/breiter: Schnee passend neu zeichnen
-    window.addEventListener('resize', function () {
+    // Rutscht der Text (Fensterbreite, Schrift später geladen, anderer Umbruch), Schnee passend neu zeichnen
+    function pruefen() {
       clearTimeout(warten);
       warten = setTimeout(function () {
-        if (p.offsetWidth === breite) return;
-        breite = p.offsetWidth; zeichnen(buchstaben, Date.now() - start > 20000);
+        var neu = lage(buchstaben);
+        if (neu === stand) return;
+        stand = neu; zeichnen(buchstaben, Date.now() - start > 20000);
       }, 250);
-    });
+    }
+    window.addEventListener('resize', pruefen);
+    window.addEventListener('load', pruefen);
+    if (window.ResizeObserver) new ResizeObserver(pruefen).observe(p);
+    [1000, 3000, 8000].forEach(function (t) { setTimeout(pruefen, t); });
 
     function fallen(x, y, fall, d, vorne, groesse, verz) {
       var f = document.createElement('span'); f.className = 'flocke' + (vorne ? '' : ' hinten');
