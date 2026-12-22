@@ -64,7 +64,7 @@ img,video{max-width:100%;display:block}
 .gruss-medium{flex:0 0 auto;width:180px;aspect-ratio:4/5;object-fit:cover}
 .gruss-medium.bild{object-fit:contain;object-position:50% 100%;height:54px;aspect-ratio:auto;width:auto}
 .flieger{position:fixed;left:0;top:0;z-index:50;pointer-events:none;height:auto;max-width:none}
-.wackeln{transform-origin:50% 100%;animation:wackeln 1.4s ease-in-out infinite}
+.wackeln{transform-origin:50% 100%;animation:wackeln .9s ease-in-out infinite}
 @keyframes wackeln{0%,100%{transform:rotate(-5deg) translateY(0)}25%{transform:rotate(0deg) translateY(-3px)}50%{transform:rotate(5deg) translateY(0)}75%{transform:rotate(0deg) translateY(-3px)}}
 .gruss-text{flex:999 1 160px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .gruss-satz{margin:0;font-family:var(--serif);font-size:20px;line-height:1.6}
@@ -176,7 +176,6 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 @media (prefers-reduced-motion:reduce){.geschenk-huelle .papier,.geschenk-huelle .schleife{transition:opacity .6s}.geschenk-huelle.oeffnen .papier{transform:none;opacity:0}}
 
 /* Geschenkanhänger mit Rätsel (seit 22.12.) */
-.geschenk-huelle .schnur{position:fixed;height:1px;background:#B8913A;transform-origin:0 50%;z-index:1;transition:opacity .25s}
 .geschenk-huelle .anhaenger{position:fixed;left:calc(50% + 74px);top:calc(50% + 96px);z-index:2;width:260px;box-sizing:border-box;padding:16px 18px 14px 42px;margin:0;background:#FBF9F4;color:var(--tinte);transform:rotate(-5deg);transform-origin:14px 22px;
   clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px),0 18px);filter:drop-shadow(0 3px 6px rgba(40,20,10,.25));transition:transform .7s cubic-bezier(.5,0,.8,.3)}
 .geschenk-huelle .anhaenger::before{content:"";position:absolute;left:10px;top:16px;width:9px;height:9px;border-radius:50%;background:#C9C2B6;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
@@ -190,7 +189,6 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 .geschenk-huelle .anhaenger.falsch{animation:wackelnein .45s}
 @keyframes wackelnein{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-5px}80%{translate:3px}}
 .geschenk-huelle.oeffnen .anhaenger{transform:translateY(110vh) rotate(24deg)}
-.geschenk-huelle.oeffnen .schnur{opacity:0}
 @media (max-width:600px){.geschenk-huelle .anhaenger{left:calc(50% - 120px);top:calc(50% + 84px);width:240px}}
 /* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
@@ -201,7 +199,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:var(--akzent);font-size:clamp(40px,6.1vw,78px);line-height:1.18}
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
 /* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
-.zweige{position:absolute;left:0;right:0;bottom:-28px;z-index:4;line-height:0;pointer-events:none}
+.zweige{position:absolute;left:0;right:0;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
 .zweige img{display:block;width:100%;height:auto}
 .kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
 .kugel{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
@@ -224,6 +222,5 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
   .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(30px,8.6vw,48px)}
   .gruss.festlich .gruss-medium.bild{height:110px}
   .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
-  .willkommen{overflow-x:clip} .zweige{left:-25%;right:-25%;bottom:-20px}
   .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }
