@@ -68,8 +68,8 @@
       box.appendChild(f);
       var a = z(-18, 18), b = z(-18, 18);
       var anim = f.animate([{ transform: 'translate(0,0)', opacity: 0 },
-                            { transform: 'translate(' + a + 'px,' + fall * .3 + 'px)', opacity: 1, offset: .12 },
-                            { transform: 'translate(' + b + 'px,' + fall * .65 + 'px)', opacity: 1, offset: .6 },
+                            { transform: 'translate(' + a + 'px,' + fall * .12 + 'px)', opacity: 1, offset: .12 },
+                            { transform: 'translate(' + b + 'px,' + fall * .6 + 'px)', opacity: 1, offset: .6 },
                             { transform: 'translate(' + (a + b) / 2 + 'px,' + fall + 'px)', opacity: 0 }],
                            { duration: d, easing: 'linear', delay: verz || 0 });
       anim.onfinish = function () { f.remove(); };
