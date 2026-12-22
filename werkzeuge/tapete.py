@@ -55,17 +55,16 @@ for (c,r),a in grid.items():
         ranke(cx,y+LINIE_AB,y+DY-LINIE_AB,phase=0)
         rauten.append(f'M{cx:.1f} {y-RAUTE_H:.1f}L{cx+RAUTE_B:.1f} {y:.1f}L{cx:.1f} {y+RAUTE_H:.1f}L{cx-RAUTE_B:.1f} {y:.1f}Z')
         punkte += [f'<circle cx="{cx:.1f}" cy="{y-PUNKT_Y:.1f}" r="{PUNKT_R}"/>', f'<circle cx="{cx:.1f}" cy="{y+PUNKT_Y:.1f}" r="{PUNKT_R}"/>']
+RAUTE_DECKUNG=.22  # seit 22.12.: Rauten und Punkte rostrot, Linien gold (vorher umgekehrt)
 def svg(animal_col,trail_col,deckung=1):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
       f'<!-- Tiermotive: game-icons.net (CC BY 3.0); Affe: Microsoft Fluent Emoji (MIT) -->'
       f'<defs>{"".join(sym)}</defs>'
-      +
-      f'<g opacity="{deckung}">'
-      f'<g fill="none" stroke="{trail_col}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
-      f'<g fill="{trail_col}">{"".join(leaves)}</g>'
-      f'<g fill="{animal_col}">{"".join(uses)}</g></g>'
-      f'<g opacity="{GOLD_DECKUNG}"><path fill="none" stroke="{GOLD}" stroke-width=".6" d="{" ".join(rauten)}"/>'
-      f'<g fill="{GOLD}">{"".join(punkte)}</g></g></svg>')
+      f'<g opacity="{GOLD_DECKUNG}"><g fill="none" stroke="{GOLD}" stroke-width=".6"><path d="{" ".join(trail)}"/></g>'
+      f'<g fill="{GOLD}">{"".join(leaves)}</g></g>'
+      f'<g opacity="{deckung}"><g fill="{animal_col}">{"".join(uses)}</g></g>'
+      f'<g opacity="{RAUTE_DECKUNG}"><path fill="none" stroke="{trail_col}" stroke-width=".6" d="{" ".join(rauten)}"/>'
+      f'<g fill="{trail_col}">{"".join(punkte)}</g></g></svg>')
 open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','assets','img','tapete.svg'),'w').write(svg('#A8432A','#A8432A',.2))  # seit 20.12.: Rostrot, 20 % Deckung (60 % zu intensiv, dann 40, 30, 20 %) (vorher blass #D5CCBC/#DFD8CB)
 open('/tmp/tapete_dunkel.svg','w').write(svg('#1A1A1A','#555'))
 print(W,H)

@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute5') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--grund) url('../img/tapete.svg?v=raute6') repeat;color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5}
 a{color:var(--tinte);text-decoration:none}
 a:hover{color:var(--akzent)}
 a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
@@ -160,7 +160,7 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 .geschenk-huelle{display:none}
 html.geschenk-zu{overflow:hidden}
 html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1000;outline:none}
-.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute5') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
+.geschenk-huelle .papier{position:fixed;inset:0;background:var(--grund) url('../img/tapete.svg?v=raute6') repeat;transition:transform 1s cubic-bezier(.65,0,.25,1) .35s}
 .geschenk-huelle .links{clip-path:inset(0 50% 0 0)}
 .geschenk-huelle .rechts{clip-path:inset(0 0 0 50%)}
 .geschenk-huelle .band{position:absolute;background-color:#C4161C;box-shadow:0 0 4px rgba(40,0,0,.22)}
@@ -196,7 +196,9 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
 .gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(120% 90% at 50% 110%,#3A4A68 0%,#24304A 55%,#1A2337 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
-.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#F3E3C3;font-size:clamp(40px,8vw,100px);line-height:1.18}
+.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#C4161C;font-size:clamp(40px,8vw,100px);line-height:1.18;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+/* Gruß rot glänzend wie die Kugeln (seit 22.12.): Verlauf je Buchstabe, nur wo background-clip:text geht */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.gruss-titel .b{background:linear-gradient(180deg,#F79A9A 0%,#E8474A 28%,#C4161C 52%,#9A0E13 78%,#C4161C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
 /* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
 .zweige{position:absolute;left:-1.5%;right:-1.5%;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
