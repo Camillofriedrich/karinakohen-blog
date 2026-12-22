@@ -16,7 +16,7 @@ layout: default
   <div class="gruss{% if site.weihnachten %} festlich{% endif %}">
     {% if site.weihnachten %}<div class="kugeln" aria-hidden="true">
       {% comment %} 17 Kugeln im gleichen Abstand (6,25 % der Box) an der Perlengirlande: Faden, Größe, Farbe, Faden Handy, Ebene (v vor, h hinter der Schrift, n daneben). Gerade Plätze (0, 2, 4 …) auch auf dem Handy. {% endcomment %}
-      {% assign kugeln = "262,34,rot,130,n|40,26,gold,0,n|40,24,gruen,18,n|44,32,rot,0,n|160,28,gold,14,v|30,28,rot,0,n|116,28,gruen,28,h|8,34,gold,0,n|150,26,gruen,26,v|36,30,rot,0,n|232,28,gold,10,h|22,28,gruen,0,n|108,28,gold,18,v|22,36,rot,0,n|128,28,rot,8,h|14,30,gold,0,n|186,42,gruen,92,n" | split: "|" %}
+      {% assign kugeln = "262,34,rot,205,n|40,26,gold,0,n|40,24,gruen,18,n|44,32,rot,0,n|160,28,gold,14,v|30,28,rot,0,n|116,28,gruen,28,h|8,34,gold,0,n|150,26,gruen,26,v|36,30,rot,0,n|232,28,gold,10,h|22,28,gruen,0,n|108,28,gold,18,v|22,36,rot,0,n|128,28,rot,8,h|14,30,gold,0,n|186,42,gruen,142,n" | split: "|" %}
       {% for k in kugeln %}{% assign w2 = k | split: "," %}{% assign platz = forloop.index0 %}{% assign rest2 = platz | modulo: 2 %}{% assign rest4 = platz | modulo: 4 %}<span class="kugel{% if rest2 == 1 %} nur-gross bogen{% elsif rest4 == 2 %} bogen-handy{% endif %}{% if w2[4] == 'v' %} vor{% elsif w2[4] == 'h' %} hinter{% endif %}" style="left:{{ platz | times: 6.25 }}%;--faden:{{ w2[0] }}px;--faden-m:{{ w2[3] }}px;--groesse:{{ w2[1] }}px"><img src="{{ '/assets/img/weihnachten/kugel-' | append: w2[2] | append: '.svg' | relative_url }}?v=2" alt=""></span>{% endfor %}
     </div>{% endif %}
     {% if w.video and w.video != "" %}
