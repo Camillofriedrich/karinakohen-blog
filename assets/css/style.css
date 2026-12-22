@@ -194,9 +194,9 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
 
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
-.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px;justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
+.gruss.festlich{position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 135px);background:radial-gradient(120% 90% at 50% 110%,#3A4A68 0%,#24304A 55%,#1A2337 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
 .gruss.festlich .gruss-medium.bild{flex:0 0 auto;height:150px}
-.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:var(--akzent);font-size:clamp(40px,6.1vw,78px);line-height:1.18}
+.gruss-titel{position:relative;z-index:1;margin:0;flex:0 1 auto;max-width:8.2em;text-wrap:balance;text-align:center;font-family:'Parisienne',cursive;font-weight:400;color:#F3E3C3;font-size:clamp(40px,8vw,100px);line-height:1.18}
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
 /* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
 .zweige{position:absolute;left:0;right:0;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
