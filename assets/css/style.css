@@ -83,7 +83,7 @@ img,video{max-width:100%;display:block}
 .abschnitt-kopf{border-top:2px solid var(--tinte);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .abschnitt-kopf h2{margin:0}
 .mehr{font-size:14px;font-weight:500;padding:12px 0}
-.aufmacher{padding:40px 0;border-bottom:1px solid var(--linie);display:flex;flex-wrap:wrap;gap:12px 64px}
+.aufmacher{padding:40px 0;border-bottom:2px solid var(--tinte);display:flex;flex-wrap:wrap;gap:12px 64px}
 .aufmacher-meta{flex:1 1 200px;padding-top:12px}
 /* rundes Bild unter Thema · Datum (Feld symbol, z. B. Kali) */
 .symbol-rund{display:block;width:104px;height:104px;margin-top:20px;border-radius:50%;object-fit:cover}
@@ -96,8 +96,9 @@ img,video{max-width:100%;display:block}
 .aufmacher h3{margin:0;font-size:clamp(30px,3.8vw,48px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
 .anriss{margin:0;max-width:680px;font-family:var(--serif);font-size:19px;line-height:1.65;color:var(--text)}
 .anriss.klein{font-size:17px;line-height:1.6}
-.raster{display:flex;flex-wrap:wrap}
-.karte{flex:1 1 280px;min-width:0;padding:32px 32px 32px 0;border-bottom:1px solid var(--linie);display:flex;flex-direction:column;gap:12px}
+.raster{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--tinte)}
+/* Trennlinien seit 22.12. kräftig schwarz wie über „Zuletzt“ – die dünnen grauen sahen aus wie die leeren Schreiblinien */
+.karte{flex:1 1 280px;min-width:0;padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:12px}
 .karte h3{margin:0;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 
 /* Themen-Band */
