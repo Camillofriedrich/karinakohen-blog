@@ -247,7 +247,9 @@ html.dunkel body{background-color:#3D3D41;background-image:url('../img/tapete-du
 html.dunkel .unterzeile{color:#CFCAC0}
 html.dunkel .geschenk-huelle{--grund:#F7F5F0;--tinte:#1A1A1A;--leise:#5C5C57;--linie:#CFC9BE;--akzent:#A8432A}
 .kerze,.kerzen-licht{display:none}
-html.kerze-an{--kl:min(calc(50% + 540px),calc(100% - 74px));--kt:168px}
+html.kerze-an{--kl:calc(50% + 580px);--kt:168px}
+/* Bildschirme ohne Platz rechts neben den Textflächen: Kerze klein oben rechts wie auf dem Handy */
+@media (max-width:1360px){html.kerze-an{--kl:calc(100% - 52px);--kt:86px} html.kerze-an .kerze{width:44px;height:44px} html.kerze-an .kerzen-licht{left:calc(var(--kl) + 22px);top:calc(var(--kt) + 8px);width:900px;height:900px}}
 html.kerze-an .kerze{display:block;position:fixed;left:var(--kl);top:var(--kt);width:64px;height:64px;z-index:60;pointer-events:none}
 .kerze img{position:absolute;display:block}
 .kerze .koerper{inset:0;width:100%;height:100%}

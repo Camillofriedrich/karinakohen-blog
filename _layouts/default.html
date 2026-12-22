@@ -48,10 +48,15 @@
 /* Geschenk: erst das Rätsel (Antwort: Affe), dann geht das Papier nach links und rechts auf */
 (function(){var g=document.querySelector('.geschenk-huelle');if(!g)return;var h=document.documentElement,offen=false;
 var a=g.querySelector('.anhaenger'),i=a.querySelector('input'),hinweis=a.querySelector('.hinweis');
+function oben(){window.scrollTo(0,0);document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0;}
+/* solange das Geschenk zu ist, bleibt die Seite darunter oben (die Handy-Tastatur schiebt sie sonst weg) */
+addEventListener('scroll',function(){if(h.classList.contains('geschenk-zu'))oben();},{passive:true});
 a.addEventListener('submit',function(e){e.preventDefault();if(offen)return;
   var w=i.value.toLowerCase().replace(/[^a-zäöüß]+/g,' ').trim().split(' ');
-  if(w.indexOf('affe')>-1||w.indexOf('affen')>-1){offen=true;try{sessionStorage.setItem('geschenk-offen','1')}catch(x){}i.blur();g.classList.add('oeffnen');
-    setTimeout(function(){h.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g);window.scrollTo(0,0)},1500);}
+  if(w.indexOf('affe')>-1||w.indexOf('affen')>-1){offen=true;try{sessionStorage.setItem('geschenk-offen','1')}catch(x){}i.blur();oben();
+    /* erst warten, bis die Handy-Tastatur weg ist und die Seite oben steht, dann aufmachen */
+    setTimeout(function(){oben();g.classList.add('oeffnen');
+      setTimeout(function(){h.classList.remove('geschenk-zu');g.parentNode&&g.parentNode.removeChild(g);oben()},1500);},350);}
   else{hinweis.textContent=i.value.trim()?'Nein … rat noch mal.':'Erst raten, dann öffnen.';a.classList.remove('falsch');void a.offsetWidth;a.classList.add('falsch');i.select();}
 });
 if(h.classList.contains('geschenk-zu')){try{history.scrollRestoration='manual'}catch(x){}window.scrollTo(0,0);setTimeout(function(){i.focus({preventScroll:true})},400);}})();
