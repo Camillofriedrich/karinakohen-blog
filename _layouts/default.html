@@ -21,6 +21,7 @@
 </script>{% endif %}
 {% feed_meta %}
 {% seo %}
+{% if page.vorschau_css %}<meta name="robots" content="noindex"><style>{{ page.vorschau_css }}</style>{% endif %}
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
