@@ -248,8 +248,6 @@ html.dunkel .unterzeile{color:#CFCAC0}
 html.dunkel .geschenk-huelle{--grund:#F7F5F0;--tinte:#1A1A1A;--leise:#5C5C57;--linie:#CFC9BE;--akzent:#A8432A}
 .kerze,.kerzen-licht{display:none}
 html.kerze-an{--kl:calc(50% + 580px);--kt:168px}
-/* Bildschirme ohne Platz rechts neben den Textflächen: Kerze klein oben rechts wie auf dem Handy */
-@media (max-width:1360px){html.kerze-an{--kl:calc(100% - 52px);--kt:86px} html.kerze-an .kerze{width:44px;height:44px} html.kerze-an .kerzen-licht{left:calc(var(--kl) + 22px);top:calc(var(--kt) + 8px);width:900px;height:900px}}
 html.kerze-an .kerze{display:block;position:fixed;left:var(--kl);top:var(--kt);width:64px;height:64px;z-index:60;pointer-events:none}
 .kerze img{position:absolute;display:block}
 .kerze .koerper{inset:0;width:100%;height:100%}
@@ -258,4 +256,6 @@ html.kerze-an .kerze{display:block;position:fixed;left:var(--kl);top:var(--kt);w
 html.kerze-an .kerzen-licht{display:block;position:fixed;left:calc(var(--kl) + 32px);top:calc(var(--kt) + 12px);width:1400px;height:1400px;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,rgba(255,200,125,.24) 0%,rgba(255,176,96,.1) 14%,rgba(255,150,80,.035) 32%,rgba(255,140,70,0) 55%);mix-blend-mode:screen;pointer-events:none;z-index:59;animation:schein 3.2s ease-in-out infinite alternate}
 @keyframes schein{0%{opacity:.85}30%{opacity:1}55%{opacity:.9}80%{opacity:.98}100%{opacity:.88}}
+/* Bildschirme ohne Platz rechts neben den Textflächen: Kerze klein oben rechts wie auf dem Handy */
+@media (max-width:1360px){html.kerze-an{--kl:calc(100% - 52px);--kt:86px} html.kerze-an .kerze{width:44px;height:44px} html.kerze-an .kerzen-licht{left:calc(var(--kl) + 22px);top:calc(var(--kt) + 8px);width:900px;height:900px}}
 @media (max-width:600px){html.kerze-an{--kl:calc(100% - 52px);--kt:86px} html.kerze-an .kerze{width:44px;height:44px} html.kerze-an .kerzen-licht{left:calc(var(--kl) + 22px);top:calc(var(--kt) + 8px);width:900px;height:900px}}
