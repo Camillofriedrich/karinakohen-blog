@@ -207,9 +207,6 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
    Innenabstand + gleich großer negativer Rand: der Verlauf reicht auch unter die Schnörkel (Safari schnitt sie sonst ab) */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.gruss-titel .b{padding:.5em .35em .6em;margin:0 -.35em;background:linear-gradient(180deg,#FFF8F3 30%,#F7E5DA 42%,#E8C9BB 56%,#B88F83 70%,#D6B0A2 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
 .dackel-platz{position:absolute;left:7%;top:50%;transform:translateY(-50%);z-index:1}
-/* Tannenzweige liegen auf der Unterkante der Box: halb in der Box, halb über der Tapete (seit 22.12.) */
-.zweige{position:absolute;left:-1.5%;right:-1.5%;bottom:0;transform:translateY(50%);z-index:4;line-height:0;pointer-events:none}
-.zweige picture,.zweige img{display:block;width:100%;height:auto}
 .kugeln{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none}
 .kugel{position:absolute;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:pendeln var(--pd,4s) ease-in-out var(--pv,0s) infinite alternate}
 .kugel.vor{z-index:3}.kugel.hinter{z-index:0}
@@ -221,7 +218,7 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
 .gruss-titel .b{position:relative}
 .gruss-titel .grundlinie{display:inline-block;width:0;height:0;vertical-align:baseline}
 .dackel{position:relative;display:block;flex:0 0 auto;line-height:0}
-.gruss-titel .kappe,.zweige .kappe,.dackel .kappe{position:absolute;background:radial-gradient(ellipse 110% 125% at 50% 28%,#fff 52%,#f3f6fb 70%,rgba(240,244,250,.55) 86%,rgba(240,244,250,0) 100%);box-shadow:0 1px 2px rgba(50,60,80,.16);translate:0 22%;transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
+.gruss-titel .kappe,.dackel .kappe{position:absolute;background:radial-gradient(ellipse 110% 125% at 50% 28%,#fff 52%,#f3f6fb 70%,rgba(240,244,250,.55) 86%,rgba(240,244,250,0) 100%);box-shadow:0 1px 2px rgba(50,60,80,.16);translate:0 22%;transform-origin:50% 100%;transform:scale(.25,.05);opacity:0;animation:schneefall var(--dauer,60s) cubic-bezier(.2,.6,.3,1) var(--verz,0s) forwards}
 @keyframes schneefall{0%{opacity:0;transform:scale(.25,.05)}8%{opacity:1}100%{opacity:1;transform:scale(1,1)}}
 
 .flocke.hinten{z-index:0}
@@ -230,7 +227,6 @@ html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{di
   .gruss.festlich{flex-wrap:wrap;padding:70px 16px 30px;gap:14px 24px}
   .gruss-titel{order:-1;flex:1 1 100%;max-width:none;font-size:clamp(32px,11vw,52px)}
   .gruss.festlich .gruss-medium.bild{height:110px}
-  .zweige{left:-4%;right:-4%} .gruss.festlich{padding-bottom:42px}
   .dackel-platz{position:relative;left:auto;top:auto;transform:none;margin:0 auto 10px}
   .kugel::before{height:var(--faden-m)} .kugel.nur-gross{display:none} .kugel img{width:calc(var(--groesse)*.85)}
 }

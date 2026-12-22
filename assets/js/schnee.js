@@ -1,5 +1,5 @@
 /* Schnee (Weihnachten 2026): Hauben wachsen langsam auf allen nach oben zeigenden Flächen der Schrift (Dancing Script (fett),
-   vermessen: [x links, x rechts, Höhe links, Höhe rechts] in em über der Grundlinie) und auf den Tannenzweigen am Boden der Box.
+   vermessen: [x links, x rechts, Höhe links, Höhe rechts] in em über der Grundlinie) und auf dem Wackelbild.
    Es schneit von oben über die ganze Box, und von den Buchstaben rieseln ab und zu Flocken. */
 (function () {
   if (/nach-weihnachten/.test(document.documentElement.className)) return;
@@ -46,7 +46,7 @@
         form(k); s.appendChild(k);
       });
     });
-    // Hauben auf Tannenzweigen und Wackelbild: Flächen in % der Box; v = Breite/Höhe der Box, max = höchste Haube in % der Höhe
+    // Hauben auf dem Wackelbild: Flächen in % der Box; v = Breite/Höhe der Box, max = höchste Haube in % der Höhe
     function hauben(el, segs, v, max, vor) {
       if (!el) return;
       segs.forEach(function (seg) {
@@ -58,8 +58,6 @@
         form(k); el.insertBefore(k, vor ? el.querySelector(vor) : null);
       });
     }
-    var handy = window.matchMedia && matchMedia('(max-width:600px)').matches;
-    hauben(box.querySelector('.zweige'), handy ? ZWEIGE_HANDY : ZWEIGE, handy ? 7.561 : 13.987, 12, null);
     hauben(box.querySelector('.dackel'), DACKEL, 476 / 632, 3.2, null);
     function fallen(x, y, fall, d, vorne, groesse, verz) {
       var f = document.createElement('span'); f.className = 'flocke' + (vorne ? '' : ' hinten');
