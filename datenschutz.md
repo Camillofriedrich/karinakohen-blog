@@ -28,3 +28,5 @@ Tiermotive der Hintergrundtapete: [game-icons.net](https://game-icons.net) (Lorc
 Bilder zu den Texten (Ausschnitte): Raffael, „Die Schule von Athen“ (Platon, Aristoteles und weitere Philosophen), 1509–1511, Vatikanische Museen, gemeinfrei (über Wikimedia Commons); Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76, [Cleveland Museum of Art](https://www.clevelandart.org/art/2013.347.b), gemeinfrei (CC0); Egon Schiele, „Häuser mit bunter Wäsche (Vorstadt II)“, 1914, gemeinfrei (über Wikimedia Commons).
 
 Kali (Ausschnitte): „Kali“, Kalighat-Malerei, Kolkata, um 1890, [Cleveland Museum of Art](https://www.clevelandart.org/art/162527) (Inv. 2003.164), gemeinfrei (CC0).
+
+Gitarre in der Grußbox: Foto von [Pexels](https://www.pexels.com/photo/15486142/), freigestellt.
