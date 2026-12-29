@@ -192,8 +192,8 @@ html.geschenk-zu .geschenk-huelle{display:block;position:fixed;inset:0;z-index:1
 @media (max-width:600px){.geschenk-huelle .anhaenger{left:calc(50% - 120px);top:calc(36% + 84px);width:240px}
   /* Handy: Band-Kreuz und Schleife höher, damit der Anhänger über der Tastatur bleibt */
   .geschenk-huelle .waagrecht{top:36%} .geschenk-huelle .schleife{top:36%}}
-/* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet die Grußbox */
-html.nach-weihnachten .nur-weihnachten,html.nach-weihnachten .geschenk-huelle{display:none!important}
+/* Ab 6.1.2027 (html.nach-weihnachten, gesetzt in default.html) verschwindet nur die Grußbox; Geschenk und fliegende Tiere bleiben */
+html.nach-weihnachten .nur-weihnachten{display:none!important}
 
 /* Weihnachten (21.12., 3. Fassung; Tanne seit 22.12. entfernt): Wackelbild links mittig, großer Gruß mit Schnee, viele Kugeln (einige vor, einige hinter der Schrift), pendeln sanft */
 .gruss.festlich{--fs:clamp(40px,8.6vw,108px);position:relative;isolation:isolate;overflow:visible;padding:88px 40px 48px calc(7% + 116px);background:radial-gradient(60% 50% at 58% 45%,rgba(78,96,134,.32),rgba(78,96,134,0) 72%),linear-gradient(180deg,#1D263A 0%,#25314B 40%,#2D3B58 75%,#34435F 100%);justify-content:center;align-items:center;gap:30px;flex-wrap:nowrap}
