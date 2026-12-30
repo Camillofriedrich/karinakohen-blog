@@ -19,6 +19,9 @@ content:
     label: Texte
     type: collection
     path: _posts
+    subfolders: false
+    create:
+      label: Neuer Text
     filename: '{year}-{month}-{day}-{primary}.md'
     view:
       fields: [title, thema, date]
@@ -76,6 +79,8 @@ content:
     label: Über mich
     type: file
     path: ueber-mich.md
+    operations:
+      delete: false
     fields:
       - name: body
         label: Text über dich
