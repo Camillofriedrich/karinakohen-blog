@@ -8,6 +8,8 @@ locale: de_DE
 url: https://karinakohen.blog
 baseurl: ""
 timezone: Europe/Berlin
+# Texte mit Uhrzeit oder Datum in der Zukunft trotzdem zeigen (sonst „verschwinden“ sie ohne Erklärung)
+future: true
 
 permalink: /texte/:year/:title/
 
@@ -56,6 +58,7 @@ exclude:
   - werkzeuge
   - impressum.md
   - README.md
+  - AGENTS.md
   - .pages.yml
   - Gemfile
   - Gemfile.lock

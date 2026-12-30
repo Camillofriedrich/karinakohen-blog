@@ -6,6 +6,7 @@ symbol: /assets/img/textbilder/platon.webp
 bild: /assets/img/baender/platon.webp
 bild_text: "Raffael, Die Schule von Athen (Ausschnitt), 1509–1511, Vatikanische Museen · gemeinfrei"
 symbol_text: "Platon, Ausschnitt aus Raffaels Schule von Athen, 1509–1511 (gemeinfrei)"
+published: true
 ---
 
 Wir sagen, wir hätten uns verliebt – als wären wir krank geworden. Unser Magen spielt verrückt und wir können nicht mehr schlafen, als hätten wir von irgendwas zu viel geschluckt. Ein wundervolles Gefühl. Niemandem wollte man verwehren, das für immer zu fühlen.

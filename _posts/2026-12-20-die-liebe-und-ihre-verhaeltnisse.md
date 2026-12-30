@@ -6,6 +6,7 @@ bild: /assets/img/baender/schiele.webp
 bild_text: "Egon Schiele, Häuser mit bunter Wäsche (Vorstadt II), 1914 (Ausschnitt) · gemeinfrei"
 symbol: /assets/img/textbilder/schiele.webp
 symbol_text: "Egon Schiele, Häuser mit bunter Wäsche (Vorstadt II), 1914 (Ausschnitt, gemeinfrei)"
+published: true
 ---
 
 Liebe ist das Privateste überhaupt. Und doch sieht sie in jeder Epoche anders aus, weil sie in Verhältnissen stattfindet, die wir nicht selbst gewählt haben.

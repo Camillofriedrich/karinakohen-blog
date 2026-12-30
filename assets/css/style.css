@@ -120,6 +120,10 @@ main:has(> .themen:last-child) + .fuss{margin-top:0;border-top:0}
 .titelbild img{display:block;width:100%;height:auto;aspect-ratio:7/1;min-height:60px;object-fit:cover}
 /* Bildnachweis unter dem Band: klein und zurückhaltend, aber lesbar (20.12.: 12,5 → 10 px, Deckung 75 %) */
 .titelbild figcaption{margin-top:6px;font-family:var(--mono);font-size:10px;line-height:1.4;color:var(--leise);opacity:.75}
+/* Karinas eigenes Foto (Feld „Foto“ im Editor): ganz, nicht beschnitten; Hochformate höchstens so hoch wie das Fenster */
+.foto{margin:0 0 40px}
+.foto img{display:block;width:auto;height:auto;max-width:100%;max-height:85vh;margin:0 auto}
+.foto figcaption{margin-top:8px;font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--leise);text-align:center}
 .fliesstext{font-family:var(--serif);font-size:20px;line-height:1.7;color:var(--tinte)}
 .fliesstext p{margin:0 0 1.1em}
 /* Kali-Yantra als Schlusszeichen am Ende eines Textes (werkzeuge/yantra.py) */

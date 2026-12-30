@@ -1,0 +1,30 @@
+# Nach jedem Hochladen: Fotos verkleinern und Aufnahmeort entfernen (werkzeuge/fotos.py), dann die Seite neu bauen.
+name: Fotos aufräumen
+on:
+  push:
+    branches: [main]
+    paths: ['assets/uploads/**', 'werkzeuge/fotos.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: fotos
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 werkzeuge/fotos.py
+      - name: Speichern und Seite neu bauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain assets/uploads)" ]; then echo "Nichts zu tun"; exit 0; fi
+          git config user.name "Foto-Helfer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/uploads
+          git commit -m "Fotos verkleinert, Aufnahmeort entfernt"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

@@ -6,4 +6,5 @@ bild: /assets/img/baender/kali-tempel.webp
 bild_text: "Kali im Tempel – Kalighat-Malerei, Kolkata, um 1890 · Cleveland Museum of Art, gemeinfrei"
 symbol: /assets/img/kali-tempel-rund.webp
 symbol_text: "Kali im Tempel, Ausschnitt aus einer Kalighat-Malerei, Kolkata, um 1890 (Cleveland Museum of Art, gemeinfrei)"
+published: true
 ---

@@ -5,9 +5,12 @@ Blog von Karina Kohen – soziale, spirituelle und philosophische Texte.
 ## Schreiben
 
 Texte werden im Editor **Pages CMS** geschrieben: https://app.pagescms.org  
-Dort „Texte“ → „Neu“, Titel, Datum, Thema und Text ausfüllen, speichern. Nach ein bis zwei Minuten ist der Text online.
+Dort „Texte“ → „Neuer Eintrag“, ausfüllen, „Eintrag erstellen“. Nach ein bis zwei Minuten ist der Text online.
+Hochgeladene Fotos werden automatisch verkleinert (`.github/workflows/fotos.yml`).
 
-Ebenfalls im Editor änderbar: Willkommensgruß auf der Startseite, „Über mich“, Impressum, Datenschutz.
+## Gestalten mit ChatGPT / Codex
+
+Siehe `AGENTS.md`.
 
 ## Technik
 

@@ -1,7 +1,18 @@
+# Einstellungen des Editors (Pages CMS, https://app.pagescms.org).
+# Bewusst schlank gehalten: Karina sieht nur, was sie zum Schreiben braucht.
+# Felder mit "hidden: true" bleiben gespeichert, erscheinen aber nicht im Formular.
+settings:
+  content:
+    merge: true
+  config: false
+
 media:
-  input: assets/uploads
-  output: /assets/uploads
-  categories: [image, video]
+  - name: fotos
+    label: Fotos
+    input: assets/uploads
+    output: /assets/uploads
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe
 
 content:
   - name: posts
@@ -18,93 +29,54 @@ content:
         order: desc
     fields:
       - name: title
-        label: Titel
+        label: Überschrift
         type: string
         required: true
-      - name: date
-        label: Datum
-        type: date
-        required: true
+      - name: body
+        label: Text
+        type: rich-text
+      - name: foto
+        label: Foto (wenn du magst)
+        description: Steht groß über dem Text. Zum Einfügen auf „Hochladen“ drücken.
+        type: image
+      - name: foto_text
+        label: Ein Satz unter dem Foto (wenn du magst)
+        type: string
       - name: thema
         label: Thema
         type: select
         required: true
         options:
           values: [Spirit, Psyche, Polis]
-      - name: vorschau
-        label: Vorschau (1–2 Sätze für die Startseite, optional)
-        type: text
-      - name: bild
-        label: Bild als schmaler Streifen – über dem Text und auf der Startseite (optional)
-        type: image
-      - name: bild_text
-        label: Bildunterschrift (optional)
-        type: string
-      - name: symbol
-        label: Rundes Bild (wird derzeit nicht angezeigt)
-        type: image
-      - name: symbol_text
-        label: Beschreibung des runden Bildes (wird derzeit nicht angezeigt)
-        type: string
+      - name: date
+        label: Datum
+        description: Der neueste Text steht auf der Startseite ganz oben.
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: Europe/Berlin
+          format: "yyyy-MM-dd HH:mm:ss xx"
       - name: published
-        label: Veröffentlicht
+        label: Auf der Seite zeigen
+        description: An = alle können den Text lesen. Aus = er erscheint nicht auf der Seite.
         type: boolean
         default: true
-      - name: body
-        label: Text
-        type: rich-text
-
-  - name: willkommen
-    label: Willkommensgruß (Startseite)
-    type: file
-    path: _data/willkommen.yml
-    fields:
-      - name: anzeigen
-        label: Gruß anzeigen
-        type: boolean
-        default: true
-      - name: ueberschrift
-        label: Kleine Überschrift
-        type: string
-      - name: text
-        label: Text
+      - name: vorschau
         type: text
-      - name: video
-        label: Video oder Bild (optional)
-        type: file
+        hidden: true
+      - name: bild
+        type: image
+        hidden: true
+      - name: bild_text
+        type: string
+        hidden: true
 
   - name: ueber-mich
     label: Über mich
     type: file
     path: ueber-mich.md
     fields:
-      - name: title
-        label: Titel
-        type: string
       - name: body
-        label: Text
-        type: rich-text
-
-  - name: impressum
-    label: Impressum
-    type: file
-    path: impressum.md
-    fields:
-      - name: title
-        label: Titel
-        type: string
-      - name: body
-        label: Text
-        type: rich-text
-
-  - name: datenschutz
-    label: Datenschutz
-    type: file
-    path: datenschutz.md
-    fields:
-      - name: title
-        label: Titel
-        type: string
-      - name: body
-        label: Text
+        label: Text über dich
         type: rich-text

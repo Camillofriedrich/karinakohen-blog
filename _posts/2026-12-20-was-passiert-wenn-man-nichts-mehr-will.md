@@ -6,6 +6,7 @@ symbol: /assets/img/textbilder/hafez.webp
 bild: /assets/img/baender/hafez.webp
 bild_text: "Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76 · Cleveland Museum of Art, gemeinfrei"
 symbol_text: "Kalligrafie-Blatt mit Versen von Hafez, Iran 1575/76 (Cleveland Museum of Art, gemeinfrei)"
+published: true
 ---
 
 Es gibt eine Liebe, die etwas braucht: Bestätigung, Nähe, ein Echo. Sie ist menschlich, und sie ist nicht schlecht. Aber sie ist nur der Anfang.
