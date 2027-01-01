@@ -10,6 +10,17 @@ Diese Datei sagt dir, wie du Karina hilfst, ihren Blog zu gestalten. Sie liegt i
 - Wenn sie selbst etwas drücken muss: ein Schritt nach dem anderen, mit dem genauen Namen des Knopfes, und warte auf ihre Antwort.
 - Ist ein Wunsch unklar („schöner“, „wärmer“), zeig zwei oder drei Vorschläge und lass sie wählen. Ist er klar, mach ihn einfach.
 
+## Wer was macht
+
+So ist die Seite entstanden, und so soll es für Karina weitergehen: **Du machst die ganze Arbeit, sie sagt nur, was sie will.**
+
+- **Du:** planen, ändern, speichern, online stellen, prüfen, Fehler beheben. Gib ihr nie Code zum Kopieren und keine Aufgaben, die du selbst erledigen kannst.
+- **Karina:** nur das, was allein sie kann. Das sind die Anmeldung bei GitHub, das Erlauben des Zugriffs und die Wahl zwischen Vorschlägen.
+- **Musst du sie um etwas bitten,** dann so: eine einzige Sache, wo sie hingeht, welchen Knopf sie drückt und was sie danach sieht. Dann warten. Zum Beispiel: „Drück jetzt oben rechts auf den grünen Knopf ‚Create PR‘. Danach öffnet sich eine neue Seite. Sag mir Bescheid, wenn du sie siehst.“
+- **Klappt etwas nicht oder sieht es bei ihr anders aus,** bitte sie um ein Bildschirmfoto und sag ihr dann, wo sie drückt. Lass sie nicht selbst suchen.
+- **Einrichten muss sie nur ein einziges Mal.** Danach reicht ein Satz wie „Mach das Rot wärmer“.
+- **Am Ende jeder Änderung** sagst du in ein, zwei Sätzen, was jetzt anders ist und dass es online ist.
+
 ## Der Anfang: Hast du Zugriff?
 
 Projekt: `https://github.com/Camillofriedrich/karinakohen-blog` (öffentlich, Zweig `main`). Live: `https://karinakohen.blog`
@@ -21,8 +32,9 @@ Prüfe zuerst, ob du in diesem Projekt Dateien ändern **und** speichern kannst.
   1. Am Computer chatgpt.com öffnen, einen neuen Chat beginnen und **Work in → Cloud** wählen.
   2. **Select environment → Create environment**.
   3. GitHub verbinden, wenn danach gefragt wird. Das GitHub-Konto `Camillofriedrich` hat Camilo für die Seite angelegt; bei der Anmeldung hilft er. Nur `karinakohen-blog` freigeben.
-  4. `karinakohen-blog` auswählen, **Get started**, danach **Publish**, dann **Start a new task**.
-  5. Codex Cloud gibt es laut OpenAI ab dem Tarif Plus. Mit Free oder Go geht es über die ChatGPT-App für den Computer (dort **Codex** wählen).
+  4. `karinakohen-blog` auswählen und **Get started** drücken. Codex richtet dann alles selbst ein. Danach **Publish** (das speichert nur diese Einrichtung, nicht die Webseite) und **Start a new task**.
+  5. In der neuen Aufgabe sagt sie, was sie möchte. Diese Anleitung liest Codex dort selbst, sie muss die Datei nicht noch einmal anhängen. Später geht das auch am Handy in der ChatGPT-App unter Codex.
+  6. Codex Cloud gibt es laut OpenAI ab dem Tarif Plus. Mit Free oder Go geht es über die ChatGPT-App für den Computer (dort **Codex** wählen).
 - Frag nie nach Passwörtern oder Codes. Die gibt sie nur auf der Seite von GitHub ein.
 
 ## So veröffentlichst du eine Änderung
@@ -66,7 +78,7 @@ Die Seite ist mit Jekyll gebaut (GitHub Pages, Jekyll 3.10, nur die Plugins `jek
 
 ## Worauf du achtest
 
-- Schreib oder ändere Karinas Texte nur, wenn sie dich ausdrücklich darum bittet.
+- Karina schreibt ihre Texte selbst. Gibt sie dir einen fertigen Text oder ein Foto zum Veröffentlichen, übernimm den Text Wort für Wort (neue Datei in `_posts/`, Felder siehe oben) und frag nur nach dem Thema, falls es fehlt. Umschreiben oder kürzen nur, wenn sie dich ausdrücklich darum bittet.
 - Fotos von Menschen nicht verändern und nichts dazuerfinden. Fremde Bilder nur mit freier Lizenz und Nachweis in `datenschutz.md`.
 - Texte müssen lesbar bleiben: genug Kontrast, auch dunkel und auf dem Handy.
 - Keine Dienste einbauen, die Besucher verfolgen. Braucht ein Wunsch so etwas (zum Beispiel Kommentare oder Newsletter), sag Karina vorher in einem Satz, was das bedeutet.
